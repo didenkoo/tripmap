@@ -1,0 +1,42 @@
+name: Home Safari
+on:
+  push:
+    branches: [feature/homepage-redesign]
+    paths: [.github/workflows/home-safari.yml]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo safaridriver --enable
+          python3 -m venv /tmp/safari-env
+          source /tmp/safari-env/bin/activate
+          pip install selenium
+          python -m http.server 8080 --bind 127.0.0.1 &
+          python <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.support.ui import WebDriverWait
+          with webdriver.Safari() as d:
+              print(d.capabilities['browserVersion'])
+              d.get('http://127.0.0.1:8080/')
+              d.execute_script("document.body.innerHTML='<iframe style=\"border:0\" src=\"/index.html\"></iframe>'")
+              d.switch_to.frame(0)
+              WebDriverWait(d,45).until(lambda x:x.execute_script('return document.images.length===2 && [...document.images].every(i=>i.complete)'))
+              pics=d.execute_script('return [...document.images].map(i=>i.naturalWidth)')
+              print('photos',pics)
+              bad=[]
+              for w,h in [(320,568),(360,800),(375,812),(390,844),(430,932),(680,900),(681,900),(768,1024),(844,390),(1024,768),(1366,768),(1440,900),(1920,1080)]:
+                  d.switch_to.default_content()
+                  d.execute_script('let f=document.querySelector("iframe");f.width=arguments[0];f.height=arguments[1]',w,h)
+                  d.switch_to.frame(0)
+                  x,y,a,b,c=d.execute_script('let [a,b,c]=Array.from(document.links,l=>l.getBoundingClientRect().top);return [document.documentElement.scrollWidth-innerWidth,document.documentElement.scrollHeight-innerHeight,a,b,c]')
+                  print(w,h,x,y,a,b,c)
+                  if x or abs(a-b)>3 or (w>680 and abs(a-c)>3) or (w>=390 and y>0):bad.append(w)
+              assert not bad and all(pics),(bad,pics)
+          PY
