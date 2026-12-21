@@ -22,5 +22,8 @@
   document.body.classList.toggle('guide-docked',mobile.matches);
  }
  layout();mobile.addEventListener('change',layout);
- if(document.getElementById('map'))document.addEventListener('DOMContentLoaded',()=>import('./map-search.js'));
+ if(document.getElementById('map'))document.addEventListener('DOMContentLoaded',()=>{
+  import('./map-search.js');
+  import('./place-sheet.js');
+ });
 })();
