@@ -19,8 +19,22 @@ function init({map,clusterGroup,state,selectPlace,fitRoute}){
   q.value='';
   q.dispatchEvent(new Event('input'));
   document.querySelector('[data-filter=all]').click();
-  cancel();
+  cancel();q.blur();
  }
+ const touch=matchMedia('(pointer:coarse)');
+ const style=document.createElement('style');
+ style.textContent='@media(pointer:coarse){#map .bali-div-icon::after,#map .place-cluster::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);pointer-events:auto}}';
+ document.head.append(style);
+ q.enterKeyHint='search';
+ q.addEventListener('keydown',e=>{
+  if(!touch.matches||e.key!=='Enter'||e.isComposing)return;
+  e.preventDefault();cancel();q.blur();fit();
+  const results=list.querySelectorAll('li:not([hidden])');
+  if(results.length===1)selectPlace(results[0].dataset.id,{forceReveal:true});
+ });
+ by('reset-button').addEventListener('click',e=>{
+  if(touch.matches){e.stopImmediatePropagation();clear();fitRoute(false)}
+ },true);
  by('reset-button').addEventListener('click',()=>{cancel();fitRoute(false)});
  by('fit-button').addEventListener('click',clear,true);
  list.addEventListener('click',e=>{
