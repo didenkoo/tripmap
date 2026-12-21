@@ -1,0 +1,1 @@
+module.exports={testDir:'./tests/bali',testMatch:'**/guide-*.spec.cjs',workers:1,reporter:'list',use:{browserName:'chromium',screenshot:'only-on-failure',trace:'retain-on-failure'},webServer:{command:'python3 -m http.server 8765 --bind 127.0.0.1',url:'http://127.0.0.1:8765/bali-guide/',reuseExistingServer:false}};

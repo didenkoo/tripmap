@@ -1,0 +1,51 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Бали · Разбор</title>
+<style>body{max-width:780px;margin:auto;padding:20px;background:#faf8f2;color:#183d35;font:17px/1.55 system-ui}header{position:sticky;top:0;background:#faf8f2;padding:12px 0}input,select,button{font:inherit;padding:7px;max-width:95%;margin:3px}article{background:white;border-radius:14px;margin:12px 0;padding:16px}a{color:#006754}small{display:block;color:#785632}</style>
+<nav id=guide-nav></nav><script src='navigation.js'></script><h1>Бали · Разбор выпуска</h1>Метки по ключевым словам требуют проверки.
+<header><input id=q type=search placeholder='Поиск по тексту и месту'><select id=filter><option value=''>Все реплики</option><option>Деньги</option><option>Совет</option><option>Риск</option><option>Без привязки</option></select><button id=save disabled>Скачать JSON</button><div id=status role=status>Загрузка…</div></header><p id=errors></p><main></main>
+<script src='data.js'></script><script src='cues.js'></script><script src='cue-parser.js'></script><script>
+const el=id=>document.getElementById(id),rows=[],norm=s=>s.toLowerCase().replaceAll('ё','е');
+function render(){
+ const f=el('filter').value,q=norm(el('q').value.trim());
+ const found=rows.filter(r=>(!f||(f==='Без привязки'?!r.places.length:r.tags.includes(f)))&&norm(r.text+' '+r.places.map(p=>p.name).join(' ')).includes(q));
+ el('status').textContent=`Показано ${found.length} из ${rows.length} корректных реплик`;
+ const main=document.querySelector('main');main.replaceChildren();
+ for(const r of found){
+  const card=document.createElement('article'),link=document.createElement('a'),info=document.createElement('small');
+  link.href=r.url;link.target='_blank';link.rel='noopener';link.textContent=`▶ ${r.start} · №${r.id}`;
+  info.textContent=[...r.tags,...r.places.map(p=>p.name)].join(' · ');card.append(link,info,r.text);main.append(card);
+ }
+ el('save').disabled=!found.length;el('save').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(found,null,2)],{type:'application/json'}));a.download='bali-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+}
+async function load(){
+ const {meta,places}=window.BALI_GUIDE;
+ if(!meta?.sourceSrt)throw Error('Не задан путь к SRT в data.js.');
+ if(location.protocol==='file:')throw Error('Откройте гид через HTTP из корня проекта, а не как локальный файл.');
+ let res,text;
+ try{res=await fetch(meta.sourceSrt)}catch{throw Error('Не удалось запросить SRT. Проверьте соединение и доступ к '+meta.sourceSrt)}
+ if(!res.ok)throw Error('SRT: HTTP '+res.status+' — '+meta.sourceSrt);
+ try{text=await res.text()}catch{throw Error('Не удалось прочитать ответ с SRT. Повторите загрузку.')}
+ if(!text.trim())throw Error('Файл SRT пуст.');
+ const {valid,rejected,total}=parseCues(text);
+ if(!valid.length)throw Error('Нет корректных реплик SRT. Проверьте формат файла. Блоков: '+total);
+ el('errors').textContent=`Всего блоков: ${total}.`+(rejected.length?' Пропущены блоки: '+rejected.join(', '):'');
+ let lookup=cueIndex(places,[]);
+ try{
+  const geo=await fetch('places.geojson');
+  if(!geo.ok)throw Error();
+  const {features}=await geo.json();
+  if(!features.some(f=>Array.isArray(f.properties.quote_cues)))throw Error();
+  lookup=cueIndex(places,features);
+ }catch{el('errors').textContent+=' Дополнительные связи недоступны. Показаны только основные.'}
+ for(const {id,start,end,body,sec} of valid){
+  const tags=[];
+  if(money(body))tags.push('Деньги');
+  if(/советую|рекоменд|лучше|обязательно|стоит посетить/i.test(body))tags.push('Совет');
+  if(/опасн|осторож|скольз|не стоит|запрещ|аккуратн/i.test(body))tags.push('Риск');
+  rows.push({id,start,end,text:body,tags,verified:false,url:meta.videoUrl+'&t='+sec+'s',places:lookup(id)});
+ }
+ render();el('q').oninput=el('filter').onchange=render;
+}
+load().catch(e=>el('status').textContent='Ошибка загрузки: '+e.message);
+</script></html>
