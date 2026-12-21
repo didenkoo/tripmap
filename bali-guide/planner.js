@@ -3,18 +3,46 @@ const $=id=>document.getElementById(id), places=window.BALI_GUIDE.places, key=Pl
 let state=PlanStore.read(null,places), revision,busy=false;
 function warn(message='План изменён в другой вкладке. Перечитайте план.'){
  $('warning').textContent=message;
+ $('recover').hidden=true;
  document.querySelectorAll('#plan button,#list button').forEach(b=>b.disabled=true);
 }
 function restore(){
  if(busy)return;
+ state=PlanStore.read(null,places);
+ revision=undefined;
+ $('backup').hidden=$('recover').hidden=true;
  try{
   const raw=localStorage.getItem(key);
-  state=PlanStore.read(raw,places);
+  if(raw!==null){
+   $('backup').hidden=false;
+   $('backup').onclick=()=>download(raw);
+  }
+  const result=PlanStore.inspect(raw,places);
+  state=result.plan;
   revision=raw;
   $('warning').textContent='';
-  if(!navigator.locks)warn('Только чтение: Web Locks недоступен.');
+  if(result.readOnly){
+   warn('Только чтение. Недоступные ID: '+result.missing.join(', ')+(!navigator.locks?' Восстановление требует Web Locks.':''));
+   $('recover').hidden=!navigator.locks;
+   $('recover').onclick=()=>repair(raw,result.missing);
+  }else if(!navigator.locks)warn('Только чтение: Web Locks недоступен.');
  }catch{warn('План не прочитан. Запись отключена. Проверьте данные и повторите попытку.')}
  render();
+}
+function download(raw){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+ a.download='bali-original-'+Date.now()+'.json';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+async function repair(raw,ids){
+ if(busy||raw!==revision||!confirm('Удалить из всех дней, избранного и посещённых следующие ID: '+JSON.stringify(ids)+'? Перед записью будет создана локальная копия.'))return;
+ busy=true;$('recover').disabled=true;
+ try{
+  await PlanStore.recover(raw,places,ids);
+ }catch(err){warn('Восстановление не завершено. Перечитайте план. '+err.message);return}
+ finally{busy=false;$('recover').disabled=false}
+ restore();
 }
 async function edit(change,onlyDay){
  if(busy||$('warning').textContent)return;
@@ -41,8 +69,10 @@ function button(card,label,fn,disabled=false,onlyDay=false){
  b.onclick=()=>edit(fn,onlyDay);card.append(b);
 }
 function toggle(card,ids,id,on,off){
- const i=ids.indexOf(id);
- button(card,i<0?off:on,()=>i<0?ids.push(id):ids.splice(i,1));
+ button(card,ids.includes(id)?on:off,()=>{
+  const i=ids.indexOf(id);
+  if(i<0)ids.push(id);else ids.splice(i,1);
+ });
 }
 function cardFor(p,prefix=''){
  const card=document.createElement('article'),h=document.createElement('h3'),a=document.createElement('a');
@@ -52,7 +82,12 @@ function render(onlyDay=false){
  const day=state.days[$('day').selectedIndex],plan=$('plan'),list=$('list');
  plan.replaceChildren(day.length?'Остановок: '+day.length:'Добавьте места из списка ниже');
  day.forEach((id,i)=>{
-  const card=cardFor(places.find(p=>p.id===id),`${i+1}. `);
+  const p=places.find(p=>p.id===id);
+  if(!p){
+   const item=document.createElement('article');
+   item.textContent=`${i+1}. Недоступное место: ${id}`;plan.append(item);return;
+  }
+  const card=cardFor(p,`${i+1}. `);
   for(const d of [-1,1])button(card,d<0?'↑ Выше':'↓ Ниже',()=>{day.splice(i,1);day.splice(i+d,0,id)},i+d<0||i+d>=day.length,true);
   button(card,'Убрать',()=>day.splice(i,1));plan.append(card);
  });

@@ -4,9 +4,14 @@ PlanStore.read(null,places).days.forEach((_,i)=>day.add(new Option(i+1,i)));
 function refresh(){
  stops.replaceChildren();buttons.forEach(b=>b.disabled=true);
  try{
-  const plan=PlanStore.read(localStorage.getItem(PlanStore.key),places);
+  const {plan,missing}=PlanStore.inspect(localStorage.getItem(PlanStore.key),places);
   const ids=plan.days[day.selectedIndex];
   if(!ids.length){notice.textContent='Нет остановок. Добавьте их в план в этом браузере.';return}
+  const unavailable=ids.filter(id=>missing.includes(id));
+  if(unavailable.length){
+   notice.textContent='Экспорт дня остановлен. Недоступные ID: '+unavailable.join(', ')+'. Откройте «Мой план».';
+   return;
+  }
   const points=ids.map((id,i)=>{
    const {name,lat,lng,geoPrecision}=places.find(p=>p.id===id);
    if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)throw Error();
