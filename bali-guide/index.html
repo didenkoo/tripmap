@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="Интерактивная карта мест из большого путешествия по Бали: 26 локаций, автомобильный маршрут, таймкоды и цитаты из расшифровки.">
+  <title>Бали по расшифровке — карта путешествия</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#places">Перейти к списку мест</a>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="О путешествии и список мест">
+      <header class="hero">
+        <div class="hero__top">
+          <p class="eyebrow">Большой выпуск · Бали · Часть 1</p>
+          <span class="hero__stamp" aria-hidden="true">BALI</span>
+        </div>
+        <h1>Бали,<br><em>прочитанный</em><br>по дорогам</h1>
+        <p class="lede">26 мест и один автомобильный маршрут из путешествия Эльдара Казбаева. Выбирайте точку на карте или в списке — и смотрите, где именно об этом говорится в видео.</p>
+        <div class="hero__source">
+          <a class="video-pill" href="https://www.youtube.com/watch?v=rYwbqscWr_I" target="_blank" rel="noopener noreferrer">
+            <span class="video-pill__play" aria-hidden="true">▶</span>
+            <span>Первоисточник</span>
+            <span class="video-pill__time">57:45</span>
+          </a>
+          <span class="hero__author">Эльдар Казбаев</span>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>локаций</dt><dd id="stat-places">26</dd></div>
+          <div><dt>на маршруте</dt><dd id="stat-route">14</dd></div>
+          <div><dt>линия маршрута</dt><dd id="stat-distance">170,2 км</dd></div>
+        </dl>
+      </header>
+
+      <section class="controls" aria-label="Поиск и фильтры">
+        <label class="search-box" for="search">
+          <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m15.7 15.7 5 5"/></svg>
+          <span class="visually-hidden">Поиск по местам</span>
+          <input id="search" type="search" placeholder="Найти водопад, озеро, район…" autocomplete="off" spellcheck="false">
+        </label>
+
+        <div class="controls__row">
+          <div class="filters" role="group" aria-label="Какие места показывать">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span id="count-all">26</span></button>
+            <button class="filter" type="button" data-filter="route" aria-pressed="false">На маршруте <span id="count-route">14</span></button>
+            <button class="filter" type="button" data-filter="context" aria-pressed="false">Вне маршрута <span id="count-context">12</span></button>
+          </div>
+        </div>
+
+        <div class="controls__row controls__row--bottom">
+          <label class="route-switch" for="route-toggle">
+            <input id="route-toggle" type="checkbox" checked>
+            <span class="route-switch__track" aria-hidden="true"><span class="route-switch__knob"></span></span>
+            <span>Линия маршрута</span>
+          </label>
+          <button class="text-button" id="reset-button" type="button" hidden>Сбросить</button>
+        </div>
+      </section>
+
+      <div class="list-head">
+        <h2 id="list-title">Места в порядке рассказа</h2>
+        <span class="list-count" id="result-count" aria-live="polite"></span>
+      </div>
+
+      <ol class="places" id="places" aria-labelledby="list-title"></ol>
+      <p class="empty-state" id="empty-state" hidden>Ничего не найдено. Попробуйте другое слово или сбросьте фильтр.</p>
+
+      <footer class="sidebar-footer">
+        <details class="about">
+          <summary>Как сделана эта карта</summary>
+          <p>Текст и таймкоды взяты из русских субтитров YouTube. Описания — пересказ слов автора; ошибки распознавания в цитатах сохранены.</p>
+          <p>Линия маршрута — реконструкция по порядку посещений и путевым точкам (FOSSGIS/OSRM, автомобильный профиль), а не GPS-трек. Точнее — в <a href="routes.md">описании маршрутов</a> и <a href="README.md">методике</a>.</p>
+          <p>Карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Библиотеки: <a href="vendor/leaflet/LICENSE">Leaflet</a> и <a href="vendor/markercluster/MIT-LICENCE.txt">Leaflet.markercluster</a>.</p>
+        </details>
+        <p class="sidebar-footer__links"><a href="places.md">Все места текстом</a><span>·</span><a href="routes.geojson">GeoJSON маршрута</a><span>·</span><a href="places.geojson">GeoJSON мест</a></p>
+      </footer>
+    </aside>
+
+    <main class="map-pane" aria-label="Интерактивная карта Бали">
+      <div class="map-brand" aria-hidden="true">Бали <i>по расшифровке</i></div>
+      <div id="map" role="application" aria-label="Карта локаций и автомобильного маршрута по Бали"></div>
+
+      <div class="map-tools">
+        <button id="fit-button" class="map-tool" type="button" title="Показать все места и маршрут">Показать всё</button>
+      </div>
+
+      <details class="map-legend" open>
+        <summary>Обозначения</summary>
+        <ul>
+          <li><span class="legend-line" aria-hidden="true"></span>реконструированный маршрут</li>
+          <li><span class="legend-dot legend-dot--nature" aria-hidden="true"></span>природа и горы</li>
+          <li><span class="legend-dot legend-dot--culture" aria-hidden="true"></span>культура и архитектура</li>
+          <li><span class="legend-dot legend-dot--coast" aria-hidden="true"></span>побережье</li>
+          <li><span class="legend-dot legend-dot--stay" aria-hidden="true"></span>жильё и релакс</li>
+          <li><span class="legend-dot legend-dot--experience" aria-hidden="true"></span>впечатления и активности</li>
+          <li><span class="legend-dot legend-dot--context" aria-hidden="true"></span>вне маршрута</li>
+        </ul>
+      </details>
+
+      <p class="map-caption"><span>Маршрут</span> Убуд → Ловина <span class="map-caption__dot">·</span> ≈170,2 км</p>
+      <div class="map-loading" id="map-loading">Загружаем карту…</div>
+    </main>
+  </div>
+
+  <noscript>
+    <p class="noscript">Для интерактивной карты нужен JavaScript. Все локации и ссылки на видео доступны в файле <a href="places.md">places.md</a>.</p>
+  </noscript>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="Tripmap — интерактивные путеводители по видео: Бали и Рим на карте, с маршрутами, таймкодами и цитатами.">
+  <title>Tripmap — путеводители по видео</title>
+  <style>
+    :root { --ink: #1d2c28; --forest: #173e35; --forest-deep: #0e2d26; --paper: #f4efe5; --card: #fcf9f2; --line: #d8cdbb; --gold: #d8aa62; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; color: #f7f0e2;
+      background: radial-gradient(ellipse at 100% 0%, rgba(216,170,98,.28), transparent 42rem), radial-gradient(ellipse at 0% 100%, rgba(89,133,117,.35), transparent 45rem), linear-gradient(145deg, #234b41 0%, #173e35 54%, #0c2b24 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100% - 36px, 1040px); margin: 0 auto; padding: clamp(44px, 9vw, 100px) 0 46px; }
+    .eyebrow { margin: 0 0 18px; color: var(--gold); font-size: 11px; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(2.8rem, 7vw, 5.7rem); font-weight: 500; letter-spacing: -.045em; line-height: .92; }
+    h1 em { color: #e6ba72; font-weight: 400; }
+    .lead { max-width: 50ch; margin: 22px 0 38px; color: #dce7de; font-size: clamp(15px, 2vw, 18px); line-height: 1.6; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card {
+      display: flex; flex-direction: column; min-height: 310px; padding: 26px;
+      border: 1px solid rgba(244,223,184,.22); border-radius: 18px;
+      background: rgba(255,250,240,.08); color: #f7f0e2; text-decoration: none;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: rgba(244,223,184,.55); background: rgba(255,250,240,.13); color: #fff; }
+    .card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .tag { color: var(--gold); font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .card h2 { margin: 17px 0 10px; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 500; line-height: 1; }
+    .card p { margin: 0 0 24px; color: #cddbd2; font-size: 14px; line-height: 1.55; }
+    .card .go { margin-top: auto; color: #f4dfb8; font-size: 13px; font-weight: 700; }
+    footer { margin-top: 34px; color: #a8bdb2; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 680px) { .cards { grid-template-columns: 1fr; } .card { min-height: 250px; } main { padding-top: 44px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Tripmap</p>
+    <h1>Места из видео —<br><em>на карте</em></h1>
+    <p class="lead">Интерактивные путеводители, собранные по расшифровкам YouTube: маршруты, точные таймкоды, координаты и цитаты.</p>
+    <div class="cards">
+      <a class="card" href="bali-guide/">
+        <span class="tag">Бали · 57:45</span>
+        <h2>Бали,<br>о котором вы не знали</h2>
+        <p>26 мест и автомобильный маршрут с юга на север: водопады, озёра, Хандара, Desa Eko и дельфины в Ловине.</p>
+        <span class="go">Открыть интерактивную карту →</span>
+      </a>
+      <a class="card" href="rome-guide/">
+        <span class="tag">Рим · 1:11:41</span>
+        <h2>Рим,<br>прочитанный по улицам</h2>
+        <p>42 локации и пеший маршрут от Пьяцца-дель-Пополо до Колизея: улицы, дворцы, фонтаны и история.</p>
+        <span class="go">Открыть интерактивную карту →</span>
+      </a>
+    </div>
+    <footer>Карты — OpenStreetMap и Leaflet. Данные — по расшифровкам одноимённых видео на YouTube.</footer>
+  </main>
+</body>
+</html>

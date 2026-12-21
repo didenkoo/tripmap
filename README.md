@@ -1,0 +1,68 @@
+# Загрузка расшифровок YouTube
+
+Готовые разборы расшифровок:
+
+- [bali-guide/README.md](bali-guide/README.md) — Бали: 26 локаций, автомобильный маршрут, геометки и интерактивная карта;
+- [rome-guide/README.md](rome-guide/README.md) — Рим: 42 локации, пеший маршрут, геометки и интерактивная карта.
+
+Чтобы открыть путеводитель по Бали на iPhone в той же Wi-Fi сети, запустите `bali-guide/serve-lan.command` и введите напечатанный адрес в Safari.
+
+Скрипт `youtube_transcript.py` получает субтитры видео через `yt-dlp` и сохраняет:
+
+- читаемый текст, разбитый на абзацы, — `* — расшифровка.txt`;
+- субтитры с таймкодами — `* — субтитры.srt`.
+
+Если для нужного языка есть загруженные автором субтитры, скрипт выберет их; иначе — автоматическую расшифровку YouTube. Тексты автоматических субтитров сохраняются без ручной корректуры, поэтому в именах собственных и пунктуации возможны ошибки.
+
+## Установка
+
+Нужен Python 3.10 или новее.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+## Использование
+
+```bash
+# Оригинальный язык видео (по умолчанию), файлы появятся в transcripts/
+.venv/bin/python youtube_transcript.py "https://www.youtube.com/watch?v=YqxAx3g7dR0"
+
+# Несколько видео за один запуск
+.venv/bin/python youtube_transcript.py URL1 URL2
+
+# Список ссылок из файла (по одной в строке; строки с # игнорируются)
+.venv/bin/python youtube_transcript.py --batch-file urls.txt
+
+# Конкретные языки в порядке приоритета
+.venv/bin/python youtube_transcript.py -l ru,en -o transcripts URL
+
+# Посмотреть доступные дорожки, ничего не скачивая
+.venv/bin/python youtube_transcript.py --list-languages URL
+```
+
+Вместо полной ссылки можно передать 11-символьный ID видео. Повторный запуск не скачивает уже готовые файлы; для обновления используйте `--overwrite`.
+
+## Параметры
+
+| Параметр | Назначение |
+|---|---|
+| `-l, --language LANG` | Код языка (`ru`, `en`, …), список через запятую или `original`. По умолчанию берётся язык оригинала. |
+| `-o, --output-dir DIR` | Каталог для результатов. По умолчанию `transcripts`. |
+| `--batch-file FILE` | Читает ссылки из файла. |
+| `--list-languages` | Показывает ручные и автоматические дорожки. |
+| `--overwrite` | Перезаписывает существующие файлы. |
+| `--cookies FILE` | Cookies в формате Netscape для видео, требующих входа в аккаунт. |
+
+Файлы называются по схеме `<название> [<ID видео>, <язык>] — расшифровка.txt` и `… — субтитры.srt`. Если YouTube начал отвечать ошибкой, сначала обновите `yt-dlp`:
+
+```bash
+.venv/bin/python -m pip install -U -r requirements.txt
+```
+
+Проверить сам скрипт без обращения к YouTube:
+
+```bash
+.venv/bin/python -m unittest discover -s tests
+```

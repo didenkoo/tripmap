@@ -1,0 +1,1298 @@
+{
+  "type": "FeatureCollection",
+  "name": "Bali guide places",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ubud",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.2622378,
+          -8.496143
+        ]
+      },
+      "properties": {
+        "id": "ubud",
+        "order": 1,
+        "scope": "route",
+        "theme": "culture",
+        "kind": "Культурный центр",
+        "name": "Убуд",
+        "name_local": "Ubud",
+        "description": "Культурная и духовная столица Бали, которую автор за шесть лет жизни на острове выбрал своей базой. По его словам, здесь сильнее чувствуется балийская культура: мастера по дереву и камню, деревни художников, ежедневные церемонии, танцы кечак, рисовые поля, зелёные улицы и кафе. В Убуде прохладнее и меньше пробок, чем на побережье.",
+        "quote": "И на десерт я оставил вам район в центре острова, духовную и культурную столицу Бали, которая носит название Убуд. Убуд. Убуд. И начнём со знакомства с деревней. Культура Бали - это, в первую очередь сами балийцы. А вбуде можно увидеть, на что они действительно способны. Здесь работают мастера по дереву, создают мебель вручную, обрабатывают камень для храмов и домов. Есть целые деревни художников и других творческих людей. Это настоящая кузница болийского искусства. А вот туристическая часть",
+        "time": 788,
+        "timecode": "13:08",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=788s",
+        "links": [
+          {
+            "time": 788,
+            "timecode": "13:08",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=788s"
+          },
+          {
+            "time": 799,
+            "timecode": "13:19",
+            "label": "Ремёсла и галереи",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=799s"
+          },
+          {
+            "time": 892,
+            "timecode": "14:52",
+            "label": "Церемонии и танцы кечак",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=892s"
+          },
+          {
+            "time": 992,
+            "timecode": "16:32",
+            "label": "Почему автор выбрал Убуд",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=992s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap relation 20447626 (Ubud)",
+        "primary_cue": 117,
+        "quote_cues": [
+          117,
+          122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "air-terjun-nungnung",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.2291906,
+          -8.3286731
+        ]
+      },
+      "properties": {
+        "id": "air-terjun-nungnung",
+        "order": 2,
+        "scope": "route",
+        "theme": "nature",
+        "kind": "Водопад",
+        "name": "Водопад Нунгнунг",
+        "name_local": "Nungnung Waterfall",
+        "description": "Мощный горный водопад и любимое место силы автора. К нему спускаются по длинной лестнице; после сильных дождей возможны камнепады. Автор описывает спуск к воде как практику очищения.",
+        "quote": "Ребят, добро пожаловать на самый мощный водопад на Вале. Это Нунгнун, он же мой самый любимый водопад.",
+        "time": 1434,
+        "timecode": "23:54",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1434s",
+        "links": [
+          {
+            "time": 1434,
+            "timecode": "23:54",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1434s"
+          },
+          {
+            "time": 1356,
+            "timecode": "22:36",
+            "label": "Приезд к водопаду",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1356s"
+          },
+          {
+            "time": 1509,
+            "timecode": "25:09",
+            "label": "Практика очищения",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1509s"
+          }
+        ],
+        "geo_precision": "waterfall",
+        "geo_source": "OpenStreetMap node 5234482708 (Nungnung waterfall)",
+        "primary_cue": 211,
+        "quote_cues": [
+          211,
+          212
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kebun-stroberi-bedugul",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.163223,
+          -8.271758
+        ]
+      },
+      "properties": {
+        "id": "kebun-stroberi-bedugul",
+        "order": 3,
+        "scope": "route",
+        "theme": "experience",
+        "kind": "Фермы",
+        "name": "Клубничные фермы Бедугула",
+        "name_local": "Strawberry farms near Bedugul",
+        "description": "Клубничные фермы в прохладном высокогорье Бедугула. Автор собирает ягоды, пробует клубничное молоко без сахара и мороженое, а цену называет около 4 долларов за килограмм. Конкретная ферма в видео не названа.",
+        "quote": "Помимо клубники, которую мы собрали, здесь делают свежее молоко из клубники без сахара, состевия и мороженое. Ну а сколько же стоит это балийское удовольствие? Примерно 4 доллара за килограмм клубники. По мне так весьма доступно. А венцом местной кулинарной фантазии становится.",
+        "time": 1729,
+        "timecode": "28:49",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1729s",
+        "links": [
+          {
+            "time": 1729,
+            "timecode": "28:49",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1729s"
+          },
+          {
+            "time": 1695,
+            "timecode": "28:15",
+            "label": "Клубника в горах",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1695s"
+          },
+          {
+            "time": 1734,
+            "timecode": "28:54",
+            "label": "Цена и вкус",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1734s"
+          }
+        ],
+        "geo_precision": "approximate_roadside_area",
+        "geo_source": "Wikivoyage, Bedugul: Strawberry Stop — ориентир на трассе между озёрами; конкретная ферма из видео не названа",
+        "primary_cue": 248,
+        "quote_cues": [
+          248,
+          250
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bedugul-karina",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1712763,
+          -8.284796
+        ]
+      },
+      "properties": {
+        "id": "bedugul-karina",
+        "order": 4,
+        "scope": "route",
+        "theme": "nature",
+        "kind": "Горный район",
+        "name": "Бедугул и дом Карины",
+        "name_local": "Bedugul",
+        "description": "Горный район на месте древнего вулкана с плодородной почвой. Здесь автор заезжает к Карине из России, которая уже три года живёт на севере Бали. Она показывает арендованный дом на горе — гостиную, кухню, спальни, балкон и сад с питомцами; точный адрес в видео не назван.",
+        "quote": "чему. Район Бедугул - это кратер вулкана. Когда-то здесь был вулкан. Я не знаю, что с ним случилось, потому что всё это был пепел. Из-за этого очень плодородная земля здесь. Из-за этого тут всё растёт. Вот можно просто палку вставить в в землю, и она через какое-то время начинает свисти. Это, кстати, Карина. Родом из России. Живёт она на севере Бали уже 3 года. Карина арендует небольшой дом на горе, сделанный японскими мастерами. И вот небольшой обзор на её дом. Тут есть гостиная,",
+        "time": 1752,
+        "timecode": "29:12",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1752s",
+        "links": [
+          {
+            "time": 1752,
+            "timecode": "29:12",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1752s"
+          },
+          {
+            "time": 1769,
+            "timecode": "29:29",
+            "label": "Знакомство с Кариной",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1769s"
+          },
+          {
+            "time": 1774,
+            "timecode": "29:34",
+            "label": "Дом на горе",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1774s"
+          },
+          {
+            "time": 1878,
+            "timecode": "31:18",
+            "label": "Сад и питомцы",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1878s"
+          }
+        ],
+        "geo_precision": "approximate_locality",
+        "geo_source": "OpenStreetMap node 13267721283 (Bedugul); координата показывает район, а не конкретный дом",
+        "primary_cue": 252,
+        "quote_cues": [
+          252,
+          256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "danau-tamblingan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0968466,
+          -8.2570611
+        ]
+      },
+      "properties": {
+        "id": "danau-tamblingan",
+        "order": 5,
+        "scope": "route",
+        "theme": "nature",
+        "kind": "Озеро",
+        "name": "Озеро Тамблинган",
+        "name_local": "Danau Tamblingan",
+        "description": "Вулканическое озеро на севере Бали на высоте около 1200 м. Вместе с озером Буян его называют озёрами-близнецами; здесь часто бывают туманы. Автор выбирает берег для первой ночёвки: моторных лодок нет, только деревянные каноэ.",
+        "quote": "Мы на озере Тамблинган, одно из вулканических озёр севера Бали. Рядом с Тамблинганом есть ещё озеро Буян. Они разделены узким хребтом, из-за чего местные называют их озёрами близнецами. Высота озера около 1.200 м над уровнем моря. И из-за этого здесь часто туманы, а от облаков можно прямо руками достать. Главный символ озера - это старинный",
+        "time": 1918,
+        "timecode": "31:58",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1918s",
+        "links": [
+          {
+            "time": 1918,
+            "timecode": "31:58",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1918s"
+          },
+          {
+            "time": 1967,
+            "timecode": "32:47",
+            "label": "Кемпинг на озере",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1967s"
+          },
+          {
+            "time": 1975,
+            "timecode": "32:55",
+            "label": "Только деревянные каноэ",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1975s"
+          }
+        ],
+        "geo_precision": "lake_centre",
+        "geo_source": "OpenStreetMap way 1447091495 (Danau Tamblingan)",
+        "primary_cue": 276,
+        "quote_cues": [
+          276,
+          279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pura-ulun-danu-tamblingan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0914312,
+          -8.2641727
+        ]
+      },
+      "properties": {
+        "id": "pura-ulun-danu-tamblingan",
+        "order": 6,
+        "scope": "route",
+        "theme": "culture",
+        "kind": "Храм",
+        "name": "Храм Улун Дану Тамблинган",
+        "name_local": "Pura Ulun Danu Tamblingan",
+        "description": "Старинный храм на берегу Тамблицана, который в сезон дождей частично уходит в воду; вокруг — джунгли и горы. Автор называет его главным символом озера.",
+        "quote": "храм Пура Уундану Таммблинган, который частично уходит в воду в сезон дождей, создавая потрясающий вид, а вокруг джунгли и горы. Здесь мы решили сделать нашу первую кэмпночёвку.",
+        "time": 1945,
+        "timecode": "32:25",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1945s",
+        "links": [
+          {
+            "time": 1945,
+            "timecode": "32:25",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1945s"
+          },
+          {
+            "time": 1967,
+            "timecode": "32:47",
+            "label": "Ночёвка поблизости",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1967s"
+          }
+        ],
+        "geo_precision": "temple",
+        "geo_source": "OpenStreetMap way 1206828267 (Pura Ulun Danu Tamblingan)",
+        "primary_cue": 280,
+        "quote_cues": [
+          280,
+          281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "handara-gate",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1583197,
+          -8.2530654
+        ]
+      },
+      "properties": {
+        "id": "handara-gate",
+        "order": 7,
+        "scope": "route",
+        "theme": "culture",
+        "kind": "Ворота",
+        "name": "Ворота Хандара",
+        "name_local": "Handara Gate",
+        "description": "Знаменитые ворота на севере Бали. Автор советует приезжать рано утром, чтобы не стоять в очереди, и рассказывает, что за воротами начинается территория отеля Handara.",
+        "quote": "И первое очевидное и популярное - это знаменитые ворота Хандара, которые лет сем назад были ещё пустыми и не собирали большую популярность. Но с приходом блогеров балицы быстро поняли, что нужно поставить шлагбаум и организовать билеты. Если вы хотите посетить эту популярную локацию, но не хотите стоять в очереди, то мой вам совет: приезжайте рано утром. А теперь лайфхак.",
+        "time": 2312,
+        "timecode": "38:32",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2312s",
+        "links": [
+          {
+            "time": 2312,
+            "timecode": "38:32",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2312s"
+          },
+          {
+            "time": 2334,
+            "timecode": "38:54",
+            "label": "Лайфхак за воротами",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2334s"
+          },
+          {
+            "time": 2358,
+            "timecode": "39:18",
+            "label": "Территория отеля",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2358s"
+          }
+        ],
+        "geo_precision": "gate",
+        "geo_source": "OpenStreetMap node 5273128322 (Handara Gate / Balinese Gates)",
+        "primary_cue": 327,
+        "quote_cues": [
+          327,
+          330
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "handara-golf-resort",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.161626,
+          -8.2470399
+        ]
+      },
+      "properties": {
+        "id": "handara-golf-resort",
+        "order": 8,
+        "scope": "route",
+        "theme": "experience",
+        "kind": "Гольф-курорт",
+        "name": "Гольф-курорт Хандара",
+        "name_local": "Handara Golf & Resort Bali",
+        "description": "Гольф-курорт на территории комплекса Handara, открытый, по словам автора, в 1976 году. Здесь есть поле для новичков и профессионалов, кафе и рестораны; в 2015 и 2019 годах курорт получал награду как лучший гольф-курорт Индонезии.",
+        "quote": "За воротами открывается огромная территория отеля Хандара, который был открыт в 1976 году. Здесь раскинулась зелёная зона с атмосферой альпийской деревушки, спрятанной среди гор. А главная фишка этого места Golf. Играть здесь могут и новички, и профессионалы. А в 2015 и 2019 годах отель даже получил награду как лучший гольф курорта Индонезии. Ну и, конечно, на территории есть множество кафе и ресторанов.",
+        "time": 2358,
+        "timecode": "39:18",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2358s",
+        "links": [
+          {
+            "time": 2358,
+            "timecode": "39:18",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2358s"
+          },
+          {
+            "time": 2374,
+            "timecode": "39:34",
+            "label": "Поле для гольфа",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2374s"
+          },
+          {
+            "time": 2380,
+            "timecode": "39:40",
+            "label": "Награды курорта",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2380s"
+          }
+        ],
+        "geo_precision": "golf_course",
+        "geo_source": "OpenStreetMap way 129317885 (Handara Golf & Resort Bali)",
+        "primary_cue": 333,
+        "quote_cues": [
+          333,
+          337
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jero-wild-animals",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1743371,
+          -8.2968148
+        ]
+      },
+      "properties": {
+        "id": "jero-wild-animals",
+        "order": 9,
+        "scope": "route",
+        "theme": "experience",
+        "kind": "Приют животных",
+        "name": "Джеро и дикие животные",
+        "name_local": "Jero & Wild Animals",
+        "description": "Дом местного друга автора Джеро, который лечит и выхаживает диких животных. В видео — летучие лисицы, орлы, слепой ловак Роки, питоны и кобра; Джеро рассказывает, как пережил укус чёрной мамбы. По словам автора, животные попадают сюда после встреч с людьми.",
+        "quote": "Здорово. Вар Джеро мой давний друг и так вышло, что его история в том, что вместе с ним живут совершенно разные животные, которых в обычной жизни вы навряд ли встретите. Много людей со всего острова звонят мне. Если они видят, что какое-то животное нуждается в помощи, они говорят мне и привозят животных ко мне домой. Это летучие лисицы. Двоих я забрал с фермы. У них",
+        "time": 2435,
+        "timecode": "40:35",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2435s",
+        "links": [
+          {
+            "time": 2435,
+            "timecode": "40:35",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2435s"
+          },
+          {
+            "time": 2514,
+            "timecode": "41:54",
+            "label": "Питомцы Джеро",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2514s"
+          },
+          {
+            "time": 2635,
+            "timecode": "43:55",
+            "label": "История укуса чёрной мамбы",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2635s"
+          },
+          {
+            "time": 2712,
+            "timecode": "45:12",
+            "label": "Миссия помогать природе",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2712s"
+          }
+        ],
+        "geo_precision": "official_pin",
+        "geo_source": "Google Maps, место «Jero и дикие животные», ссылка из описания видео (maps.app.goo.gl/fJyPjH3yCbn642qZ6)",
+        "primary_cue": 343,
+        "quote_cues": [
+          343,
+          346
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "munduk",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0777059,
+          -8.2683683
+        ]
+      },
+      "properties": {
+        "id": "munduk",
+        "order": 10,
+        "scope": "route",
+        "theme": "nature",
+        "kind": "Район",
+        "name": "Мундук",
+        "name_local": "Munduk",
+        "description": "Горный район на севере Бали. По словам автора, последние пять лет он возвращается сюда в своё «секретное место силы» — эко-отель Desa Eko.",
+        "quote": "мы переместимся в район Мундук, где я хочу открыть вам моё секретное место силы, куда я приезжаю последние 5 лет. И это гостиница, которая максимально в коннекте с природой.",
+        "time": 2784,
+        "timecode": "46:24",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2784s",
+        "links": [
+          {
+            "time": 2784,
+            "timecode": "46:24",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2784s"
+          },
+          {
+            "time": 2802,
+            "timecode": "46:42",
+            "label": "Отель в районе Мундук",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2802s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap relation 20447774 (Munduk)",
+        "primary_cue": 391,
+        "quote_cues": [
+          391,
+          392
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "desa-eko",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0761024,
+          -8.2539998
+        ]
+      },
+      "properties": {
+        "id": "desa-eko",
+        "order": 11,
+        "scope": "route",
+        "theme": "stay",
+        "kind": "Эко-глэмпинг",
+        "name": "Деса Эко",
+        "name_local": "Desa Eko",
+        "description": "Эко-глэмпинг в районе Мундука, который автор называет «райским садом» и своим местом силы. Номера-палатки названы в честь фруктов — манго, какао, папайя, авокадо. Внутри — кровать и тент вместо стены; в комплексе есть кафе, йога-площадка и спуск к реке. Автор отмечает минимум бетона и металла.",
+        "quote": "Представьте, вы живёте на природе с таким видом, а внизу шум реки, тотальный релакс и наполнение, чем я, собственно, тут и занимаюсь, когда устаю от суеты деревенской жизни у Буда либо Ченгу. Конкретно это место называется Деса эко, что дословно земля эко. Тут всё натуральное, экологичное, свои огороды и сады. Этот отельчик я называю просто райским садом. Вы посмотрите, здесь всё зелёное, разноцветное. Здесь даже туалет выглядит как домик из сказки. Называются такие отели глемпингами. Это что-то среднее между отелем и палаткой. Все номера делятся по названиям плодов. Есть палатка манго, какао, папая, а мы живём в авокадо. А теперь самый",
+        "time": 2813,
+        "timecode": "46:53",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2813s",
+        "links": [
+          {
+            "time": 2813,
+            "timecode": "46:53",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2813s"
+          },
+          {
+            "time": 2833,
+            "timecode": "47:13",
+            "label": "Домики-палатки",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2833s"
+          },
+          {
+            "time": 2954,
+            "timecode": "49:14",
+            "label": "Утро в Desa Eko",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2954s"
+          },
+          {
+            "time": 2995,
+            "timecode": "49:55",
+            "label": "Йога",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=2995s"
+          },
+          {
+            "time": 3028,
+            "timecode": "50:28",
+            "label": "Спуск к реке",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3028s"
+          }
+        ],
+        "geo_precision": "hotel",
+        "geo_source": "Google Maps, место Desa Eko, ссылка из описания видео (maps.app.goo.gl/w1KmjZdYB3V1JLgAA)",
+        "primary_cue": 395,
+        "quote_cues": [
+          393,
+          399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lembah-air-terjun-desa-eko",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0735482,
+          -8.2542205
+        ]
+      },
+      "properties": {
+        "id": "lembah-air-terjun-desa-eko",
+        "order": 12,
+        "scope": "route",
+        "theme": "nature",
+        "kind": "Прогулка у реки",
+        "name": "Долина водопадов под Деса Эко",
+        "name_local": "River valley below Desa Eko",
+        "description": "Прогулка вдоль реки по «долине водопадов» ниже Desa Eko. Автор советует идти утром, пока на тропе почти нет туристов; конкретное название водопада в видео не звучит.",
+        "quote": "А потом рекомендую прогуляться вдоль реки по долине водопадов, что мы сейчас с вами и сделаем. Я с вами делюсь секретными местами, чтобы вы прожили бали, которые не проживают многие. И вот здесь, например, практически нет туристов, либо вообще нет, если вы пойдёте с утра. И вот мы пока никого не встретили. А это на популярном бале стоит дорого.",
+        "time": 3028,
+        "timecode": "50:28",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3028s",
+        "links": [
+          {
+            "time": 3028,
+            "timecode": "50:28",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3028s"
+          },
+          {
+            "time": 3041,
+            "timecode": "50:41",
+            "label": "Утро без туристов",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3041s"
+          }
+        ],
+        "geo_precision": "approximate_nearby_valley",
+        "geo_source": "OpenStreetMap node 5952658647 (Golden Valley Waterfall) — ближайший ориентир у Desa Eko; водопад в видео не назван",
+        "primary_cue": 417,
+        "quote_cues": [
+          417,
+          420
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lovina",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0245321,
+          -8.1609242
+        ]
+      },
+      "properties": {
+        "id": "lovina",
+        "order": 13,
+        "scope": "route",
+        "theme": "coast",
+        "kind": "Побережье",
+        "name": "Ловина",
+        "name_local": "Lovina Beach",
+        "description": "Прибрежная деревня и пляж на севере Бали, известные рассветными прогулками к дельфинам. Автор выходит в море в 6 утра на традиционной лодке-джукунге с боковыми крыльями; такие лодки делают вручную и ярко раскрашивают.",
+        "quote": "Так круто. Сразу из машины выходишь и сразу в лодку. Саламатгила. Лавина - это место, где главным символом являются дельфины. И тут они живут в своей естественной среде. К ним мы сейчас и поедем на традиционной баллийской лодке Джукун. Это узкая деревянная лодка с боковыми крыльями, которые помогают ей держаться на волнах. И до сих пор они изготавливаются вручную и раскрашиваются в яркие цвета для красоты и чтобы отгонять злых духов. На таких лодках рыбаки выходят в океан за рыбой, а туристы в лавине встречать рассвет и дельфинов.",
+        "time": 3184,
+        "timecode": "53:04",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3184s",
+        "links": [
+          {
+            "time": 3184,
+            "timecode": "53:04",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3184s"
+          },
+          {
+            "time": 3205,
+            "timecode": "53:25",
+            "label": "Лодки-джукунги",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3205s"
+          },
+          {
+            "time": 3229,
+            "timecode": "53:49",
+            "label": "Рассвет в 6 утра",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3229s"
+          }
+        ],
+        "geo_precision": "beach",
+        "geo_source": "OpenStreetMap way 285154447 (Lovina Beach)",
+        "primary_cue": 433,
+        "quote_cues": [
+          433,
+          438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "delfiny-lovina",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0245,
+          -8.135
+        ]
+      },
+      "properties": {
+        "id": "delfiny-lovina",
+        "order": 14,
+        "scope": "route",
+        "theme": "experience",
+        "kind": "Морская прогулка",
+        "name": "Дельфины у Ловины",
+        "name_local": "Lovina dolphin watching",
+        "description": "Рассветная морская прогулка из Ловины: дельфины в открытом море и возможность спуститься к ним в воду. По словам автора, по пути к дельфинам лодки соревнуются в скорости; лучшие шансы — у внимательных и удачливых.",
+        "quote": "Фишка этого места в том, что вы не просто смотрите снаружи на дельфинов. Вы можете погрузиться под воду, а водка будет вас вести, а вы будете держаться за палку. И вот это самый топ. Где ещё такое, я не знаю. Сейчас будем смотреть на дельфинов под водой.",
+        "time": 3302,
+        "timecode": "55:02",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3302s",
+        "links": [
+          {
+            "time": 3302,
+            "timecode": "55:02",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3302s"
+          },
+          {
+            "time": 3229,
+            "timecode": "53:49",
+            "label": "Рассветный выезд",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3229s"
+          },
+          {
+            "time": 3247,
+            "timecode": "54:07",
+            "label": "Дельфины рядом",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3247s"
+          },
+          {
+            "time": 3366,
+            "timecode": "56:06",
+            "label": "Плавание под водой",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3366s"
+          }
+        ],
+        "geo_precision": "approximate_sea_area",
+        "geo_source": "Ориентировочная акватория примерно в 3 км к северу от Ловины по описанию 20-минутного пути на лодке; точное место в видео не указано",
+        "primary_cue": 446,
+        "quote_cues": [
+          446,
+          448
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "canggu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1436048,
+          -8.6399025
+        ]
+      },
+      "properties": {
+        "id": "canggu",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Район",
+        "name": "Чангу",
+        "name_local": "Canggu",
+        "description": "Популярный район экспатов, блогеров и онлайн-предпринимателей. Автор хвалит волны и школы сёрфинга, закаты, кафе, спорт и падел, но отмечает переполненность, стройки, шум и пробки. По его словам, сам он перебрался выше, в Сесех.",
+        "quote": "Чингу - это любимый район экспатов, мекоблогеров и онлайн-бизнесменов. Тут чаще приезжают именно на пожить, а не посетить Бали. Здесь есть пляж, на котором не получится поплавать из-за волн, а иногда ещё и мусор приплывает на зимовку. Многие, приезжая сюда в надежде на Райское Баунти, получают совсем не то и разочаровываются. Но, несмотря на это, Чингуй - это самый популярный район на Бале. И вот в чём его фишки. Тут",
+        "time": 365,
+        "timecode": "06:05",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=365s",
+        "links": [
+          {
+            "time": 365,
+            "timecode": "06:05",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=365s"
+          },
+          {
+            "time": 411,
+            "timecode": "06:51",
+            "label": "Побережье закатов",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=411s"
+          },
+          {
+            "time": 504,
+            "timecode": "08:24",
+            "label": "Спорт на пляже",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=504s"
+          },
+          {
+            "time": 584,
+            "timecode": "09:44",
+            "label": "Минусы района",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=584s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap relation 17840125 (Canggu)",
+        "primary_cue": 54,
+        "quote_cues": [
+          54,
+          58
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "seseh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1158187,
+          -8.6479116
+        ]
+      },
+      "properties": {
+        "id": "seseh",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Деревня",
+        "name": "Сесех",
+        "name_local": "Seseh",
+        "description": "Селение рядом с Чангу, где автор живёт сейчас. По его словам, массового туризма здесь пока нет.",
+        "quote": "контакт с природой был. И вот я сейчас живу на Сисехе. Пока что здесь ещё нет массового туризма. И это касается не только Чингу. Другие популярные районы это тоже достало. Ну а Чингу не так давно",
+        "time": 618,
+        "timecode": "10:18",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=618s",
+        "links": [
+          {
+            "time": 618,
+            "timecode": "10:18",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=618s"
+          }
+        ],
+        "geo_precision": "beach_locality",
+        "geo_source": "OpenStreetMap node 5680895021 (seseh beach)",
+        "primary_cue": 92,
+        "quote_cues": [
+          92,
+          93
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "seminyak",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1667783,
+          -8.6898586
+        ]
+      },
+      "properties": {
+        "id": "seminyak",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Район",
+        "name": "Семиньяк",
+        "name_local": "Seminyak",
+        "description": "Туристический район рядом с Чангу и Кутой. По словам автора, здесь много ночных клубов и баров, а экспаты предпочитают жить в других районах.",
+        "quote": "Семеняк и Кута. Семеняк - это чисто для туристов. Тут не живут экспаты, много ночных клубов и баров.",
+        "time": 645,
+        "timecode": "10:45",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=645s",
+        "links": [
+          {
+            "time": 645,
+            "timecode": "10:45",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=645s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap relation 7760995 (Seminyak)",
+        "primary_cue": 96,
+        "quote_cues": [
+          96,
+          96
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kuta",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1784184,
+          -8.723773
+        ]
+      },
+      "properties": {
+        "id": "kuta",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Район",
+        "name": "Кута",
+        "name_local": "Kuta",
+        "description": "Шумный туристический район на юге Бали. Автор не советует селиться здесь и особенно гулять ночью, но отмечает хороший сёрфинг для новичков и крупные торговые центры.",
+        "quote": "Ну а Кута - это, извините, самое дно Боликово. Это место пьяных туристов, драк. Мой вам совет: просто объезжайте её стороной, особенно по ночам. Ошибка незнающих людей - это ехать в хуту. Я сам лично много раз видел, как пьяные ребята вечером на байках сбивают всё вокруг. Но из плюсов здесь отличный сёрфинг для новичков. Спингпульбур и самые большие шопинг-центры.",
+        "time": 654,
+        "timecode": "10:54",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=654s",
+        "links": [
+          {
+            "time": 654,
+            "timecode": "10:54",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=654s"
+          },
+          {
+            "time": 672,
+            "timecode": "11:12",
+            "label": "Сёрфинг и шопинг",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=672s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap relation 7760993 (Kuta)",
+        "primary_cue": 97,
+        "quote_cues": [
+          97,
+          100
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nusa-dua",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.2239305,
+          -8.8016777
+        ]
+      },
+      "properties": {
+        "id": "nusa-dua",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Район",
+        "name": "Нуса-Дуа",
+        "name_local": "Nusa Dua",
+        "description": "Один из популярных районов юга Бали. В начале выпуска автор перечисляет его вместе с Улувату, не раскрывая подробностей.",
+        "quote": "районы Ченгул, Семеняк и Кута. На юге это Улувату и Насуду, а в центре острова культурный Убут. Есть ещё пенсионерский либо семейный санур. Но самая красота находится вне этих районов, и я",
+        "time": 332,
+        "timecode": "05:32",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=332s",
+        "links": [
+          {
+            "time": 332,
+            "timecode": "05:32",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=332s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap node 429572571 (Nusa Dua)",
+        "primary_cue": 50,
+        "quote_cues": [
+          50,
+          51
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "uluwatu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0879566,
+          -8.8282423
+        ]
+      },
+      "properties": {
+        "id": "uluwatu",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Район",
+        "name": "Улувату",
+        "name_local": "Uluwatu",
+        "description": "Район на полуострове Букит, который автор называет меккой сёрфинга. Здесь большие волны, скалы и видовые пляжи; по его словам, для жизни юг не подходит, а на осмотр хватит 2–3 дней. Один из лучших пляжей для купания — Меласти.",
+        "quote": "Теперь спустимся на самый юг Бали, на полуостров Букит, в район Улувату, который ещё называют меккой сёрфинга. Тут действительно его много, а в сочетании с красивой водой, скалами и большими волнами получается невероятно красиво. Здесь тусят как звёзд этого спорта, так и любители. Но ни то,",
+        "time": 682,
+        "timecode": "11:22",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=682s",
+        "links": [
+          {
+            "time": 682,
+            "timecode": "11:22",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=682s"
+          },
+          {
+            "time": 695,
+            "timecode": "11:35",
+            "label": "Сёрфинг и волны",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=695s"
+          },
+          {
+            "time": 721,
+            "timecode": "12:01",
+            "label": "Пляж Меласти",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=721s"
+          },
+          {
+            "time": 750,
+            "timecode": "12:30",
+            "label": "Джимбаран",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=750s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap node 14247078232 (Uluwatu)",
+        "primary_cue": 101,
+        "quote_cues": [
+          101,
+          103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pantai-melasti",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1575716,
+          -8.8482915
+        ]
+      },
+      "properties": {
+        "id": "pantai-melasti",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Пляж",
+        "name": "Пляж Меласти",
+        "name_local": "Pantai Melasti",
+        "description": "Пляж на юге с прозрачной спокойной водой и белым песком под скалами. Автор называет его одним из лучших мест для купания на юге; на пляже есть бич-клубы.",
+        "quote": "Но один из лучших для плавания - это пляж Миласти. Он со спокойной прозрачной водой, с белым песком. И всё это на фоне потрясающих скал. Так же, как и в Чангу, здесь много бичкбов, но они выглядят на порядок выше класса. Опять же за счёт видовых мест.",
+        "time": 721,
+        "timecode": "12:01",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=721s",
+        "links": [
+          {
+            "time": 721,
+            "timecode": "12:01",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=721s"
+          },
+          {
+            "time": 734,
+            "timecode": "12:14",
+            "label": "Бич-клубы",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=734s"
+          }
+        ],
+        "geo_precision": "beach",
+        "geo_source": "OpenStreetMap relation 9754137 (Melasti Beach)",
+        "primary_cue": 106,
+        "quote_cues": [
+          106,
+          109
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jimbaran",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1624963,
+          -8.789683
+        ]
+      },
+      "properties": {
+        "id": "jimbaran",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Район",
+        "name": "Джимбаран",
+        "name_local": "Jimbaran",
+        "description": "Рыбацкий район и побережье на юге Бали. Автор отмечает обилие рыбных рынков и ресторанов, куда едут за свежей рыбой; особенно красиво здесь на закате.",
+        "quote": "что я ещё добавил бы на юге - это райончик ДМ Баран. Тут обилие рыбных рынков и ресторанов. За свежей рыбой обычно все едут сюда. Всё это на берегу, красиво, особенно на закате. Но в этом",
+        "time": 750,
+        "timecode": "12:30",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=750s",
+        "links": [
+          {
+            "time": 750,
+            "timecode": "12:30",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=750s"
+          },
+          {
+            "time": 756,
+            "timecode": "12:36",
+            "label": "Рыбные рынки",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=756s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap relation 20447949 (Jimbaran)",
+        "primary_cue": 111,
+        "quote_cues": [
+          111,
+          112
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sanur",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.2605838,
+          -8.6946473
+        ]
+      },
+      "properties": {
+        "id": "sanur",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Район",
+        "name": "Санур",
+        "name_local": "Sanur",
+        "description": "Район, который автор вскользь называет семейным и «пенсионерским». Подробнее в видео он не раскрывается.",
+        "quote": "Есть ещё пенсионерский либо семейный санур. Но самая красота находится вне этих районов, и я",
+        "time": 339,
+        "timecode": "05:39",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=339s",
+        "links": [
+          {
+            "time": 339,
+            "timecode": "05:39",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=339s"
+          }
+        ],
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap relation 20447277 (Sanur)",
+        "primary_cue": 51,
+        "quote_cues": [
+          51,
+          51
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "danau-buyan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.1242192,
+          -8.2458328
+        ]
+      },
+      "properties": {
+        "id": "danau-buyan",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Озеро",
+        "name": "Озеро Буян",
+        "name_local": "Danau Buyan",
+        "description": "Второе озеро «близнецов» рядом с Тамблинганом; их разделяет узкий горный хребет. В видео озеро только упоминается.",
+        "quote": "Тамблинганом есть ещё озеро Буян. Они разделены узким хребтом, из-за чего местные называют их озёрами близнецами. Высота озера около 1.200 м над уровнем моря. И из-за этого здесь часто туманы,",
+        "time": 1928,
+        "timecode": "32:08",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1928s",
+        "links": [
+          {
+            "time": 1928,
+            "timecode": "32:08",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=1928s"
+          }
+        ],
+        "geo_precision": "lake_centre",
+        "geo_source": "OpenStreetMap way 1447118450 (Danau Buyan)",
+        "primary_cue": 277,
+        "quote_cues": [
+          277,
+          278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gunung-batur",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.3779603,
+          -8.2394154
+        ]
+      },
+      "properties": {
+        "id": "gunung-batur",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Вулкан",
+        "name": "Вулкан Батур",
+        "name_local": "Gunung Batur",
+        "description": "Один из двух действующих вулканов Бали, названных автором. В начале выпуска он говорит о Батуре и Агунге, а в анонсе второй части обещает показать Батур.",
+        "quote": "Бали - это остров вулканического происхождения. На нём есть два активных вулкана. Это вулкан Батур и Агунг, который является самой высокой точкой на острове и самым священным местом для болицев, население которых составляет 4,5 млн человек. И все они, как в плотной маршрутке,",
+        "time": 223,
+        "timecode": "03:43",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=223s",
+        "links": [
+          {
+            "time": 223,
+            "timecode": "03:43",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=223s"
+          },
+          {
+            "time": 3418,
+            "timecode": "56:58",
+            "label": "Анонс второй части",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=3418s"
+          }
+        ],
+        "geo_precision": "volcano",
+        "geo_source": "OpenStreetMap node 292801401 (Mount Batur)",
+        "primary_cue": 33,
+        "quote_cues": [
+          33,
+          35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gunung-agung",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.5072076,
+          -8.3428923
+        ]
+      },
+      "properties": {
+        "id": "gunung-agung",
+        "order": null,
+        "scope": "context",
+        "theme": "context",
+        "kind": "Вулкан",
+        "name": "Вулкан Агунг",
+        "name_local": "Gunung Agung",
+        "description": "По словам автора, самая высокая точка Бали и священное место для балийцев; вместе с Батуром назван действующим вулканом острова.",
+        "quote": "Бали - это остров вулканического происхождения. На нём есть два активных вулкана. Это вулкан Батур и Агунг, который является самой высокой точкой на острове и самым священным местом для болицев, население которых составляет 4,5 млн человек. И все они, как в плотной маршрутке,",
+        "time": 228,
+        "timecode": "03:48",
+        "video_url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=228s",
+        "links": [
+          {
+            "time": 228,
+            "timecode": "03:48",
+            "label": "Фрагмент видео",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=228s"
+          },
+          {
+            "time": 223,
+            "timecode": "03:43",
+            "label": "О двух вулканах",
+            "url": "https://www.youtube.com/watch?v=rYwbqscWr_I&t=223s"
+          }
+        ],
+        "geo_precision": "volcano",
+        "geo_source": "OpenStreetMap node 1070157207 (Mount Agung)",
+        "primary_cue": 34,
+        "quote_cues": [
+          33,
+          35
+        ]
+      }
+    }
+  ]
+}
