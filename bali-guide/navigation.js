@@ -22,4 +22,5 @@
   document.body.classList.toggle('guide-docked',mobile.matches);
  }
  layout();mobile.addEventListener('change',layout);
+ if(document.getElementById('map'))document.addEventListener('DOMContentLoaded',()=>import('./map-search.js'));
 })();
