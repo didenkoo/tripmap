@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[115.40833,-8.25833]},"properties":{"id":"lake-batur","name":"Озеро Батур","video_url":"https://youtu.be/Scv_y4VvKvg?t=1172","geo_precision":"lake_center","geo_source":"https://en.wikipedia.org/wiki/Lake_Batur"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[115.61188,-8.4982]},"properties":{"id":"virgin-beach","name":"Virgin Beach · Пераси","video_url":"https://youtu.be/Scv_y4VvKvg?t=1962","geo_precision":"beach_area","geo_source":"https://whereismybeach.com/en/beach/pantai-pasir-putih"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[115.59307,-8.27396]},"properties":{"id":"usat-liberty","name":"USAT Liberty · Туламбен","video_url":"https://youtu.be/Scv_y4VvKvg?t=3269","geo_precision":"dive_site","geo_source":"https://www.padi.com/dive-site/indonesia/usat-liberty-shipwreck/"}}
+]}

@@ -1,0 +1,44 @@
+name: Bali smoke
+on:
+  push:
+    branches: [feature/bali-part-2]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [390, 1280]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8080/bali-guide/ >/dev/null
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          (async()=>{
+          const b=await require('playwright').chromium.launch({channel:'chrome'});
+          try{
+          const p=await b.newPage({viewport:{width:${{ matrix.width }},height:844}});
+          const errors=[];p.on('pageerror',e=>errors.push(e.message));
+          await p.route('https://tile.openstreetmap.org/**',r=>r.abort());
+          await p.goto('http://127.0.0.1:8080/bali-guide/index.html');
+          for(const [part,count] of [[0,31],[1,26],[2,6]]){
+            if(part){await p.selectOption('select[aria-label="Выпуск"]',String(part));await p.waitForURL('**/?episode='+part).catch(()=>{});}
+            await p.waitForFunction(n=>window.BaliGuideApp?.clusterGroup.getLayers().length===n,count);
+            assert.equal(await p.locator('.place-card').count(),count);console.log('markers',count);
+          }
+          for(const page of ['review','planner']){await p.click('#guide-nav a[href="'+page+'.html"]');await p.waitForURL('**/'+page+'.html')}
+          await p.fill('#query','Амед');await p.getByText('+ В план',{exact:true}).click();await p.waitForSelector('#plan article');await p.reload();assert.match(await p.innerText('#plan'),/Амед/);
+          await p.click('#guide-nav a[href="export.html"]');
+          for(const name of ['GPX','KML']){const [d]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name}).click()]);const text=require('fs').readFileSync(await d.path(),'utf8');assert.match(text,/Амед/);assert.match(text,/115\.6409/);console.log(name,'OK')}
+          assert.deepEqual(errors,[]);
+          }finally{await b.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS

@@ -1,51 +1,51 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Бали · Разбор</title>
-<style>body{max-width:780px;margin:auto;padding:20px;background:#faf8f2;color:#183d35;font:17px/1.55 system-ui}header{position:sticky;top:0;background:#faf8f2;padding:12px 0}input,select,button{font:inherit;padding:7px;max-width:95%;margin:3px}article{background:white;border-radius:14px;margin:12px 0;padding:16px}a{color:#006754}small{display:block;color:#785632}</style>
-<nav id=guide-nav></nav><script src='navigation.js'></script><h1>Бали · Разбор выпуска</h1>Метки по ключевым словам требуют проверки.
-<header><input id=q type=search placeholder='Поиск по тексту и месту'><select id=filter><option value=''>Все реплики</option><option>Деньги</option><option>Совет</option><option>Риск</option><option>Без привязки</option></select><button id=save disabled>Скачать JSON</button><div id=status role=status>Загрузка…</div></header><p id=errors></p><main></main>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Бали · Север и восток</title>
+<style>body{max-width:780px;margin:auto;padding:16px 16px 110px;background:#faf8f2;color:#183d35;font:16px/1.5 system-ui}header{position:sticky;top:0;background:#faf8f2;padding:8px 0}input,select,button{box-sizing:border-box;font:inherit;padding:10px;max-width:100%;margin:3px 0;border:1px solid #abc2bb;border-radius:12px;background:white;color:inherit}input{width:100%}article{background:white;border-radius:14px;margin:10px 0;padding:16px;border-left:4px solid #24759b}article.east{border-color:#ce681d}a{color:#006754}small{display:block;color:#785632}#status{font-size:14px}</style>
+<nav id=guide-nav></nav><script src='navigation.js'></script><h1>Бали · Север и восток</h1><p>Север — субтитры. Восток — главы фильма. Тематические метки реплик требуют проверки.</p>
+<header><select id=part aria-label='Выпуск'><option value=''>Оба выпуска</option><option value='1'>Север · 1</option><option value='2'>Восток · 2</option></select> <select id=filter aria-label='Фильтр'><option value=''>Все материалы</option><option>Главы</option><option>Деньги</option><option>Совет</option><option>Риск</option><option>Без привязки</option><option>Реклама</option></select> <button id=save disabled>Скачать JSON</button><input id=q type=search aria-label='Поиск' placeholder='Текст, место или таймкод'><div id=status role=status>Загрузка…</div></header><p id=errors></p><main></main>
 <script src='data.js'></script><script src='cues.js'></script><script src='cue-parser.js'></script><script>
 const el=id=>document.getElementById(id),rows=[],norm=s=>s.toLowerCase().replaceAll('ё','е');
 function render(){
- const f=el('filter').value,q=norm(el('q').value.trim());
- const found=rows.filter(r=>(!f||(f==='Без привязки'?!r.places.length:r.tags.includes(f)))&&norm(r.text+' '+r.places.map(p=>p.name).join(' ')).includes(q));
- el('status').textContent=`Показано ${found.length} из ${rows.length} корректных реплик`;
+ const f=el('filter').value,q=norm(el('q').value.trim()),part=el('part').value;
+ const found=rows.filter(r=>(!part||part===r.part)&&(!f||(f==='Без привязки'?r.part==='1'&&!r.places.length:r.tags.includes(f)))&&norm([r.start,r.text,...r.places.map(p=>p.name)].join(' ')).includes(q));
+ el('status').textContent=found.length?`Показано ${found.length} из ${rows.length}`:'Нет результатов. Проверьте запрос и фильтры.';
  const main=document.querySelector('main');main.replaceChildren();
  for(const r of found){
   const card=document.createElement('article'),link=document.createElement('a'),info=document.createElement('small');
-  link.href=r.url;link.target='_blank';link.rel='noopener';link.textContent=`▶ ${r.start} · №${r.id}`;
+  if(r.part==='2')card.className='east';
+  link.href=r.url;link.target='_blank';link.rel='noopener';link.textContent=`▶ ${r.start} · ${r.part==='2'?'Восток':'Север'} · №${r.id}`;
   info.textContent=[...r.tags,...r.places.map(p=>p.name)].join(' · ');card.append(link,info,r.text);main.append(card);
  }
  el('save').disabled=!found.length;el('save').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(found,null,2)],{type:'application/json'}));a.download='bali-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  };
 }
-async function load(){
+async function north(){
  const {meta,places}=window.BALI_GUIDE;
  if(!meta?.sourceSrt)throw Error('Не задан путь к SRT в data.js.');
- if(location.protocol==='file:')throw Error('Откройте гид через HTTP из корня проекта, а не как локальный файл.');
- let res,text;
- try{res=await fetch(meta.sourceSrt)}catch{throw Error('Не удалось запросить SRT. Проверьте соединение и доступ к '+meta.sourceSrt)}
- if(!res.ok)throw Error('SRT: HTTP '+res.status+' — '+meta.sourceSrt);
- try{text=await res.text()}catch{throw Error('Не удалось прочитать ответ с SRT. Повторите загрузку.')}
- if(!text.trim())throw Error('Файл SRT пуст.');
+ const res=await fetch(meta.sourceSrt);if(!res.ok)throw Error('SRT: HTTP '+res.status);
+ const text=await res.text();if(!text.trim())throw Error('Файл SRT пуст.');
  const {valid,rejected,total}=parseCues(text);
  if(!valid.length)throw Error('Нет корректных реплик SRT. Проверьте формат файла. Блоков: '+total);
- el('errors').textContent=`Всего блоков: ${total}.`+(rejected.length?' Пропущены блоки: '+rejected.join(', '):'');
+ el('errors').append(`Всего блоков: ${total}. `+(rejected.length?'Пропущены блоки: '+rejected.join(', '):''));
  let lookup=cueIndex(places,[]);
  try{
-  const geo=await fetch('places.geojson');
-  if(!geo.ok)throw Error();
-  const {features}=await geo.json();
-  if(!features.some(f=>Array.isArray(f.properties.quote_cues)))throw Error();
+  const geo=await fetch('places.geojson');if(!geo.ok)throw Error();
+  const {features}=await geo.json();if(!features.some(f=>Array.isArray(f.properties.quote_cues)))throw Error();
   lookup=cueIndex(places,features);
- }catch{el('errors').textContent+=' Дополнительные связи недоступны. Показаны только основные.'}
- for(const {id,start,end,body,sec} of valid){
+ }catch{el('errors').append(' Дополнительные связи недоступны. Показаны только основные. ')}
+ return valid.map(({id,start,end,body,sec})=>{
   const tags=[];
   if(money(body))tags.push('Деньги');
   if(/советую|рекоменд|лучше|обязательно|стоит посетить/i.test(body))tags.push('Совет');
   if(/опасн|осторож|скольз|не стоит|запрещ|аккуратн/i.test(body))tags.push('Риск');
-  rows.push({id,start,end,text:body,tags,verified:false,url:meta.videoUrl+'&t='+sec+'s',places:lookup(id)});
- }
- render();el('q').oninput=el('filter').onchange=render;
+  return {part:'1',id,start,end,text:body,tags,verified:false,url:meta.videoUrl+'&t='+sec+'s',places:lookup(id)};
+ });
 }
-load().catch(e=>el('status').textContent='Ошибка загрузки: '+e.message);
+async function east(){
+ const res=await fetch('episode-2.json');if(!res.ok)throw Error('HTTP '+res.status);
+ const {chapters,videoId}=await res.json();
+ return chapters.map(({name,time,promo},i)=>({part:'2',id:i+1,start:new Date(time*1000).toISOString().slice(11,19),text:name,tags:promo?['Главы','Реклама']:['Главы'],verified:false,places:[],url:`https://www.youtube.com/watch?v=${videoId}&t=${time}s`}));
+}
+el('q').oninput=el('filter').onchange=el('part').onchange=render;
+Promise.allSettled([east(),north()]).then(results=>{results.forEach((r,i)=>{if(r.status==='fulfilled')rows.push(...r.value);else el('errors').append((i?' Север: ':' Восток: ')+r.reason.message)});render()});
 </script></html>

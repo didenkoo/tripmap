@@ -1,0 +1,43 @@
+name: Bali data
+on:
+  push:
+    branches: [feature/bali-part-2, main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 bali-guide/build_site_data.py
+      - name: Validate generated guide
+        run: |
+          node <<'JS'
+          const check = require('node:assert/strict');
+          global.window = {};
+          require('./bali-guide/data.js');
+          const {places, routes, meta} = window.BALI_GUIDE;
+          check.equal(places.length,31);
+          check.equal(new Set(places.map(p=>p.id)).size,31);
+          for (const [n,count] of [[1,26],[2,6]]) check.equal(places.filter(p=>p.episodes.includes(n)).length,count);
+          for (const p of places) {
+            check.ok(p.id && p.name && p.links.length);
+            check.ok(Number.isFinite(p.lat) && p.lat>-9 && p.lat<-8 && Number.isFinite(p.lng) && p.lng>114 && p.lng<116,p.id);
+            if(p.episodes.includes(2)) check.ok(p.links.some(l=>l.url.includes('Scv_y4VvKvg&t=')),p.id);
+          }
+          check.ok(routes[0].coordinates.length>1);
+          check.ok(require('fs').existsSync(require('path').resolve('bali-guide',meta.sourceSrt)));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bali-preview
+          path: |
+            bali-guide/
+            *rYwbqscWr_I*.srt
+          retention-days: 7
+          if-no-files-found: error

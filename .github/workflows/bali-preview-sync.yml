@@ -1,0 +1,41 @@
+name: Bali preview sync
+on:
+  push:
+    branches: [feature/bali-part-2]
+permissions: {}
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 bali-guide/build_site_data.py && node --check bali-guide/data.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-data
+          path: bali-guide/data.js
+          if-no-files-found: error
+          retention-days: 1
+  sync:
+    needs: generate
+    if: github.ref == 'refs/heads/feature/bali-part-2'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-data
+          path: ${{ runner.temp }}/generated
+      - run: |
+          cp "$RUNNER_TEMP/generated/data.js" bali-guide/data.js
+          git add -- bali-guide/data.js
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'build(bali): refresh preview data' -- bali-guide/data.js
+          git push origin HEAD:refs/heads/feature/bali-part-2
