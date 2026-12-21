@@ -2,8 +2,8 @@
 
 Готовые разборы расшифровок:
 
-- [bali-guide/README.md](bali-guide/README.md) — Бали: 26 локаций, автомобильный маршрут, геометки и интерактивная карта;
-- [rome-guide/README.md](rome-guide/README.md) — Рим: 42 локации, пеший маршрут, геометки и интерактивная карта.
+- [Бали](https://didenkoo.github.io/tripmap/bali-guide/) ([README](bali-guide/README.md)) — 26 локаций, автомобильный маршрут, геометки и интерактивная карта;
+- [Рим](https://didenkoo.github.io/tripmap/rome-guide/) ([README](rome-guide/README.md)) — 42 локации, пеший маршрут, геометки и интерактивная карта.
 
 Чтобы открыть путеводитель по Бали на iPhone в той же Wi-Fi сети, запустите `bali-guide/serve-lan.command` и введите напечатанный адрес в Safari.
 
