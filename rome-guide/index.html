@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183d35">
-  <meta name="description" content="Интерактивная карта мест из двух видеовыпусков о Риме: 81 карточка, пешие маршруты, таймкоды и цитаты из расшифровок.">
-  <title>Рим по расшифровке — два видеовыпуска</title>
+  <meta name="description" content="Интерактивная карта мест из трёх видеовыпусков о Риме: 76 локаций, 8 пеших маршрутов, таймкоды и цитаты из расшифровок.">
+  <title>Рим по расшифровке — три видеовыпуска</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
@@ -19,11 +19,11 @@
     <aside class="sidebar" aria-label="О видеовыпусках и список мест">
       <header class="hero">
         <div class="hero__top">
-          <p class="eyebrow">Два видеовыпуска · Рим · 4K</p>
+          <p class="eyebrow">Три видеовыпуска · Рим · 4K</p>
           <span class="hero__stamp" aria-hidden="true">ROMA</span>
         </div>
         <h1>Рим,<br><em>прочитанный</em><br>по улицам</h1>
-        <p class="lede">Два видеовыпуска о Риме: прогулка по центру и большой рассказ о городе. Выбирайте выпуск, точку на карте или в списке — и смотрите, где именно об этом говорится в видео.</p>
+        <p class="lede">Три видеовыпуска о Риме: прогулка по центру, большой рассказ о городе и Рим для своих. Выбирайте выпуск, точку на карте или в списке — и смотрите, где именно об этом говорится в видео.</p>
         <div class="hero__source">
           <a class="video-pill" href="https://www.youtube.com/watch?v=YqxAx3g7dR0" target="_blank" rel="noopener noreferrer" title="РИМ | Гуляем по центру Вечного города в 4К — 17.03.2024">
             <span class="video-pill__play" aria-hidden="true">▶</span>
@@ -35,12 +35,17 @@
             <span>Выпуск II</span>
             <span class="video-pill__time">1:15:21</span>
           </a>
-          <span class="hero__author">Даниил Савельев</span>
+          <a class="video-pill" href="https://www.youtube.com/watch?v=3RjMgHXK1FA" target="_blank" rel="noopener noreferrer" title="РИМ для своих: места, куда ходят ТОЛЬКО местные — 22.07.2025">
+            <span class="video-pill__play" aria-hidden="true">▶</span>
+            <span>Выпуск III</span>
+            <span class="video-pill__time">43:42</span>
+          </a>
+          <span class="hero__author">Даниил Савельев · Наташа @local_rome</span>
         </div>
         <dl class="hero__stats">
-          <div><dt>карточек</dt><dd id="stat-places">81</dd></div>
-          <div><dt>в фокусе</dt><dd id="stat-route">69</dd></div>
-          <div><dt>длина маршрутов</dt><dd id="stat-distance">9,8 км</dd></div>
+          <div><dt>локаций</dt><dd id="stat-places">76</dd></div>
+          <div><dt>в фокусе</dt><dd id="stat-route">65</dd></div>
+          <div><dt>длина маршрутов</dt><dd id="stat-distance">13,4 км</dd></div>
         </dl>
       </header>
 
@@ -55,9 +60,9 @@
 
         <div class="controls__row">
           <div class="filters" role="group" aria-label="Какие места показывать">
-            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span id="count-all">81</span></button>
-            <button class="filter" type="button" data-filter="route" aria-pressed="false">Основное <span id="count-route">69</span></button>
-            <button class="filter" type="button" data-filter="context" aria-pressed="false">Упомянуто <span id="count-context">12</span></button>
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span id="count-all">76</span></button>
+            <button class="filter" type="button" data-filter="route" aria-pressed="false">Основное <span id="count-route">65</span></button>
+            <button class="filter" type="button" data-filter="context" aria-pressed="false">Упомянуто <span id="count-context">11</span></button>
           </div>
         </div>
 
@@ -82,11 +87,11 @@
       <footer class="sidebar-footer">
         <details class="about">
           <summary>Как сделана эта карта</summary>
-          <p>Текст и таймкоды взяты из автоматических расшифровок YouTube. Описания — пересказ слов автора; неточности распознавания в цитатах сохранены. Одно и то же место может встречаться в обоих выпусках: у каждой карточки свой таймкод и описание.</p>
-          <p>Линии маршрутов — реконструкция по упомянутым улицам и точкам (FOSSGIS/OSRM, пешеходный профиль), а не GPS-трек. Второй выпуск — набор отдельных пеших фрагментов, а не один непрерывный маршрут. Точнее — в <a href="routes.md">маршрутах выпуска I</a>, <a href="routes-v2.md">маршрутах выпуска II</a> и <a href="README.md">методике</a>.</p>
+          <p>Текст и таймкоды взяты из автоматических расшифровок YouTube. Описания — пересказ слов автора; неточности распознавания в цитатах сохранены. Если место встречается в нескольких выпусках, это одна локация с несколькими отдельными ссылками на видео-источники и разными описаниями для каждого выпуска.</p>
+          <p>Линии маршрутов — реконструкция по упомянутым улицам и точкам (FOSSGIS/OSRM, пешеходный профиль), а не GPS-трек. Третий выпуск — прогулка по центру и Трастевере, второй — набор отдельных пеших фрагментов. Точнее — в <a href="routes.md">маршрутах выпуска I</a>, <a href="routes-v2.md">выпуска II</a>, <a href="routes-v3.md">выпуска III</a> и <a href="README.md">методике</a>.</p>
           <p>Карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Библиотеки: <a href="vendor/leaflet/LICENSE">Leaflet</a> и <a href="vendor/markercluster/MIT-LICENCE.txt">Leaflet.markercluster</a>.</p>
         </details>
-        <p class="sidebar-footer__links"><a href="places.md">Места · выпуск I</a><span>·</span><a href="places-v2.md">Места · выпуск II</a><span>·</span><a href="routes.geojson">GeoJSON маршрутов</a><span>·</span><a href="places.geojson">GeoJSON мест</a></p>
+        <p class="sidebar-footer__links"><a href="places.md">Места · выпуск I</a><span>·</span><a href="places-v2.md">Места · выпуск II</a><span>·</span><a href="places-v3.md">Места · выпуск III</a><span>·</span><a href="routes.geojson">GeoJSON маршрутов</a><span>·</span><a href="places.geojson">GeoJSON мест</a></p>
       </footer>
     </aside>
 
@@ -111,13 +116,13 @@
         </ul>
       </details>
 
-      <p class="map-caption" id="map-caption"><span>Два выпуска</span> 81 карточка <span class="map-caption__dot">·</span> ≈9,8 км маршрутов</p>
+      <p class="map-caption" id="map-caption"><span>Три выпуска</span> 76 мест <span class="map-caption__dot">·</span> ≈13,4 км маршрутов</p>
       <div class="map-loading" id="map-loading">Загружаем карту…</div>
     </main>
   </div>
 
   <noscript>
-    <p class="noscript">Для интерактивной карты нужен JavaScript. Все локации и ссылки на видео доступны в текстовых файлах <a href="places.md">выпуска I</a> и <a href="places-v2.md">выпуска II</a>.</p>
+    <p class="noscript">Для интерактивной карты нужен JavaScript. Все локации и ссылки на видео доступны в текстовых файлах <a href="places.md">выпуска I</a>, <a href="places-v2.md">выпуска II</a> и <a href="places-v3.md">выпуска III</a>.</p>
   </noscript>
 
   <script src="vendor/leaflet/leaflet.js"></script>

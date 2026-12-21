@@ -25,6 +25,7 @@ VIDEOS = [
         "durationSeconds": 4301,
         "duration": "1:11:41",
         "color": "#245447",
+        "author": "Даниил Савельев",
         "summary": "Линейная прогулка от Пьяцца-дель-Пополо до Колизея: Виа-Маргутта, Испанская лестница, Треви, Пьяцца-Венеция и Императорские форумы.",
         "sourceSrt": "../РИМ — Гуляем по центру Вечного города в 4К — субтитры.srt",
     },
@@ -41,8 +42,26 @@ VIDEOS = [
         "durationSeconds": 4521,
         "duration": "1:15:21",
         "color": "#b5563d",
+        "author": "Даниил Савельев",
         "summary": "Тематический выпуск о Риме: инсулы и повседневность древнего города, квартал Коппеде, Палаццо Барберини и Колонна, Трастевере, Виа-делла-Кончилиационе, Треви и Джаниколо.",
         "sourceSrt": "../Большой выпуск о РИМЕ — Таким вы его еще не видели! — субтитры.srt",
+    },
+    {
+        "id": "v3",
+        "order": 3,
+        "videoId": "3RjMgHXK1FA",
+        "title": "РИМ для своих: места, куда ходят ТОЛЬКО местные",
+        "shortTitle": "Рим для своих",
+        "switchLabel": "Для своих",
+        "mark": "III",
+        "published": "22.07.2025",
+        "year": 2025,
+        "durationSeconds": 2622,
+        "duration": "43:42",
+        "color": "#6d4c8b",
+        "author": "А виза нужна? · Наташа @local_rome",
+        "summary": "Город глазами местной: тихая Виа-Джулия, средневековый дворик, Кампо-де-Фьори, Галерея Спада, Еврейское гетто, Капитолий, обед и Bar San Calisto в Трастевере.",
+        "sourceSrt": "../РИМ для своих — места, куда ходят ТОЛЬКО местные — субтитры.srt",
     },
 ]
 
@@ -62,27 +81,35 @@ def load_places() -> list[dict]:
     for feature in collection["features"]:
         properties = feature["properties"]
         lon, lat = feature["geometry"]["coordinates"]
+        sources = []
+        for source in properties["sources"]:
+            sources.append(
+                {
+                    "video": source["video"],
+                    "time": source["time"],
+                    "timecode": source["timecode"],
+                    "url": source["url"],
+                    "description": source["description"],
+                    "quote": source["quote"],
+                    "links": source["links"],
+                    "scope": source["scope"],
+                    "order": source["order"],
+                    "primary": source["primary"],
+                    "primaryCue": source["primary_cue"],
+                }
+            )
         places.append(
             {
                 "id": properties["id"],
-                "video": properties.get("video", "v1"),
-                "order": properties["order"],
-                "scope": properties["scope"],
                 "theme": properties["theme"],
                 "kind": properties["kind"],
                 "name": properties["name"],
                 "nameIt": properties["name_it"],
                 "lat": lat,
                 "lng": lon,
-                "time": properties["time"],
-                "timecode": properties["timecode"],
-                "videoUrl": properties["video_url"],
-                "links": properties["links"],
-                "description": properties["description"],
-                "quote": properties["quote"],
                 "geoPrecision": properties["geo_precision"],
                 "geoSource": properties["geo_source"],
-                "primaryCue": properties["primary_cue"],
+                "sources": sources,
             }
         )
     return places

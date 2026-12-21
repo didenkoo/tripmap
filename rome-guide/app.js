@@ -18,9 +18,25 @@
   const themes = meta.themes;
   const videos = meta.videos;
   const videosById = new Map(videos.map((video) => [video.id, video]));
-  const videoOrder = new Map(videos.map((video) => [video.id, video.order]));
   const theme = (name) => themes[name] || themes.context;
   const placesById = new Map(places.map((place) => [place.id, place]));
+  // Old duplicated cards from the two-video version keep working as deep links.
+  const legacyAliases = new Map([
+    ["v2-altare-della-patria", "altare-della-patria"],
+    ["v2-campidoglio", "campidoglio"],
+    ["v2-fontana-della-barcaccia", "fontana-della-barcaccia"],
+    ["v2-fontana-di-trevi", "fontana-di-trevi"],
+    ["v2-palazzo-bonaparte", "palazzo-bonaparte"],
+    ["v2-palazzo-poli", "palazzo-poli"],
+    ["v2-palazzo-propaganda-fide", "palazzo-propaganda-fide"],
+    ["v2-piazza-di-spagna", "piazza-di-spagna"],
+    ["v2-piazza-venezia", "piazza-venezia"],
+    ["v2-sant-andrea-delle-fratte", "sant-andrea-delle-fratte"],
+    ["v2-scalinata-trinita-dei-monti", "scalinata-trinita-dei-monti"],
+    ["v2-trastevere", "trastevere"],
+    ["v2-via-del-corso", "via-del-corso"],
+  ]);
+  const placeIdFromHash = (rawId) => placesById.has(rawId) ? rawId : (legacyAliases.get(rawId) || null);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const desktopQuery = window.matchMedia("(min-width: 901px)");
 
@@ -72,53 +88,102 @@
     return many;
   }
 
+  function videosForPlace(place) {
+    return [...new Set(place.sources.map((source) => source.video))];
+  }
+
+  function primarySource(place) {
+    return place.sources.find((source) => source.primary) || place.sources[0];
+  }
+
+  // For "all" we show the primary (earliest substantial) source; with a video
+  // filter we show exactly that video's description, quote and timecode.
+  function sourceFor(place) {
+    if (state.video === "all") return primarySource(place);
+    return place.sources.find((source) => source.video === state.video) || null;
+  }
+
+  function scopeFor(place) {
+    if (state.video === "all") {
+      return place.sources.some((source) => source.scope === "route") ? "route" : "context";
+    }
+    const source = sourceFor(place);
+    return source ? source.scope : null;
+  }
+
   function matches(place) {
-    if (state.video !== "all" && place.video !== state.video) return false;
-    if (state.filter !== "all" && place.scope !== state.filter) return false;
+    const source = sourceFor(place);
+    if (!source) return false;
+    if (state.filter !== "all" && scopeFor(place) !== state.filter) return false;
     const query = normalized(state.query.trim());
     if (!query) return true;
-    const video = videosById.get(place.video);
     const haystack = normalized([
-      place.name, place.nameIt, place.kind, place.timecode,
-      place.description, place.quote, video.switchLabel,
+      place.name, place.nameIt, place.kind,
+      ...place.sources.flatMap((item) => [
+        item.description, item.quote, item.timecode,
+        videosById.get(item.video).switchLabel,
+      ]),
     ].join(" "));
     return query.split(/\s+/).every((word) => haystack.includes(word));
   }
 
-  function placesForCurrentVideo() {
-    return state.video === "all" ? places : places.filter((place) => place.video === state.video);
+  function activePlaces() {
+    return places.filter((place) => sourceFor(place));
   }
 
   function routesForCurrentVideo() {
     return state.video === "all" ? routes : routes.filter((route) => route.video === state.video);
   }
 
+  function detailLinksMarkup(place, active) {
+    const links = [];
+    place.sources.forEach((source) => {
+      const video = videosById.get(source.video);
+      const primaryLink = source.links[0] || {
+        url: source.url, timecode: source.timecode, label: "Фрагмент видео",
+      };
+      links.push(`<a class="detail-link detail-link--source${source === active ? " is-current" : ""}" href="${escapeHtml(primaryLink.url)}" target="_blank" rel="noopener noreferrer" style="--link-color:${escapeHtml(video.color)}" title="Выпуск ${escapeHtml(video.mark)}: ${escapeHtml(video.title)} — ${escapeHtml(source.timecode)}">
+        <span class="detail-link__mark">${escapeHtml(video.mark)}</span><span>Выпуск ${escapeHtml(video.mark)}</span><span class="detail-link__time">${escapeHtml(source.timecode)}</span><span aria-hidden="true">↗</span>
+      </a>`);
+      source.links.slice(1).forEach((link) => {
+        links.push(`<a class="detail-link detail-link--extra" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" style="--link-color:${escapeHtml(video.color)}" title="Выпуск ${escapeHtml(video.mark)}: ${escapeHtml(link.label)} — ${escapeHtml(link.timecode)}">
+          <span class="detail-link__mark">${escapeHtml(video.mark)}</span><span>${escapeHtml(link.label)}</span><span class="detail-link__time">${escapeHtml(link.timecode)}</span><span aria-hidden="true">↗</span>
+        </a>`);
+      });
+    });
+    return links.join("");
+  }
+
   function cardMarkup(place) {
+    const source = sourceFor(place);
+    const video = videosById.get(source.video);
     const accent = theme(place.theme).color;
-    const video = videosById.get(place.video);
-    const isNumbered = place.scope === "route";
-    const indexLabel = isNumbered ? String(place.order).padStart(2, "0") : "•";
-    const links = place.links.map((link, index) => {
-      const label = index === 0 ? "Смотреть в видео" : link.label;
-      return `<a class="detail-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(label)} — ${escapeHtml(link.timecode)}">
-        <span>${escapeHtml(label)}</span><span class="detail-link__time">${escapeHtml(link.timecode)}</span><span aria-hidden="true">↗</span>
-      </a>`;
+    const isNumbered = source.scope === "route";
+    const indexLabel = isNumbered ? String(source.order).padStart(2, "0") : "•";
+    const marks = place.sources.map((item) => {
+      const itemVideo = videosById.get(item.video);
+      return `<span class="place-video-mark" style="--video-color:${escapeHtml(itemVideo.color)}" title="Выпуск ${escapeHtml(itemVideo.mark)}: ${escapeHtml(itemVideo.title)}">${escapeHtml(itemVideo.mark)}</span>`;
     }).join("");
+    const multiNote = place.sources.length > 1
+      ? `<p class="details-source-label">Это место встречается в ${place.sources.length} выпусках — ссылки на каждый источник отдельные.</p>`
+      : "";
+    const links = detailLinksMarkup(place, source);
     const mapUrl = `https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lng}#map=18/${place.lat}/${place.lng}`;
 
     return `<li class="place-row" data-id="${escapeHtml(place.id)}">
-      <article class="place-card" data-theme="${escapeHtml(place.theme)}" data-scope="${escapeHtml(place.scope)}" data-video="${escapeHtml(place.video)}" data-id="${escapeHtml(place.id)}" style="--accent:${escapeHtml(accent)};--video-color:${escapeHtml(video.color)}">
+      <article class="place-card" data-theme="${escapeHtml(place.theme)}" data-scope="${escapeHtml(scopeFor(place))}" data-video="${escapeHtml(source.video)}" data-id="${escapeHtml(place.id)}" style="--accent:${escapeHtml(accent)};--video-color:${escapeHtml(video.color)}">
         <button class="place-card__button" type="button" aria-expanded="false" aria-controls="details-${escapeHtml(place.id)}">
           <span class="place-index" aria-hidden="true">${indexLabel}</span>
           <span class="place-main">
-            <span class="place-meta"><span class="place-video-mark" title="${escapeHtml(video.title)}">${escapeHtml(video.mark)}</span><span>${escapeHtml(place.kind)}</span><span class="place-time">${escapeHtml(place.timecode)}</span></span>
+            <span class="place-meta"><span class="place-video-marks">${marks}</span><span>${escapeHtml(place.kind)}</span><span class="place-time">${escapeHtml(source.timecode)}</span></span>
             <span class="place-name">${escapeHtml(place.name)}</span>
             <span class="place-original">${escapeHtml(place.nameIt)}</span>
-            <span class="place-desc">${escapeHtml(place.description)}</span>
+            <span class="place-desc">${escapeHtml(source.description)}</span>
           </span>
         </button>
         <div class="place-details" id="details-${escapeHtml(place.id)}" hidden>
-          <blockquote class="place-quote">${escapeHtml(place.quote)}</blockquote>
+          <blockquote class="place-quote">${escapeHtml(source.quote)}</blockquote>
+          ${multiNote}
           <div class="details-links">${links}</div>
           <div class="details-foot">
             <span class="details-coords">${place.lat.toFixed(6)}, ${place.lng.toFixed(6)}</span>
@@ -129,29 +194,45 @@
     </li>`;
   }
 
+  let cards = new Map();
+
+  function bindCards() {
+    cards = new Map();
+    document.querySelectorAll(".place-card").forEach((card) => {
+      const id = card.dataset.id;
+      const button = card.querySelector(".place-card__button");
+      const details = card.querySelector(".place-details");
+      cards.set(id, { card, button, details, row: card.closest(".place-row") });
+      button.addEventListener("click", () => selectPlace(id, { fromMap: false }));
+    });
+  }
+
   function renderCards() {
-    const sorted = [...places].sort((a, b) => {
-      if (a.video !== b.video) return videoOrder.get(a.video) - videoOrder.get(b.video);
-      if (a.time !== b.time) return a.time - b.time;
-      return (a.order || 999) - (b.order || 999);
+    const sorted = activePlaces().sort((a, b) => {
+      const sa = sourceFor(a);
+      const sb = sourceFor(b);
+      const videoA = videosById.get(sa.video);
+      const videoB = videosById.get(sb.video);
+      if (videoA.order !== videoB.order) return videoA.order - videoB.order;
+      if (sa.time !== sb.time) return sa.time - sb.time;
+      return (sa.order || 999) - (sb.order || 999);
     });
     els.places.innerHTML = sorted.map(cardMarkup).join("");
+    bindCards();
   }
 
   function renderVideoSwitcher() {
     const options = [
-      { id: "all", label: "Все", title: "Показать места из обоих выпусков" },
+      { id: "all", label: "Все", title: "Показать места из всех выпусков" },
       ...videos.map((video) => ({
-        id: video.id,
-        label: video.switchLabel,
-        title: `${video.title} · ${video.published}`,
-        color: video.color,
+        id: video.id, label: video.switchLabel,
+        title: `${video.title} · ${video.published}`, color: video.color,
       })),
     ];
     els.videoSwitcher.innerHTML = options.map((option) => {
       const count = option.id === "all"
         ? places.length
-        : places.filter((place) => place.video === option.id).length;
+        : places.filter((place) => place.sources.some((source) => source.video === option.id)).length;
       const dot = option.color
         ? `<span class="video-option__dot" style="background:${escapeHtml(option.color)}" aria-hidden="true"></span>`
         : "";
@@ -167,16 +248,6 @@
     els.legend.removeAttribute("open");
   }
   setStatText();
-  renderCards();
-
-  const cards = new Map();
-  document.querySelectorAll(".place-card").forEach((card) => {
-    const id = card.dataset.id;
-    const button = card.querySelector(".place-card__button");
-    const details = card.querySelector(".place-details");
-    cards.set(id, { card, button, details, row: card.closest(".place-row") });
-    button.addEventListener("click", () => selectPlace(id, { fromMap: false }));
-  });
 
   // ————— Leaflet map —————
   const map = L.map("map", {
@@ -234,14 +305,15 @@
   }
 
   function markerIcon(place, selected) {
-    const isNumbered = place.scope === "route";
+    const source = sourceFor(place);
+    const video = videosById.get(source.video);
+    const isNumbered = source.scope === "route";
     const size = isNumbered ? 30 : 18;
     const color = theme(place.theme).color;
-    const video = videosById.get(place.video);
-    const glyph = isNumbered ? String(place.order) : "•";
+    const glyph = isNumbered ? String(source.order) : "•";
     return L.divIcon({
       className: "rome-div-icon",
-      html: `<div class="place-marker ${isNumbered ? "is-route" : "is-context"} is-video-${escapeHtml(place.video)}${selected ? " is-selected" : ""}" style="--marker-color:${color};--video-color:${escapeHtml(video.color)}" aria-hidden="true">${glyph}</div>`,
+      html: `<div class="place-marker ${isNumbered ? "is-route" : "is-context"} is-video-${escapeHtml(video.id)}${selected ? " is-selected" : ""}" style="--marker-color:${color};--video-color:${escapeHtml(video.color)}" aria-hidden="true">${glyph}</div>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
       popupAnchor: [0, -size / 2 - 2],
@@ -249,16 +321,24 @@
   }
 
   function popupContent(place) {
+    const source = sourceFor(place);
+    const video = videosById.get(source.video);
     const accent = theme(place.theme).color;
-    const video = videosById.get(place.video);
-    const kicker = place.scope === "route"
-      ? `${video.mark} · ${String(place.order).padStart(2, "0")} · ${theme(place.theme).label}`
-      : `${video.mark} · Вне маршрута · ${place.kind}`;
+    const kicker = source.scope === "route"
+      ? `${video.mark} · ${String(source.order).padStart(2, "0")} · ${theme(place.theme).label}`
+      : `${video.mark} · ${place.kind}`;
+    const sourceLinks = place.sources.map((item) => {
+      const itemVideo = videosById.get(item.video);
+      return `<a class="popup-source-link${item === source ? " is-current" : ""}" href="${escapeHtml((item.links[0] || { url: item.url }).url)}" target="_blank" rel="noopener noreferrer" style="--source-color:${escapeHtml(itemVideo.color)}" title="Выпуск ${escapeHtml(itemVideo.mark)} — ${escapeHtml(itemVideo.title)}">
+        <span class="popup-source-link__mark">${escapeHtml(itemVideo.mark)}</span><span>${escapeHtml(itemVideo.switchLabel)}</span><time>${escapeHtml(item.timecode)}</time><span aria-hidden="true">↗</span>
+      </a>`;
+    }).join("");
     return `<div class="popup-place" style="--popup-accent:${escapeHtml(accent)};--video-color:${escapeHtml(video.color)}">
       <p class="popup-place__kicker">${escapeHtml(kicker)}</p>
       <h3 class="popup-place__title">${escapeHtml(place.name)}</h3>
-      <p class="popup-place__desc">${escapeHtml(place.description)}</p>
-      <a class="popup-place__link" href="${escapeHtml(place.links[0].url)}" target="_blank" rel="noopener noreferrer">Смотреть в видео <time>${escapeHtml(place.timecode)}</time> <span aria-hidden="true">↗</span></a>
+      <p class="popup-place__desc">${escapeHtml(source.description)}</p>
+      <p class="popup-place__sources-label">${place.sources.length > 1 ? "Источники этой локации" : "Источник"}</p>
+      <div class="popup-place__sources">${sourceLinks}</div>
     </div>`;
   }
 
@@ -270,39 +350,35 @@
     const size = count < 10 ? 40 : count < 20 ? 46 : 54;
     const children = cluster.getAllChildMarkers();
     const hasRoute = children.some((marker) => marker.options.placeScope === "route");
-    const v2Only = children.length > 0 && children.every((marker) => marker.options.placeVideo === "v2");
+    const allVideos = new Set(children.flatMap((marker) => marker.options.placeVideos || []));
+    const onlyVideo = allVideos.size === 1 ? [...allVideos][0] : null;
     return L.divIcon({
       className: "place-cluster",
-      html: `<div class="place-cluster__inner ${hasRoute ? "" : "is-context"}${v2Only ? " is-video-v2" : ""}">${count}</div>`,
+      html: `<div class="place-cluster__inner ${hasRoute ? "" : "is-context"}${onlyVideo ? " is-video-" + escapeHtml(onlyVideo) : ""}">${count}</div>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
     });
   }
 
   places.forEach((place) => {
-    const video = videosById.get(place.video);
+    const source = sourceFor(place) || primarySource(place);
+    const marks = videosForPlace(place).map((id) => videosById.get(id).mark).join(", ");
     const marker = L.marker([place.lat, place.lng], {
       icon: markerIcon(place, false),
-      title: `${place.name} — ${place.timecode} (выпуск ${video.mark})`,
-      alt: `${place.name}, ${place.kind}, ${place.timecode}, выпуск ${video.mark}`,
+      title: `${place.name} — ${source.timecode} (выпуски ${marks})`,
+      alt: `${place.name}, ${place.kind}, выпуски ${marks}`,
       keyboard: true,
       riseOnHover: true,
-      placeScope: place.scope,
-      placeVideo: place.video,
+      placeScope: place.sources.some((item) => item.scope === "route") ? "route" : "context",
+      placeVideos: videosForPlace(place),
     });
     marker.bindPopup(popupContent(place), {
-      className: "place-popup",
-      maxWidth: 310,
-      minWidth: 235,
-      autoPanPadding: [24, 24],
-      closeButton: true,
+      className: "place-popup", maxWidth: 325, minWidth: 255,
+      autoPanPadding: [24, 24], closeButton: true,
     });
-    marker.bindTooltip(`${escapeHtml(place.name)} <span class="tooltip-time">${escapeHtml(place.timecode)}</span>`, {
-      direction: "top",
-      offset: [0, -(place.scope === "route" ? 15 : 8)],
-      opacity: 0.96,
-      className: "place-tooltip",
-      sticky: false,
+    marker.bindTooltip(`${escapeHtml(place.name)} <span class="tooltip-time">${escapeHtml(source.timecode)}</span>`, {
+      direction: "top", offset: [0, -(source.scope === "route" ? 15 : 8)],
+      opacity: 0.96, className: "place-tooltip", sticky: false,
     });
     marker.on("click", () => selectPlace(place.id, { fromMap: true }));
     markersById.set(place.id, marker);
@@ -329,7 +405,16 @@
       record.details.hidden = !selected;
     });
     markerRecords.forEach(({ place, marker }) => {
+      const source = sourceFor(place);
+      // A place without a source in the selected video stays out of the
+      // cluster until "Все" or its own video is chosen again.
+      if (!source) return;
       marker.setIcon(markerIcon(place, place.id === state.selected));
+      marker.setPopupContent(popupContent(place));
+      marker.options.placeScope = source.scope;
+      const marks = videosForPlace(place).map((id) => videosById.get(id).mark).join(", ");
+      marker.options.title = `${place.name} — ${source.timecode} (выпуски ${marks})`;
+      marker.setTooltipContent(`${escapeHtml(place.name)} <span class="tooltip-time">${escapeHtml(source.timecode)}</span>`);
     });
   }
 
@@ -360,10 +445,7 @@
     state.selected = id;
     refreshSelection();
 
-    const place = placesById.get(id);
-    if (!opts.fromMap && (changed || opts.forceReveal)) {
-      revealMarker(id);
-    }
+    if (!opts.fromMap && (changed || opts.forceReveal)) revealMarker(id);
     if (opts.fromMap && desktopQuery.matches) {
       const record = cards.get(id);
       if (record) record.row.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
@@ -375,45 +457,36 @@
 
   window.addEventListener("hashchange", () => {
     const match = window.location.hash.match(/^#place=(.+)$/);
-    const id = match ? decodeURIComponent(match[1]) : null;
+    const id = match ? placeIdFromHash(decodeURIComponent(match[1])) : null;
     if (id && placesById.has(id) && id !== state.selected) {
-      const record = placesById.get(id);
-      if (state.video !== "all" && state.video !== record.video) {
-        state.video = record.video;
-        updateVideoButtons();
-        setStatText();
-        applyFilters();
-        refreshRoutes();
-      }
+      const place = placesById.get(id);
+      if (state.video !== "all" && !sourceFor(place)) setVideo("all", { keepHash: true });
       selectPlace(id, { fromMap: false, forceReveal: true });
     }
   });
 
   // ————— Video context, search and filters —————
   function setStatText() {
-    const activePlaces = placesForCurrentVideo();
+    const active = activePlaces();
     const activeRoutes = routesForCurrentVideo();
-    const inFocus = activePlaces.filter((place) => place.scope === "route").length;
-    const contexts = activePlaces.length - inFocus;
+    const inFocus = active.filter((place) => scopeFor(place) === "route").length;
+    const contexts = active.length - inFocus;
     const distance = activeRoutes.reduce((sum, route) => sum + route.lengthM, 0) / 1000;
 
-    els.statPlaces.textContent = String(activePlaces.length);
+    els.statPlaces.textContent = String(active.length);
     els.statRoute.textContent = String(inFocus);
     els.statDistance.textContent = `${distance.toLocaleString("ru-RU", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} км`;
-    els.countAll.textContent = String(activePlaces.length);
+    els.countAll.textContent = String(active.length);
     els.countRoute.textContent = String(inFocus);
     els.countContext.textContent = String(contexts);
 
     const video = state.video === "all" ? null : videosById.get(state.video);
-    const title = video
-      ? `${video.shortTitle} · ${video.year}`
-      : "Места из двух выпусков";
-    els.listTitle.textContent = title;
-
+    els.listTitle.textContent = video ? `${video.shortTitle} · ${video.year}` : "Места из всех выпусков";
+    const countText = `${active.length} ${plural(active.length, "место", "места", "мест")}`;
     if (video) {
-      els.mapCaption.innerHTML = `<span>${escapeHtml(video.shortTitle)}</span> ${activePlaces.length} ${plural(activePlaces.length, "карточка", "карточки", "карточек")} <span class="map-caption__dot">·</span> ${activeRoutes.length} ${plural(activeRoutes.length, "маршрут", "маршрута", "маршрутов")}`;
+      els.mapCaption.innerHTML = `<span>${escapeHtml(video.shortTitle)}</span> ${countText} <span class="map-caption__dot">·</span> ${activeRoutes.length} ${plural(activeRoutes.length, "маршрут", "маршрута", "маршрутов")}`;
     } else {
-      els.mapCaption.innerHTML = `<span>Два выпуска</span> ${activePlaces.length} ${plural(activePlaces.length, "карточка", "карточки", "карточек")} <span class="map-caption__dot">·</span> ≈${distance.toLocaleString("ru-RU", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} км маршрутов`;
+      els.mapCaption.innerHTML = `<span>Три выпуска</span> ${countText} <span class="map-caption__dot">·</span> ≈${distance.toLocaleString("ru-RU", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} км маршрутов`;
     }
   }
 
@@ -426,24 +499,24 @@
   }
 
   function updateResultCount(visibleCount, activeCount) {
-    els.count.textContent = `${visibleCount} ${plural(visibleCount, "карточка", "карточки", "карточек")} из ${activeCount}`;
+    els.count.textContent = `${visibleCount} ${plural(visibleCount, "место", "места", "мест")} из ${activeCount}`;
     els.empty.hidden = visibleCount > 0;
     els.reset.hidden = !(state.query.trim() || state.filter !== "all");
   }
 
   function applyFilters() {
-    const activePlaces = placesForCurrentVideo();
+    const active = activePlaces();
     const visibleIds = new Set();
-
     cards.forEach((record, id) => {
       const visible = matches(placesById.get(id));
       record.row.hidden = !visible;
       if (visible) visibleIds.add(id);
     });
 
-    const visibleMarkers = markerRecords.filter(({ place }) => visibleIds.has(place.id)).map(({ marker }) => marker);
     clusterGroup.clearLayers();
-    clusterGroup.addLayers(visibleMarkers);
+    clusterGroup.addLayers(
+      markerRecords.filter(({ place }) => visibleIds.has(place.id)).map(({ marker }) => marker),
+    );
 
     if (state.selected && !visibleIds.has(state.selected)) {
       state.selected = null;
@@ -453,21 +526,22 @@
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
     }
-
-    updateResultCount(visibleMarkers.length, activePlaces.length);
+    updateResultCount(visibleIds.size, active.length);
   }
 
-  function setVideo(videoId) {
+  function setVideo(videoId, options) {
+    const opts = options || {};
     if (videoId !== "all" && !videosById.has(videoId)) return;
     if (state.video === videoId) return;
-
     if (state.selected) selectPlace(null);
     state.video = videoId;
     updateVideoButtons();
+    renderCards();
     setStatText();
+    refreshSelection();
     applyFilters();
     refreshRoutes();
-    fitRoutes(true);
+    if (!opts.keepHash) fitRoutes(true);
   }
 
   videoButtons.forEach((button) => {
@@ -515,20 +589,23 @@
 
   // Initial state.
   updateVideoButtons();
+  renderCards();
   setStatText();
   applyFilters();
   refreshRoutes();
+  refreshSelection();
   fitRoutes(false);
 
-  // Открыть отмеченное место из ссылки вида index.html#place=piazza-del-popolo.
+  // Открыть отмеченное место из ссылки вида index.html#place=fontana-di-trevi.
   const initialMatch = window.location.hash.match(/^#place=(.+)$/);
   if (initialMatch) {
-    const initialId = decodeURIComponent(initialMatch[1]);
-    if (placesById.has(initialId)) {
-      const record = placesById.get(initialId);
-      if (state.video !== "all" && state.video !== record.video) {
-        state.video = record.video;
+    const initialId = placeIdFromHash(decodeURIComponent(initialMatch[1]));
+    if (initialId) {
+      const place = placesById.get(initialId);
+      if (state.video !== "all" && !sourceFor(place)) {
+        state.video = "all";
         updateVideoButtons();
+        renderCards();
         setStatText();
         applyFilters();
         refreshRoutes();
@@ -537,10 +614,7 @@
     }
   }
 
-  // Прячем стартовую плашку после инициализации карты.
   window.requestAnimationFrame(() => document.body.classList.add("map-ready"));
   window.setTimeout(() => document.body.classList.add("map-ready"), 1200);
-
-  // Небольшая точка входа для проверки страницы и отладки в консоли.
   window.RomeGuideApp = { map, clusterGroup, state, selectPlace, fitRoutes, setVideo };
 })();

@@ -2,7 +2,7 @@
 
 Видео: [https://www.youtube.com/watch?v=YqxAx3g7dR0](https://www.youtube.com/watch?v=YqxAx3g7dR0).
 
-> Второй выпуск — 39 новых карточек и 6 пеших фрагментов — в [places-v2.md](places-v2.md) и [routes-v2.md](routes-v2.md). В общем GeoJSON у записей этого выпуска поле `video: "v1"`.
+> Второй выпуск — [6 пеших фрагментов](routes-v2.md), третий — [один маршрут на 3,52 км](routes-v3.md). Общие локации в [places.geojson](places.geojson) имеют отдельные источники для каждого видео.
 
 ## 1. Основной пеший маршрут
 

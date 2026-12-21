@@ -3,7 +3,7 @@
 Готовые разборы расшифровок:
 
 - [Бали](https://didenkoo.github.io/tripmap/bali-guide/) ([README](bali-guide/README.md)) — 26 локаций, автомобильный маршрут, геометки и интерактивная карта;
-- [Рим](https://didenkoo.github.io/tripmap/rome-guide/) ([README](rome-guide/README.md)) — 2 видеовыпуска, 81 карточка, 7 пеших маршрутов, геометки и интерактивная карта.
+- [Рим](https://didenkoo.github.io/tripmap/rome-guide/) ([README](rome-guide/README.md)) — 3 видеовыпуска, 76 локаций, 8 пеших маршрутов, отдельные ссылки на источники и интерактивная карта.
 
 Чтобы открыть путеводитель по Бали на iPhone в той же Wi-Fi сети, запустите `bali-guide/serve-lan.command` и введите напечатанный адрес в Safari.
 

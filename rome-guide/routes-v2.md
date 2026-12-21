@@ -24,7 +24,7 @@
 - **Старт:** `41.896207, 12.482182` · **финиш:** `41.894168, 12.482150`.
 - **Длина / чистый ход:** 0.31 км / 4.1 мин (OSRM foot).
 - **Путевые точки:** Пьяцца-Венеция; Инсула дель Ара Коэли.
-- **Связанные карточки:** `v2-piazza-venezia`, `v2-via-del-corso`, `v2-palazzo-bonaparte`, `v2-palazzo-venezia`, `v2-altare-della-patria`, `v2-campidoglio`, `v2-insula-ara-coeli`.
+- **Связанные карточки:** `piazza-venezia`, `via-del-corso`, `palazzo-bonaparte`, `v2-palazzo-venezia`, `altare-della-patria`, `campidoglio`, `v2-insula-ara-coeli`.
 
 > Реконструкция короткого участка от площади до инсулы.
 
@@ -82,7 +82,7 @@
 - **Старт:** `41.889605, 12.469402` · **финиш:** `41.891350, 12.468567`.
 - **Длина / чистый ход:** 0.27 км / 3.6 мин (OSRM foot).
 - **Путевые точки:** Санта-Мария-ин-Трастевере; Dar Poeta.
-- **Связанные карточки:** `v2-santa-maria-in-trastevere`, `v2-trastevere`, `v2-dar-poeta`.
+- **Связанные карточки:** `v2-santa-maria-in-trastevere`, `trastevere`, `v2-dar-poeta`.
 
 > Короткий реконструированный участок; автор многократно сворачивает в переулки.
 
@@ -128,7 +128,7 @@
 - **Старт:** `41.900860, 12.483341` · **финиш:** `41.906391, 12.483083`.
 - **Длина / чистый ход:** 1.01 км / 13.4 мин (OSRM foot).
 - **Путевые точки:** Фонтан Треви; Санти-Винченцо-э-Анастасио; Палаццо Поли; Сант-Андреа-делле-Фратте; Палаццо ди Пропаганда Фиде; Испанская лестница.
-- **Связанные карточки:** `v2-fontana-di-trevi`, `v2-santi-vincenzo-e-anastasio`, `v2-palazzo-poli`, `v2-sant-andrea-delle-fratte`, `v2-palazzo-propaganda-fide`, `v2-scalinata-trinita-dei-monti`.
+- **Связанные карточки:** `fontana-di-trevi`, `v2-santi-vincenzo-e-anastasio`, `palazzo-poli`, `sant-andrea-delle-fratte`, `palazzo-propaganda-fide`, `scalinata-trinita-dei-monti`.
 
 > Реконструкция утреннего участка; вылазка на Джаниколо показана отдельным маршрутом.
 
