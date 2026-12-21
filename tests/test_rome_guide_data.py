@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "rome-guide"
-VIDEO_ID = "YqxAx3g7dR0"
+VIDEO_IDS = {"v1": "YqxAx3g7dR0", "v2": "gb-1wHhh5Zs"}
 
 
 def timecode(seconds: int) -> str:
@@ -19,57 +19,86 @@ class RomeGuideDataTests(unittest.TestCase):
         cls.places_fc = json.loads((ROOT / "places.geojson").read_text(encoding="utf-8"))
         cls.routes_fc = json.loads((ROOT / "routes.geojson").read_text(encoding="utf-8"))
         cls.places = cls.places_fc["features"]
-        cls.route = cls.routes_fc["features"][0]
+        cls.routes = cls.routes_fc["features"]
 
     def test_counts_and_unique_ids(self):
-        self.assertEqual(len(self.places), 42)
-        self.assertEqual(len(self.routes_fc["features"]), 1)
+        self.assertEqual(len(self.places), 81)
+        self.assertEqual(len(self.routes), 7)
         ids = [feature["properties"]["id"] for feature in self.places]
         self.assertEqual(len(ids), len(set(ids)))
-        route_ids = [p["properties"]["id"] for p in self.places if p["properties"]["scope"] == "route"]
-        context_ids = [p["properties"]["id"] for p in self.places if p["properties"]["scope"] == "context"]
-        self.assertEqual(len(route_ids), 33)
-        self.assertEqual(len(context_ids), 9)
+        self.assertEqual(sum(p["properties"].get("video") == "v1" for p in self.places), 42)
+        self.assertEqual(sum(p["properties"].get("video") == "v2" for p in self.places), 39)
+        self.assertEqual(sum(r["properties"].get("video") == "v1" for r in self.routes), 1)
+        self.assertEqual(sum(r["properties"].get("video") == "v2" for r in self.routes), 6)
 
     def test_each_place_has_geo_video_and_description(self):
-        url_re = re.compile(rf"^https://www\.youtube\.com/watch\?v={VIDEO_ID}&t=(\d+)s$")
         for feature in self.places:
             props = feature["properties"]
             lon, lat = feature["geometry"]["coordinates"]
+            video = props["video"]
+            self.assertIn(video, VIDEO_IDS, props["id"])
             self.assertEqual(feature["geometry"]["type"], "Point")
             self.assertTrue(12 < lon < 13 and 41 < lat < 42, props["id"])
             self.assertTrue(props["description"].strip(), props["id"])
             self.assertTrue(props["quote"].strip(), props["id"])
-            match = url_re.match(props["video_url"])
+            pattern = rf"^https://www\.youtube\.com/watch\?v={VIDEO_IDS[video]}&t=(\d+)s$"
+            match = re.match(pattern, props["video_url"])
             self.assertIsNotNone(match, props["id"])
             self.assertEqual(int(match.group(1)), props["time"])
             self.assertEqual(props["timecode"], timecode(props["time"]))
-            self.assertGreaterEqual(props["links"][0]["time"], 0)
             self.assertEqual(props["links"][0]["time"], props["time"])
+            self.assertEqual(props["links"][0]["url"], props["video_url"])
 
-    def test_route_order_is_contiguous(self):
-        route_features = sorted(
-            (p for p in self.places if p["properties"]["order"] is not None),
-            key=lambda p: p["properties"]["order"],
-        )
-        self.assertEqual([p["properties"]["order"] for p in route_features], list(range(1, 34)))
-        self.assertEqual(self.route["properties"]["stops"], [p["properties"]["id"] for p in route_features])
+    def test_route_order_is_contiguous_per_video(self):
+        expected = {"v1": list(range(1, 34)), "v2": list(range(1, 37))}
+        for video, values in expected.items():
+            route_features = sorted(
+                (p for p in self.places
+                 if p["properties"].get("video") == video and p["properties"]["order"] is not None),
+                key=lambda p: p["properties"]["order"],
+            )
+            self.assertEqual([p["properties"]["order"] for p in route_features], values)
+        main_walk = next(r for r in self.routes if r["properties"]["id"] == "main-walk")
+        expected_stops = [
+            p["properties"]["id"] for p in sorted(
+                (p for p in self.places
+                 if p["properties"].get("video") == "v1" and p["properties"]["order"] is not None),
+                key=lambda p: p["properties"]["order"],
+            )
+        ]
+        self.assertEqual(main_walk["properties"]["stops"], expected_stops)
 
     def test_route_geometry_and_metadata(self):
-        props = self.route["properties"]
-        geometry = self.route["geometry"]
-        self.assertEqual(geometry["type"], "LineString")
-        self.assertEqual(len(geometry["coordinates"]), 390)
-        self.assertEqual(props["id"], "main-walk")
-        self.assertGreater(props["length_m"], 5000)
-        self.assertLess(props["length_m"], 6000)
-        self.assertEqual(len(props["stages"]), 3)
-        self.assertTrue(props["quotes"])
-        self.assertEqual(props["video_start"], 76)
-        self.assertEqual(props["video_end"], 4230)
-        self.assertEqual(len(props["stages"]), 3)
-        for lon, lat in geometry["coordinates"]:
-            self.assertTrue(12 < lon < 13 and 41 < lat < 42)
+        self.assertEqual(len(self.routes), 7)
+        total_points = 0
+        totals = {"v1": 0.0, "v2": 0.0}
+        for feature in self.routes:
+            props = feature["properties"]
+            geometry = feature["geometry"]
+            self.assertEqual(geometry["type"], "LineString")
+            self.assertIn(props["video"], VIDEO_IDS)
+            self.assertTrue(props["quotes"])
+            self.assertTrue(props["waypoints"])
+            total_points += len(geometry["coordinates"])
+            totals[props["video"]] += props["length_m"]
+            for lon, lat in geometry["coordinates"]:
+                self.assertTrue(12 < lon < 13 and 41 < lat < 42)
+        self.assertEqual(total_points, 808)
+        self.assertAlmostEqual(totals["v1"], 5431.2, places=0)
+        self.assertAlmostEqual(totals["v2"], 4410.1, places=0)
+
+        main_walk = next(r for r in self.routes if r["properties"]["id"] == "main-walk")
+        self.assertEqual(len(main_walk["geometry"]["coordinates"]), 390)
+        self.assertEqual(main_walk["properties"]["video"], "v1")
+        self.assertEqual(main_walk["properties"]["video_start"], 76)
+        self.assertEqual(main_walk["properties"]["video_end"], 4230)
+
+        v2_ids = {r["properties"]["id"] for r in self.routes if r["properties"]["video"] == "v2"}
+        self.assertEqual(
+            v2_ids,
+            {"v2-venezia-insula", "v2-coppede-loop", "v2-trastevere-walk",
+             "v2-conciliazione", "v2-trevi-spagna", "v2-gianicolo"},
+        )
 
     def test_data_js_matches_geojson(self):
         raw = (ROOT / "data.js").read_text(encoding="utf-8")
@@ -77,9 +106,22 @@ class RomeGuideDataTests(unittest.TestCase):
         end = raw.rindex(";")
         payload = json.loads(raw[start:end])
         self.assertEqual(len(payload["places"]), len(self.places))
-        self.assertEqual(len(payload["routes"]), 1)
-        self.assertEqual(payload["places"][0]["id"], self.places[0]["properties"]["id"])
-        self.assertEqual(len(payload["routes"][0]["coordinates"]), 390)
+        self.assertEqual(len(payload["routes"]), len(self.routes))
+        self.assertEqual(len(payload["meta"]["videos"]), 2)
+        self.assertEqual({v["id"] for v in payload["meta"]["videos"]}, {"v1", "v2"})
+        self.assertEqual(payload["places"][0]["video"], "v1")
+
+    def test_docs_cover_new_video(self):
+        places_v2 = (ROOT / "places-v2.md").read_text(encoding="utf-8")
+        routes_v2 = (ROOT / "routes-v2.md").read_text(encoding="utf-8")
+        v2 = [p["properties"] for p in self.places if p["properties"]["video"] == "v2"]
+        self.assertEqual(places_v2.count("### "), len(v2))
+        for props in v2:
+            prefix = f"{props['order']:02d}" if props["order"] is not None else "—"
+            self.assertIn(f"### {prefix}. {props['name']}", places_v2)
+        for route in self.routes:
+            if route["properties"]["video"] == "v2":
+                self.assertIn(route["properties"]["id"], routes_v2)
 
 
 if __name__ == "__main__":

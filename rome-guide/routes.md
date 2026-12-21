@@ -1,6 +1,8 @@
-# Маршруты и упомянутые направления
+# Маршруты — выпуск I
 
 Видео: [https://www.youtube.com/watch?v=YqxAx3g7dR0](https://www.youtube.com/watch?v=YqxAx3g7dR0).
+
+> Второй выпуск — 39 новых карточек и 6 пеших фрагментов — в [places-v2.md](places-v2.md) и [routes-v2.md](routes-v2.md). В общем GeoJSON у записей этого выпуска поле `video: "v1"`.
 
 ## 1. Основной пеший маршрут
 

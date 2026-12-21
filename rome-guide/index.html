@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183d35">
-  <meta name="description" content="Интерактивная карта мест из видеопрогулки по Риму: 42 локации, пеший маршрут, таймкоды и цитаты из расшифровки.">
-  <title>Рим по расшифровке — карта прогулки</title>
+  <meta name="description" content="Интерактивная карта мест из двух видеовыпусков о Риме: 81 карточка, пешие маршруты, таймкоды и цитаты из расшифровок.">
+  <title>Рим по расшифровке — два видеовыпуска</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
@@ -16,30 +16,37 @@
   <a class="skip-link" href="#places">Перейти к списку мест</a>
 
   <div class="app">
-    <aside class="sidebar" aria-label="О прогулке и список мест">
+    <aside class="sidebar" aria-label="О видеовыпусках и список мест">
       <header class="hero">
         <div class="hero__top">
-          <p class="eyebrow">Видеопрогулка · Рим · 4K</p>
+          <p class="eyebrow">Два видеовыпуска · Рим · 4K</p>
           <span class="hero__stamp" aria-hidden="true">ROMA</span>
         </div>
         <h1>Рим,<br><em>прочитанный</em><br>по улицам</h1>
-        <p class="lede">42 места и один пеший маршрут из часовой прогулки Даниила Савельева. Выбирайте точку на карте или в списке — и смотрите, где именно об этом говорится в видео.</p>
+        <p class="lede">Два видеовыпуска о Риме: прогулка по центру и большой рассказ о городе. Выбирайте выпуск, точку на карте или в списке — и смотрите, где именно об этом говорится в видео.</p>
         <div class="hero__source">
-          <a class="video-pill" href="https://www.youtube.com/watch?v=YqxAx3g7dR0" target="_blank" rel="noopener noreferrer">
+          <a class="video-pill" href="https://www.youtube.com/watch?v=YqxAx3g7dR0" target="_blank" rel="noopener noreferrer" title="РИМ | Гуляем по центру Вечного города в 4К — 17.03.2024">
             <span class="video-pill__play" aria-hidden="true">▶</span>
-            <span>Первоисточник</span>
+            <span>Выпуск I</span>
             <span class="video-pill__time">1:11:41</span>
+          </a>
+          <a class="video-pill" href="https://www.youtube.com/watch?v=gb-1wHhh5Zs" target="_blank" rel="noopener noreferrer" title="Большой выпуск о РИМЕ | Таким вы его еще не видели! — 29.03.2025">
+            <span class="video-pill__play" aria-hidden="true">▶</span>
+            <span>Выпуск II</span>
+            <span class="video-pill__time">1:15:21</span>
           </a>
           <span class="hero__author">Даниил Савельев</span>
         </div>
         <dl class="hero__stats">
-          <div><dt>локаций</dt><dd id="stat-places">42</dd></div>
-          <div><dt>по ходу</dt><dd id="stat-route">33</dd></div>
-          <div><dt>линия маршрута</dt><dd id="stat-distance">5,4 км</dd></div>
+          <div><dt>карточек</dt><dd id="stat-places">81</dd></div>
+          <div><dt>в фокусе</dt><dd id="stat-route">69</dd></div>
+          <div><dt>длина маршрутов</dt><dd id="stat-distance">9,8 км</dd></div>
         </dl>
       </header>
 
       <section class="controls" aria-label="Поиск и фильтры">
+        <div class="video-switcher" id="video-switcher" role="group" aria-label="Видеовыпуск"></div>
+
         <label class="search-box" for="search">
           <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m15.7 15.7 5 5"/></svg>
           <span class="visually-hidden">Поиск по местам</span>
@@ -48,9 +55,9 @@
 
         <div class="controls__row">
           <div class="filters" role="group" aria-label="Какие места показывать">
-            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span id="count-all">42</span></button>
-            <button class="filter" type="button" data-filter="route" aria-pressed="false">По ходу <span id="count-route">33</span></button>
-            <button class="filter" type="button" data-filter="context" aria-pressed="false">Упомянуто <span id="count-context">9</span></button>
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span id="count-all">81</span></button>
+            <button class="filter" type="button" data-filter="route" aria-pressed="false">Основное <span id="count-route">69</span></button>
+            <button class="filter" type="button" data-filter="context" aria-pressed="false">Упомянуто <span id="count-context">12</span></button>
           </div>
         </div>
 
@@ -58,7 +65,7 @@
           <label class="route-switch" for="route-toggle">
             <input id="route-toggle" type="checkbox" checked>
             <span class="route-switch__track" aria-hidden="true"><span class="route-switch__knob"></span></span>
-            <span>Линия маршрута</span>
+            <span>Маршруты на карте</span>
           </label>
           <button class="text-button" id="reset-button" type="button" hidden>Сбросить</button>
         </div>
@@ -75,41 +82,42 @@
       <footer class="sidebar-footer">
         <details class="about">
           <summary>Как сделана эта карта</summary>
-          <p>Текст и таймкоды взяты из автоматической расшифровки YouTube. Описания — пересказ слов автора; неточности распознавания в цитатах сохранены.</p>
-          <p>Линия маршрута — реконструкция по упомянутым улицам и точкам (FOSSGIS/OSRM, пешеходный профиль), а не GPS-трек. Точнее — в <a href="routes.md">описании маршрутов</a> и <a href="README.md">методике</a>.</p>
+          <p>Текст и таймкоды взяты из автоматических расшифровок YouTube. Описания — пересказ слов автора; неточности распознавания в цитатах сохранены. Одно и то же место может встречаться в обоих выпусках: у каждой карточки свой таймкод и описание.</p>
+          <p>Линии маршрутов — реконструкция по упомянутым улицам и точкам (FOSSGIS/OSRM, пешеходный профиль), а не GPS-трек. Второй выпуск — набор отдельных пеших фрагментов, а не один непрерывный маршрут. Точнее — в <a href="routes.md">маршрутах выпуска I</a>, <a href="routes-v2.md">маршрутах выпуска II</a> и <a href="README.md">методике</a>.</p>
           <p>Карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Библиотеки: <a href="vendor/leaflet/LICENSE">Leaflet</a> и <a href="vendor/markercluster/MIT-LICENCE.txt">Leaflet.markercluster</a>.</p>
         </details>
-        <p class="sidebar-footer__links"><a href="places.md">Все места текстом</a><span>·</span><a href="routes.geojson">GeoJSON маршрута</a><span>·</span><a href="places.geojson">GeoJSON мест</a></p>
+        <p class="sidebar-footer__links"><a href="places.md">Места · выпуск I</a><span>·</span><a href="places-v2.md">Места · выпуск II</a><span>·</span><a href="routes.geojson">GeoJSON маршрутов</a><span>·</span><a href="places.geojson">GeoJSON мест</a></p>
       </footer>
     </aside>
 
     <main class="map-pane" aria-label="Интерактивная карта Рима">
       <div class="map-brand" aria-hidden="true">Рим <i>по расшифровке</i></div>
-      <div id="map" role="application" aria-label="Карта локаций и пешего маршрута по Риму"></div>
+      <div id="map" role="application" aria-label="Карта локаций и пеших маршрутов по Риму"></div>
 
       <div class="map-tools">
-        <button id="fit-button" class="map-tool" type="button" title="Показать весь маршрут">Весь маршрут</button>
+        <button id="fit-button" class="map-tool" type="button" title="Показать маршруты выбранного выпуска">Весь маршрут</button>
       </div>
 
       <details class="map-legend" open>
         <summary>Обозначения</summary>
         <ul>
-          <li><span class="legend-line" aria-hidden="true"></span>реконструированный маршрут</li>
+          <li><span class="legend-line" aria-hidden="true"></span>маршруты по выпускам</li>
           <li><span class="legend-dot legend-dot--space" aria-hidden="true"></span>площади и улицы</li>
           <li><span class="legend-dot legend-dot--architecture" aria-hidden="true"></span>архитектура</li>
           <li><span class="legend-dot legend-dot--fountain" aria-hidden="true"></span>фонтаны</li>
           <li><span class="legend-dot legend-dot--history" aria-hidden="true"></span>история и древности</li>
+          <li><span class="legend-dot legend-dot--food" aria-hidden="true"></span>еда и кафе</li>
           <li><span class="legend-dot legend-dot--context" aria-hidden="true"></span>вне маршрута</li>
         </ul>
       </details>
 
-      <p class="map-caption"><span>Прогулка</span> Пьяцца-дель-Пополо → Колизей <span class="map-caption__dot">·</span> ≈5,4 км</p>
+      <p class="map-caption" id="map-caption"><span>Два выпуска</span> 81 карточка <span class="map-caption__dot">·</span> ≈9,8 км маршрутов</p>
       <div class="map-loading" id="map-loading">Загружаем карту…</div>
     </main>
   </div>
 
   <noscript>
-    <p class="noscript">Для интерактивной карты нужен JavaScript. Все локации и ссылки на видео доступны в файле <a href="places.md">places.md</a>.</p>
+    <p class="noscript">Для интерактивной карты нужен JavaScript. Все локации и ссылки на видео доступны в текстовых файлах <a href="places.md">выпуска I</a> и <a href="places-v2.md">выпуска II</a>.</p>
   </noscript>
 
   <script src="vendor/leaflet/leaflet.js"></script>

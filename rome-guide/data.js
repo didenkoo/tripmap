@@ -1,12 +1,43 @@
 /* Сгенерировано build_site_data.py из places.geojson и routes.geojson. */
 window.ROME_GUIDE = {
   "meta": {
-    "videoId": "YqxAx3g7dR0",
-    "title": "РИМ | Гуляем по центру Вечного города в 4К",
-    "author": "Даниил Савельев",
-    "videoUrl": "https://www.youtube.com/watch?v=YqxAx3g7dR0",
-    "durationSeconds": 4301,
-    "sourceSrt": "../РИМ — Гуляем по центру Вечного города в 4К — субтитры.srt",
+    "title": "Рим по расшифровке",
+    "videos": [
+      {
+        "id": "v1",
+        "order": 1,
+        "videoId": "YqxAx3g7dR0",
+        "title": "РИМ | Гуляем по центру Вечного города в 4К",
+        "shortTitle": "Прогулка по центру",
+        "switchLabel": "Прогулка",
+        "mark": "I",
+        "published": "17.03.2024",
+        "year": 2024,
+        "durationSeconds": 4301,
+        "duration": "1:11:41",
+        "color": "#245447",
+        "summary": "Линейная прогулка от Пьяцца-дель-Пополо до Колизея: Виа-Маргутта, Испанская лестница, Треви, Пьяцца-Венеция и Императорские форумы.",
+        "sourceSrt": "../РИМ — Гуляем по центру Вечного города в 4К — субтитры.srt",
+        "videoUrl": "https://www.youtube.com/watch?v=YqxAx3g7dR0"
+      },
+      {
+        "id": "v2",
+        "order": 2,
+        "videoId": "gb-1wHhh5Zs",
+        "title": "Большой выпуск о РИМЕ | Таким вы его еще не видели!",
+        "shortTitle": "Большой выпуск",
+        "switchLabel": "Большой выпуск",
+        "mark": "II",
+        "published": "29.03.2025",
+        "year": 2025,
+        "durationSeconds": 4521,
+        "duration": "1:15:21",
+        "color": "#b5563d",
+        "summary": "Тематический выпуск о Риме: инсулы и повседневность древнего города, квартал Коппеде, Палаццо Барберини и Колонна, Трастевере, Виа-делла-Кончилиационе, Треви и Джаниколо.",
+        "sourceSrt": "../Большой выпуск о РИМЕ — Таким вы его еще не видели! — субтитры.srt",
+        "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs"
+      }
+    ],
     "themes": {
       "space": {
         "label": "Площади и улицы",
@@ -24,6 +55,10 @@ window.ROME_GUIDE = {
         "label": "Памятники и история",
         "color": "#82622f"
       },
+      "food": {
+        "label": "Еда и кафе",
+        "color": "#6f7f4c"
+      },
       "context": {
         "label": "Вне маршрута",
         "color": "#737b7a"
@@ -33,6 +68,7 @@ window.ROME_GUIDE = {
   "places": [
     {
       "id": "piazza-del-popolo",
+      "video": "v1",
       "order": 1,
       "scope": "route",
       "theme": "space",
@@ -60,6 +96,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "obelisco-flaminio",
+      "video": "v1",
       "order": 2,
       "scope": "route",
       "theme": "history",
@@ -87,6 +124,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-del-babuino",
+      "video": "v1",
       "order": 3,
       "scope": "route",
       "theme": "space",
@@ -114,6 +152,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-del-corso",
+      "video": "v1",
       "order": 4,
       "scope": "route",
       "theme": "space",
@@ -141,6 +180,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-di-ripetta",
+      "video": "v1",
       "order": 5,
       "scope": "route",
       "theme": "space",
@@ -168,6 +208,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "santa-maria-dei-miracoli",
+      "video": "v1",
       "order": 6,
       "scope": "route",
       "theme": "architecture",
@@ -195,6 +236,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "santa-maria-in-montesanto",
+      "video": "v1",
       "order": 7,
       "scope": "route",
       "theme": "architecture",
@@ -222,6 +264,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-margutta",
+      "video": "v1",
       "order": 8,
       "scope": "route",
       "theme": "space",
@@ -249,6 +292,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "casa-fellini",
+      "video": "v1",
       "order": 9,
       "scope": "route",
       "theme": "architecture",
@@ -282,6 +326,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "piazza-di-spagna",
+      "video": "v1",
       "order": 10,
       "scope": "route",
       "theme": "space",
@@ -309,6 +354,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "scalinata-trinita-dei-monti",
+      "video": "v1",
       "order": 11,
       "scope": "route",
       "theme": "architecture",
@@ -336,6 +382,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "fontana-della-barcaccia",
+      "video": "v1",
       "order": 12,
       "scope": "route",
       "theme": "fountain",
@@ -363,6 +410,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "palazzo-di-spagna",
+      "video": "v1",
       "order": 13,
       "scope": "route",
       "theme": "architecture",
@@ -390,6 +438,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "palazzo-propaganda-fide",
+      "video": "v1",
       "order": 14,
       "scope": "route",
       "theme": "architecture",
@@ -417,6 +466,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "sant-andrea-delle-fratte",
+      "video": "v1",
       "order": 15,
       "scope": "route",
       "theme": "architecture",
@@ -450,6 +500,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "colonna-immacolata",
+      "video": "v1",
       "order": 16,
       "scope": "route",
       "theme": "history",
@@ -477,6 +528,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-sistina",
+      "video": "v1",
       "order": 17,
       "scope": "route",
       "theme": "space",
@@ -504,6 +556,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "antico-caffe-greco",
+      "video": "v1",
       "order": 18,
       "scope": "route",
       "theme": "architecture",
@@ -531,6 +584,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "casa-gogol",
+      "video": "v1",
       "order": 19,
       "scope": "route",
       "theme": "architecture",
@@ -558,6 +612,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-rasella",
+      "video": "v1",
       "order": 20,
       "scope": "route",
       "theme": "space",
@@ -585,6 +640,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "palazzo-tittoni",
+      "video": "v1",
       "order": 21,
       "scope": "route",
       "theme": "architecture",
@@ -612,6 +668,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "fontana-di-trevi",
+      "video": "v1",
       "order": 22,
       "scope": "route",
       "theme": "fountain",
@@ -645,6 +702,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "palazzo-poli",
+      "video": "v1",
       "order": 23,
       "scope": "route",
       "theme": "architecture",
@@ -672,6 +730,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "pontificia-universita-gregoriana",
+      "video": "v1",
       "order": 24,
       "scope": "route",
       "theme": "architecture",
@@ -699,6 +758,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "pontificio-istituto-biblico",
+      "video": "v1",
       "order": 25,
       "scope": "route",
       "theme": "architecture",
@@ -726,6 +786,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "piazza-venezia",
+      "video": "v1",
       "order": 26,
       "scope": "route",
       "theme": "space",
@@ -753,6 +814,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "palazzo-bonaparte",
+      "video": "v1",
       "order": 27,
       "scope": "route",
       "theme": "architecture",
@@ -780,6 +842,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "foro-traiano",
+      "video": "v1",
       "order": 28,
       "scope": "route",
       "theme": "history",
@@ -807,6 +870,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "altare-della-patria",
+      "video": "v1",
       "order": 29,
       "scope": "route",
       "theme": "history",
@@ -834,6 +898,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-dei-fori-imperiali",
+      "video": "v1",
       "order": 30,
       "scope": "route",
       "theme": "space",
@@ -861,6 +926,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-cavour",
+      "video": "v1",
       "order": 31,
       "scope": "route",
       "theme": "space",
@@ -888,6 +954,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "colosseo",
+      "video": "v1",
       "order": 32,
       "scope": "route",
       "theme": "history",
@@ -921,6 +988,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "arco-di-costantino",
+      "video": "v1",
       "order": 33,
       "scope": "route",
       "theme": "history",
@@ -948,6 +1016,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "pincio",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -975,6 +1044,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "circo-massimo",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -1002,6 +1072,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "ponte-cavour",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -1029,6 +1100,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "trastevere",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -1056,6 +1128,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "gianicolo",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -1083,6 +1156,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "quattro-fontane",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -1110,6 +1184,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "vaticano",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -1137,6 +1212,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "via-cernaia",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -1164,6 +1240,7 @@ window.ROME_GUIDE = {
     },
     {
       "id": "tivoli",
+      "video": "v1",
       "order": null,
       "scope": "context",
       "theme": "context",
@@ -1188,11 +1265,1158 @@ window.ROME_GUIDE = {
       "geoPrecision": "town_centre",
       "geoSource": "OpenStreetMap relation 41662",
       "primaryCue": 1441
+    },
+    {
+      "id": "v2-piazza-venezia",
+      "video": "v2",
+      "order": 1,
+      "scope": "route",
+      "theme": "space",
+      "kind": "Площадь",
+      "name": "Пьяцца-Венеция",
+      "nameIt": "Piazza Venezia",
+      "lat": 41.8962446,
+      "lng": 12.4823704,
+      "time": 157,
+      "timecode": "02:37",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=157s",
+      "links": [
+        {
+          "time": 157,
+          "timecode": "02:37",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=157s"
+        }
+      ],
+      "description": "С этого места начинается второй выпуск. Автор обращает внимание на шум, строительные леса и реставрацию, которые закрывают вид на Виа-дель-Корсо; вокруг — только белые официальные такси, а в центре действует зона ограниченного движения.",
+      "quote": "площадь Венеции. И здесь всегда шумно, но в последние годы особенно, поскольку ведутся огромные, грандиозные реставрационные работы. И вот сейчас эти строительные леса как раз нам загораживают вид на одну из главных улис Рима. Это Ведель Корсо. Прямо по курсу у",
+      "geoPrecision": "square",
+      "geoSource": "OpenStreetMap way 713360712",
+      "primaryCue": 42
+    },
+    {
+      "id": "v2-via-del-corso",
+      "video": "v2",
+      "order": 2,
+      "scope": "route",
+      "theme": "space",
+      "kind": "Улица",
+      "name": "Виа-дель-Корсо",
+      "nameIt": "Via del Corso",
+      "lat": 41.9021739,
+      "lng": 12.4799324,
+      "time": 174,
+      "timecode": "02:54",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=174s",
+      "links": [
+        {
+          "time": 174,
+          "timecode": "02:54",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=174s"
+        }
+      ],
+      "description": "Одна из главных улиц Рима; на момент съёмок вид на неё с Пьяцца-Венеция закрывают строительные леса.",
+      "quote": "загораживают вид на одну из главных улис Рима. Это Ведель Корсо. Прямо по курсу у",
+      "geoPrecision": "street_centre",
+      "geoSource": "OpenStreetMap way 49305153",
+      "primaryCue": 48
+    },
+    {
+      "id": "v2-palazzo-bonaparte",
+      "video": "v2",
+      "order": 3,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Дворец",
+      "name": "Палаццо Бонапарте",
+      "nameIt": "Palazzo Bonaparte",
+      "lat": 41.8968936,
+      "lng": 12.4818627,
+      "time": 177,
+      "timecode": "02:57",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=177s",
+      "links": [
+        {
+          "time": 177,
+          "timecode": "02:57",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=177s"
+        }
+      ],
+      "description": "Дворец с маленьким зелёным балконом на Пьяцца-Венеция. По рассказу автора, с него в начале XIX века мать Наполеона наблюдала за городом, переживая о сыне, сосланном на Эльбу.",
+      "quote": "нас палацио Бонапарты. И вот с того маленького крохотного зелёного балкончика как раз и наблюдала за Римом в начале XIX века. Мать Наполеона уже расстроенная, зная о том, что её сын находится в ссылке на",
+      "geoPrecision": "palace",
+      "geoSource": "OpenStreetMap relation 1897922",
+      "primaryCue": 49
+    },
+    {
+      "id": "v2-palazzo-venezia",
+      "video": "v2",
+      "order": 4,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Дворец и сад",
+      "name": "Палаццо Венеция и сад",
+      "nameIt": "Palazzo Venezia / Giardino Grande di Palazzo Venezia",
+      "lat": 41.8964079,
+      "lng": 12.4810964,
+      "time": 199,
+      "timecode": "03:19",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=199s",
+      "links": [
+        {
+          "time": 199,
+          "timecode": "03:19",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=199s"
+        }
+      ],
+      "description": "Палаццо Венеция с внутренним садом. Автор советует заглянуть сюда, чтобы отдохнуть от жары и шума под экзотическими растениями; многие туристы об этом уголке не знают.",
+      "quote": "Венеция. И внутри скрываются удивительные сады Джардини, Палаца Венеция, про которые, кстати, не все знают. А вообще это идеальное место, в котором можно отдохнуть и от жары, укрывшись под растениями, порой экзотическими. И самое важное отдохнуть",
+      "geoPrecision": "palace_garden",
+      "geoSource": "Turismo Roma: Giardino Grande di Palazzo Venezia; OpenStreetMap way 140186882",
+      "primaryCue": 56
+    },
+    {
+      "id": "v2-altare-della-patria",
+      "video": "v2",
+      "order": 5,
+      "scope": "route",
+      "theme": "history",
+      "kind": "Памятник",
+      "name": "Алтарь Отечества",
+      "nameIt": "Altare della Patria (Vittoriano)",
+      "lat": 41.8946867,
+      "lng": 12.4830664,
+      "time": 248,
+      "timecode": "04:08",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=248s",
+      "links": [
+        {
+          "time": 248,
+          "timecode": "04:08",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=248s"
+        }
+      ],
+      "description": "Витториано, или Алтарь Отечества. В видео говорится, что Рим вошёл в объединённое Королевство Италия последним, в 1871 году; подняться на смотровую площадку можно бесплатно, а с 2007 года работает лифт примерно за 15 евро.",
+      "quote": "нас Витуриано или Алтарь Отечества. Это всё такое огромное, монументальное, массивное здание. На самом деле всего лишь памятник. Правда, это памятник, посвящённый очень важному событию. Дело в том, что Рим последний вошёл в состав уже Объединённого Королевства Италия. Случилось это в 1871 году, и сегодня на него можно подняться бесплатно, посмотреть на Rims очень красивой смотровой площадки. Ну а с 2007 года ещё",
+      "geoPrecision": "monument",
+      "geoSource": "OpenStreetMap relation 1849830",
+      "primaryCue": 74
+    },
+    {
+      "id": "v2-campidoglio",
+      "video": "v2",
+      "order": 6,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Площадь",
+      "name": "Капитолийская площадь и Кордоната",
+      "nameIt": "Piazza del Campidoglio / Cordonata",
+      "lat": 41.8932482,
+      "lng": 12.4829853,
+      "time": 323,
+      "timecode": "05:23",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=323s",
+      "links": [
+        {
+          "time": 323,
+          "timecode": "05:23",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=323s"
+        }
+      ],
+      "description": "Впереди — лестница (Кордоната) и площадь на Капитолийском холме. Автор называет проект Микеланджело трапециевидным, но в этот раз проходит мимо.",
+      "quote": "обычные римляне. И вот уже впереди у нас та самая лестница, спроектированная Микелянджело, его трапецевидный проект. Но мы туда с вами не пойдём. Нет, нет, я",
+      "geoPrecision": "square",
+      "geoSource": "OpenStreetMap way 23055100",
+      "primaryCue": 100
+    },
+    {
+      "id": "v2-insula-ara-coeli",
+      "video": "v2",
+      "order": 7,
+      "scope": "route",
+      "theme": "history",
+      "kind": "Античный дом",
+      "name": "Инсула дель Ара Коэли",
+      "nameIt": "Insula dell'Ara Coeli",
+      "lat": 41.8941461,
+      "lng": 12.4822536,
+      "time": 338,
+      "timecode": "05:38",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=338s",
+      "links": [
+        {
+          "time": 338,
+          "timecode": "05:38",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=338s"
+        }
+      ],
+      "description": "Инсула Арачелли — чудом сохранившийся многоквартирный дом Древнего Рима. Автор рассказывает, что инсул было около 46 000, они достигали пяти–семи этажей, а из-за подъёма грунта на 10 метров сегодня видна лишь часть; воду и канализацию большинству жильцов заменяли городские фонтаны и акведуки.",
+      "quote": "Это инсулы Арачелли, которые чудом сохранились, потому что, в общем, почти все инсулы, а их было 46.000, не дошли до наших дней. Инсулы - это, по сути, просто многоквартирные дома. Но",
+      "geoPrecision": "archaeological_site",
+      "geoSource": "OpenStreetMap way 125226020",
+      "primaryCue": 106
+    },
+    {
+      "id": "v2-scalinata-trinita-dei-monti",
+      "video": "v2",
+      "order": 8,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Лестница",
+      "name": "Испанская лестница",
+      "nameIt": "Scalinata di Trinità dei Monti",
+      "lat": 41.906391,
+      "lng": 12.4830824,
+      "time": 1270,
+      "timecode": "21:10",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1270s",
+      "links": [
+        {
+          "time": 1270,
+          "timecode": "21:10",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1270s"
+        },
+        {
+          "time": 4398,
+          "timecode": "1:13:18",
+          "label": "Почти пустая лестница на рассвете",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4398s"
+        }
+      ],
+      "description": "Испанская лестница, у которой автор случайно оказывается в середине выпуска. В финале он возвращается сюда на рассвете и застаёт лестницу почти пустой.",
+      "quote": "И, кстати, совершенно случайно мы с вами оказались у испанской лестницы и у испанской площади. Давайте посмотрим",
+      "geoPrecision": "stairs",
+      "geoSource": "OpenStreetMap way 1236110426",
+      "primaryCue": 455
+    },
+    {
+      "id": "v2-piazza-di-spagna",
+      "video": "v2",
+      "order": 9,
+      "scope": "route",
+      "theme": "space",
+      "kind": "Площадь",
+      "name": "Пьяцца-ди-Спанья",
+      "nameIt": "Piazza di Spagna",
+      "lat": 41.9056392,
+      "lng": 12.482358,
+      "time": 1272,
+      "timecode": "21:12",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1272s",
+      "links": [
+        {
+          "time": 1272,
+          "timecode": "21:12",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1272s"
+        },
+        {
+          "time": 4348,
+          "timecode": "1:12:28",
+          "label": "Возвращение на площадь в финале",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4348s"
+        }
+      ],
+      "description": "Испанская площадь, к которой автор выходит в середине прогулки и возвращается на рассвете в финале. В этот раз он замечает, что фонтан на площади на реставрации.",
+      "quote": "оказались у испанской лестницы и у испанской площади. Давайте посмотрим",
+      "geoPrecision": "square",
+      "geoSource": "OpenStreetMap relation 13474926",
+      "primaryCue": 456
+    },
+    {
+      "id": "v2-fontana-della-barcaccia",
+      "video": "v2",
+      "order": 10,
+      "scope": "route",
+      "theme": "fountain",
+      "kind": "Фонтан",
+      "name": "Фонтан Баркачча",
+      "nameIt": "Fontana della Barcaccia",
+      "lat": 41.9058019,
+      "lng": 12.4822453,
+      "time": 1283,
+      "timecode": "21:23",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1283s",
+      "links": [
+        {
+          "time": 1283,
+          "timecode": "21:23",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1283s"
+        },
+        {
+          "time": 4405,
+          "timecode": "1:13:25",
+          "label": "Лодочка Бернини на реконструкции",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4405s"
+        }
+      ],
+      "description": "Фонтан Баркачча на Пьяцца-ди-Спанья. В этом выпуске автор застаёт его на реконструкции и уточняет, что работа принадлежит Пьетро Бернини, отцу Джованни Лоренцо.",
+      "quote": "присмотреться. Сейчас там фонтан, работая Бернини, находятся на реконструкции.",
+      "geoPrecision": "fountain",
+      "geoSource": "OpenStreetMap way 662008076",
+      "primaryCue": 460
+    },
+    {
+      "id": "v2-quartiere-coppede",
+      "video": "v2",
+      "order": 11,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Квартал",
+      "name": "Квартал Коппеде",
+      "nameIt": "Quartiere Coppedè",
+      "lat": 41.9183644,
+      "lng": 12.5021894,
+      "time": 1407,
+      "timecode": "23:27",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1407s",
+      "links": [
+        {
+          "time": 1407,
+          "timecode": "23:27",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1407s"
+        }
+      ],
+      "description": "Квартал на северо-востоке Рима, созданный архитектором Джино Коппеде в начале XX века. Автор называет его редким для Рима образцом стиля Liberty и полной эклектики и предлагает неспешно рассмотреть детали.",
+      "quote": "что это творение Джино Копе, человека, который изобрёл свой уникальный стиль и сотворил огромное количество произведений в Гены, в Мессине, в Таскане. И вот создал целый квартал в Римя, с которым мы с вами сейчас не спеша и будем знакомиться.",
+      "geoPrecision": "district_centre",
+      "geoSource": "OpenStreetMap way 122598070",
+      "primaryCue": 502
+    },
+    {
+      "id": "v2-palazzi-degli-ambasciatori",
+      "video": "v2",
+      "order": 12,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Дворцы",
+      "name": "Палацци дельи Амбашатори",
+      "nameIt": "Palazzi degli Ambasciatori",
+      "lat": 41.9186564,
+      "lng": 12.5017011,
+      "time": 1452,
+      "timecode": "24:12",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1452s",
+      "links": [
+        {
+          "time": 1452,
+          "timecode": "24:12",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1452s"
+        },
+        {
+          "time": 1477,
+          "timecode": "24:37",
+          "label": "Автограф Джино Коппеде",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1477s"
+        }
+      ],
+      "description": "Два дворца при входе в квартал Коппеде, соединённые монументальной аркой на Виа-Дора. По словам автора, здесь планировали представительные резиденции для банкиров, аристократов и послов; под аркой можно найти автограф архитектора.",
+      "quote": "арку, которая соединяет два дворца. Это дворцы послов, палации дели амбашатории.",
+      "geoPrecision": "building_complex",
+      "geoSource": "OpenStreetMap relation 1675288",
+      "primaryCue": 519
+    },
+    {
+      "id": "v2-piazza-mincio",
+      "video": "v2",
+      "order": 13,
+      "scope": "route",
+      "theme": "space",
+      "kind": "Площадь",
+      "name": "Пьяцца-Минчо",
+      "nameIt": "Piazza Mincio",
+      "lat": 41.9186934,
+      "lng": 12.5023843,
+      "time": 1557,
+      "timecode": "25:57",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1557s",
+      "links": [
+        {
+          "time": 1557,
+          "timecode": "25:57",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1557s"
+        }
+      ],
+      "description": "Сердце квартала Коппеде и место, где его замысел реализован наиболее полно. В центре площади находится Фонтан лягушек, вокруг — здания с деталями, отсылающими к Флоренции, Венеции и Риму.",
+      "quote": "вами выходим к самому центру квартала, к его сердцу. Это Пьяца Минчо. И вот здесь все задумки КПД были",
+      "geoPrecision": "square",
+      "geoSource": "OpenStreetMap way 585501757",
+      "primaryCue": 559
+    },
+    {
+      "id": "v2-fontana-delle-rane",
+      "video": "v2",
+      "order": 14,
+      "scope": "route",
+      "theme": "fountain",
+      "kind": "Фонтан",
+      "name": "Фонтан лягушек",
+      "nameIt": "Fontana delle Rane",
+      "lat": 41.9187196,
+      "lng": 12.5023882,
+      "time": 1603,
+      "timecode": "26:43",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1603s",
+      "links": [
+        {
+          "time": 1603,
+          "timecode": "26:43",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1603s"
+        },
+        {
+          "time": 1743,
+          "timecode": "29:03",
+          "label": "История о The Beatles",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1743s"
+        }
+      ],
+      "description": "Фонтан лягушек в центре Пьяцца-Минчо, украшенный в том числе пчёлами Барберини. Автор вспоминает историю о том, что в 1965 году в фонтане искупались участники The Beatles, и показывает отсылки к архитектуре трёх городов.",
+      "quote": "фонтан лягушек. Вот я пытаюсь обойти эти заграждения. Как видите, они, правда, очень сильно мешают и сковывают движение, но я думаю, что у меня получится. Так вот, это фонтан лягушек.",
+      "geoPrecision": "fountain",
+      "geoSource": "OpenStreetMap node 1387910036",
+      "primaryCue": 576
+    },
+    {
+      "id": "v2-villino-delle-fate",
+      "video": "v2",
+      "order": 15,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Вилла",
+      "name": "Виллино делле Фате",
+      "nameIt": "Villino delle Fate",
+      "lat": 41.9186434,
+      "lng": 12.5023161,
+      "time": 1678,
+      "timecode": "27:58",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1678s",
+      "links": [
+        {
+          "time": 1678,
+          "timecode": "27:58",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1678s"
+        }
+      ],
+      "description": "«Виллино делле Фате» — три соединённых вместе дома, которые рассказывают об архитектуре Флоренции, Венеции и Рима. Автор переводит название как «виллы фей» и предлагает угадать, какая часть относится к какому городу.",
+      "quote": "посмотрим на эти ивелини делефаты. Это можно перевести как вилы фей. Три вилы, соединённые вместе. Они нам рассказывают про архитектуру Флоренции, Венеции и Рима. Ну вот",
+      "geoPrecision": "building",
+      "geoSource": "Turismo Roma: Villino delle Fate, Piazza Mincio 3",
+      "primaryCue": 603
+    },
+    {
+      "id": "v2-palazzo-del-ragno",
+      "video": "v2",
+      "order": 16,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Дворец",
+      "name": "Палаццо дель Рагно",
+      "nameIt": "Palazzo del Ragno",
+      "lat": 41.9184701,
+      "lng": 12.5023687,
+      "time": 1764,
+      "timecode": "29:24",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1764s",
+      "links": [
+        {
+          "time": 1764,
+          "timecode": "29:24",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1764s"
+        }
+      ],
+      "description": "Дворец Паука слева от площади. Автор показывает изображение паука и осторожно связывает его с легендами и масонскими трактовками, окружающими квартал.",
+      "quote": "история. Слева от нас уже дворец паука, и мы с вами можем увидеть его изображение вот в самом центре экрана. Уж не знаю, насколько глубокая история стоит за этим дворцом и почему, в принципе, решили создать именно дворец паука. Возможно,",
+      "geoPrecision": "palace",
+      "geoSource": "OpenStreetMap way 122598069",
+      "primaryCue": 635
+    },
+    {
+      "id": "v2-ambasciata-del-marocco",
+      "video": "v2",
+      "order": 17,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Посольство",
+      "name": "Посольство Марокко",
+      "nameIt": "Ambasciata del Marocco",
+      "lat": 41.9182617,
+      "lng": 12.5025926,
+      "time": 1839,
+      "timecode": "30:39",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1839s",
+      "links": [
+        {
+          "time": 1839,
+          "timecode": "30:39",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1839s"
+        }
+      ],
+      "description": "Посольство Марокко в здании работы Джино Коппеде. Автор отмечает, что здесь же расположены представительства Турции, Гондураса, ЮАР и, возможно, Польши.",
+      "quote": "взглянем направо, увидим посольство Марокко. тоже здание, спроектированное Gно Coped, кстати в этом месте открыли свои посольства и Турция, и Гондурас, ЮАР, и, кажется, Польша здесь тоже располагается. И, возможно, и другие",
+      "geoPrecision": "diplomatic",
+      "geoSource": "OpenStreetMap node 4719383059",
+      "primaryCue": 664
+    },
+    {
+      "id": "v2-palazzo-barberini",
+      "video": "v2",
+      "order": 18,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Дворец",
+      "name": "Палаццо Барберини",
+      "nameIt": "Palazzo Barberini",
+      "lat": 41.9034733,
+      "lng": 12.4901355,
+      "time": 2223,
+      "timecode": "37:03",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2223s",
+      "links": [
+        {
+          "time": 2223,
+          "timecode": "37:03",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2223s"
+        }
+      ],
+      "description": "Дворец Барберини, где сегодня находится Национальная галерея. Автор объясняет, почему в городе так много пчёл: они стали символом рода Барберини, а затем появлялись в работах Бернини и в декоре квартала Коппеде.",
+      "quote": "На домах мы с вами сейчас у дворца Барберини. Ныне здесь располагается Национальная галерея. Но я вас сюда привёл именно для того, чтобы поговорить про пчёл. Дело в том, что это символ рода Барберини, очень богатого рода,",
+      "geoPrecision": "palace",
+      "geoSource": "OpenStreetMap relation 2716050",
+      "primaryCue": 800
+    },
+    {
+      "id": "v2-palazzo-colonna",
+      "video": "v2",
+      "order": 19,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Дворец",
+      "name": "Палаццо Колонна",
+      "nameIt": "Palazzo Colonna",
+      "lat": 41.897909,
+      "lng": 12.4840678,
+      "time": 2367,
+      "timecode": "39:27",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2367s",
+      "links": [
+        {
+          "time": 2367,
+          "timecode": "39:27",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2367s"
+        },
+        {
+          "time": 2441,
+          "timecode": "40:41",
+          "label": "Как попасть во дворец и сад",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2441s"
+        },
+        {
+          "time": 2555,
+          "timecode": "42:35",
+          "label": "Билеты и аудиогид",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2555s"
+        }
+      ],
+      "description": "Палаццо Колонна с садом и знаменитой Галереей. По словам автора, посетить его можно только по предварительной записи по субботам; билеты стоят 15 или 25 евро, аудиогид — ещё 5 евро. В интерьере — полотна о битве при Лепанто и пушечное ядро 1849 года.",
+      "quote": "мы с вами сейчас как раз находимся в садах дворца Колона. И это один из самых удивительных и потрясающих дворцов в центре Рима. Давайте с ним знакомиться.",
+      "geoPrecision": "palace",
+      "geoSource": "OpenStreetMap relation 2054909",
+      "primaryCue": 859
+    },
+    {
+      "id": "v2-kilo",
+      "video": "v2",
+      "order": 20,
+      "scope": "route",
+      "theme": "food",
+      "kind": "Ресторан",
+      "name": "Kilo Restaurant",
+      "nameIt": "Kilo Restaurant",
+      "lat": 41.9182887,
+      "lng": 12.4985941,
+      "time": 2681,
+      "timecode": "44:41",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2681s",
+      "links": [
+        {
+          "time": 2681,
+          "timecode": "44:41",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2681s"
+        }
+      ],
+      "description": "Мясной ресторан Kilo недалеко от квартала Коппеде. Автор советует его за флорентийские стейки и большие порции, средний чек 30–40 евро; туристов мало, но бронировать стоит заранее.",
+      "quote": "ресторан Кило, где вам могут предоставить великолепные, совершенно флорентийские стейки и в целом любые мясные блюда. Средний чек 30-40 евро. Это, да, не очень дёшево, но про это место знают практически только местные.",
+      "geoPrecision": "restaurant",
+      "geoSource": "OpenStreetMap node 4464466197; Via Tirso, 30",
+      "primaryCue": 966
+    },
+    {
+      "id": "v2-isola-doro",
+      "video": "v2",
+      "order": 21,
+      "scope": "route",
+      "theme": "food",
+      "kind": "Ресторан",
+      "name": "L'Isola d'Oro",
+      "nameIt": "L'Isola d'Oro",
+      "lat": 41.9176382,
+      "lng": 12.4972104,
+      "time": 2715,
+      "timecode": "45:15",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2715s",
+      "links": [
+        {
+          "time": 2715,
+          "timecode": "45:15",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2715s"
+        }
+      ],
+      "description": "Рыбный ресторан L'Isola d'Oro по соседству с Kilo. По словам автора, это место для любителей морепродуктов со средним чеком около 40–50 евро; здесь также в основном местные.",
+      "quote": "недалеко от ресторана K находится Лизладоo. Это место для любителей море продуктов. Опять же, средний чек примерно 40, возможно, даже 50 евро. Но здесь, правда, качественно. И опять же сюда приходят именно местные жители.",
+      "geoPrecision": "restaurant",
+      "geoSource": "OpenStreetMap node 5647536221; Via Salaria, 180",
+      "primaryCue": 980
+    },
+    {
+      "id": "v2-trastevere",
+      "video": "v2",
+      "order": 22,
+      "scope": "route",
+      "theme": "space",
+      "kind": "Район",
+      "name": "Трастевере",
+      "nameIt": "Trastevere",
+      "lat": 41.8911586,
+      "lng": 12.4668459,
+      "time": 2751,
+      "timecode": "45:51",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2751s",
+      "links": [
+        {
+          "time": 2751,
+          "timecode": "45:51",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2751s"
+        }
+      ],
+      "description": "Трастевере — район на другом берегу Тибра, вдали от Треви, Колизея и Пьяцца-Навона. По словам автора, здесь исторически жили беднее, много граффити и узких улочек, зато это отличное место для недорогого ужина.",
+      "quote": "приходите в район Трастевра. Он находится уже на другом берегу Тибра. Не там, где основные достопримечательности, нигде Треви, ни Колизей и Пьяца Навона. А это другой берег, там же, где располагается и замок ангела, и Ватикан.",
+      "geoPrecision": "district_centre",
+      "geoSource": "OpenStreetMap relation 2529081",
+      "primaryCue": 989
+    },
+    {
+      "id": "v2-santa-maria-in-trastevere",
+      "video": "v2",
+      "order": 23,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Базилика",
+      "name": "Санта-Мария-ин-Трастевере",
+      "nameIt": "Basilica di Santa Maria in Trastevere",
+      "lat": 41.8894229,
+      "lng": 12.469501,
+      "time": 2776,
+      "timecode": "46:16",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2776s",
+      "links": [
+        {
+          "time": 2776,
+          "timecode": "46:16",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2776s"
+        }
+      ],
+      "description": "Базилика Санта-Мария-ин-Трастевере, главная святыня района. Автор показывает её и затем приглашает пройти вглубь жилых переулков.",
+      "quote": "перед нами сейчас главная святыня этого района. Это базилика Санта Мария Интрастевере. И вот давайте сейчас немножко погуляем,",
+      "geoPrecision": "church",
+      "geoSource": "OpenStreetMap way 51368975",
+      "primaryCue": 998
+    },
+    {
+      "id": "v2-dar-poeta",
+      "video": "v2",
+      "order": 24,
+      "scope": "route",
+      "theme": "food",
+      "kind": "Пиццерия",
+      "name": "Dar Poeta",
+      "nameIt": "Dar Poeta",
+      "lat": 41.8914177,
+      "lng": 12.4685635,
+      "time": 2893,
+      "timecode": "48:13",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2893s",
+      "links": [
+        {
+          "time": 2893,
+          "timecode": "48:13",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2893s"
+        }
+      ],
+      "description": "Пиццерия-таверна Dar Poeta в переулках Трастевере. Автор обедает здесь и хвалит кухню и дровяную печь.",
+      "quote": "иду после обеда. Я остановился в кафе, таверне, правильнее сказать, дар поэта. На мой взгляд, достаточно хорошая кухня. Как считается, там есть дровяная печь. И это, пожалуй, самое важное. Это именно пиццерия. Ну, ещё раз скажу, здесь",
+      "geoPrecision": "restaurant",
+      "geoSource": "OpenStreetMap node 4359137890; Vicolo del Bologna, 45",
+      "primaryCue": 1041
+    },
+    {
+      "id": "v2-pastificio-guerra",
+      "video": "v2",
+      "order": 25,
+      "scope": "route",
+      "theme": "food",
+      "kind": "Паста-фабрика",
+      "name": "Pastificio Guerra",
+      "nameIt": "Pastificio Guerra",
+      "lat": 41.9063938,
+      "lng": 12.4808891,
+      "time": 3225,
+      "timecode": "53:45",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3225s",
+      "links": [
+        {
+          "time": 3225,
+          "timecode": "53:45",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3225s"
+        },
+        {
+          "time": 3268,
+          "timecode": "54:28",
+          "label": "Цена и две пасты дня",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3268s"
+        }
+      ],
+      "description": "Паста-фабрика Pastificio Guerra недалеко от Испанской площади. Автор рассказывает, что здесь всегда два вида пасты дня по 5 евро, мест внутри нет, поэтому все едят на улице; блюдо узнают только при заказе.",
+      "quote": "Если я оказываюсь в районе Испанской площади после часа, то я не ухожу из этого места без пасты, потому что здесь находится местечко, в которое я вас всех приглашаю. Сюда ходят и местные уже, туристы. И есть одна только проблема в том, что совершенно нет места внутри для того, чтобы остаться. Поэтому все едят просто на улице, на бордюрах, кто-то",
+      "geoPrecision": "shop",
+      "geoSource": "OpenStreetMap node 12049969621; Via della Croce, 8",
+      "primaryCue": 1164
+    },
+    {
+      "id": "v2-via-della-conciliazione",
+      "video": "v2",
+      "order": 26,
+      "scope": "route",
+      "theme": "space",
+      "kind": "Улица",
+      "name": "Виа-делла-Кончилиационе",
+      "nameIt": "Via della Conciliazione",
+      "lat": 41.9021825,
+      "lng": 12.461788,
+      "time": 3286,
+      "timecode": "54:46",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3286s",
+      "links": [
+        {
+          "time": 3286,
+          "timecode": "54:46",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3286s"
+        }
+      ],
+      "description": "Улица, соединяющая Ватикан и Замок Святого Ангела. В 2024 году она стала в основном пешеходной; справа появилась благоустроенная зона с деревьями, лавочками и фонтанами, и автор считает, что это редкое для Рима приятное изменение.",
+      "quote": "Серьёзно? Мы с вами сейчас на улице Дела Кончелаоны. Перед нами уже Ватикан и купол Святого Петра. И вот вся эта улица в двадцать четвёртом году стала пешеходной. И лишь маленькая полоска её пересекает, по которой возможно движение на автомобилях. Но что меня ещё",
+      "geoPrecision": "street_centre",
+      "geoSource": "OpenStreetMap way 104994564",
+      "primaryCue": 1189
+    },
+    {
+      "id": "v2-basilica-di-san-pietro",
+      "video": "v2",
+      "order": 27,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Базилика",
+      "name": "Собор Святого Петра",
+      "nameIt": "Basilica di San Pietro",
+      "lat": 41.9021569,
+      "lng": 12.4537105,
+      "time": 3288,
+      "timecode": "54:48",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3288s",
+      "links": [
+        {
+          "time": 3288,
+          "timecode": "54:48",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3288s"
+        }
+      ],
+      "description": "Собор Святого Петра, купол которого виден с Виа-делла-Кончилиационе. В выпуске он упоминается как ориентир в конце улицы и как один из лучших видов Рима.",
+      "quote": "Кончелаоны. Перед нами уже Ватикан и купол Святого Петра. И вот вся эта улица",
+      "geoPrecision": "church",
+      "geoSource": "OpenStreetMap way 244159210",
+      "primaryCue": 1190
+    },
+    {
+      "id": "v2-castel-sant-angelo",
+      "video": "v2",
+      "order": 28,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Замок",
+      "name": "Замок Святого Ангела",
+      "nameIt": "Castel Sant'Angelo",
+      "lat": 41.9031178,
+      "lng": 12.4663427,
+      "time": 3333,
+      "timecode": "55:33",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3333s",
+      "links": [
+        {
+          "time": 3333,
+          "timecode": "55:33",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3333s"
+        }
+      ],
+      "description": "Замок Святого Ангела, который теперь можно увидеть на пешеходной прогулке по Виа-делла-Кончилиационе. Автор отмечает, что отсюда можно пройти пешком до Ватикана.",
+      "quote": "замок святого ангела. И как видите, теперь можно пройти и посидев на лавочке на новой, и пройти пешком прямо до Ватиканы, что, конечно, очень радует.",
+      "geoPrecision": "castle",
+      "geoSource": "OpenStreetMap way 8035487",
+      "primaryCue": 1210
+    },
+    {
+      "id": "v2-fontana-di-trevi",
+      "video": "v2",
+      "order": 29,
+      "scope": "route",
+      "theme": "fountain",
+      "kind": "Фонтан",
+      "name": "Фонтан Треви",
+      "nameIt": "Fontana di Trevi",
+      "lat": 41.9009778,
+      "lng": 12.4832848,
+      "time": 3586,
+      "timecode": "59:46",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3586s",
+      "links": [
+        {
+          "time": 3586,
+          "timecode": "59:46",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3586s"
+        }
+      ],
+      "description": "Фонтан Треви, появляющийся среди лабиринта старинных улиц. Автор подчёркивает, что он впечатляет в любой раз, и советует прийти на рассвете: даже в 7 утра здесь уже много людей.",
+      "quote": "Фонтан Треви всегда поражает. И, вы знаете, совершенно неважно, вы бывали в Риме или вы здесь впервые, но он всегда производит невероятное впечатление, потому что вы совершенно не ожидаете встречи с ним. Вы её желаете, разумеется, многие приезжают в Рим для того, чтобы увидеть это вживую. Но дело в том, что этот фонтан и эта маленькая площадь, она зажата лабиринтом старинных",
+      "geoPrecision": "fountain",
+      "geoSource": "OpenStreetMap relation 13448560",
+      "primaryCue": 1283
+    },
+    {
+      "id": "v2-santi-vincenzo-e-anastasio",
+      "video": "v2",
+      "order": 30,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Церковь",
+      "name": "Санти-Винченцо-э-Анастасио-а-Треви",
+      "nameIt": "Santi Vincenzo e Anastasio a Fontana di Trevi",
+      "lat": 41.9006827,
+      "lng": 12.4838923,
+      "time": 3655,
+      "timecode": "1:00:55",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3655s",
+      "links": [
+        {
+          "time": 3655,
+          "timecode": "1:00:55",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3655s"
+        },
+        {
+          "time": 3722,
+          "timecode": "1:02:02",
+          "label": "Женские образы на фасаде",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3722s"
+        }
+      ],
+      "description": "Церковь Санти-Винченцо-э-Анастасио-а-Треви рядом с фонтаном. В ней хранятся бальзамированные сердца римских пап, похоронена Зинаида Волконская, а на фасаде автор замечает женские образы, связанные с Викторией Колонной и Марией Манчини.",
+      "quote": "эту очень красивую ворочную церковь. Дело в том, что это Санти Виченцио и Анастасио Атреви, так называется эта церковь. И с ней связаны интересные истории. Во всяком случае, самые яркие факты я вам сейчас озвучу. Дело в том, что, во-первых, здесь покоятся бальзамированные сердца по-примских от текста п до Льва тринадцатого. Кроме",
+      "geoPrecision": "church",
+      "geoSource": "OpenStreetMap way 201721148",
+      "primaryCue": 1311
+    },
+    {
+      "id": "v2-palazzo-poli",
+      "video": "v2",
+      "order": 31,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Дворец",
+      "name": "Палаццо Поли",
+      "nameIt": "Palazzo Poli",
+      "lat": 41.9011994,
+      "lng": 12.483356,
+      "time": 3699,
+      "timecode": "1:01:39",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3699s",
+      "links": [
+        {
+          "time": 3699,
+          "timecode": "1:01:39",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3699s"
+        }
+      ],
+      "description": "Палаццо Поли, чей фасад стал фоном для Треви. В этом здании, по словам автора, Зинаида Волконская держала салон и принимала русских деятелей культуры.",
+      "quote": "И дело в том, что перед нами опять же вот этот огромный фасад Треви, но это фасад дворца Полли, где как раз содержала свой салон Зинаида Волконская и принимала всех видных деятелей русской культуры.",
+      "geoPrecision": "palace",
+      "geoSource": "OpenStreetMap way 131235596",
+      "primaryCue": 1326
+    },
+    {
+      "id": "v2-sant-andrea-delle-fratte",
+      "video": "v2",
+      "order": 32,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Церковь",
+      "name": "Сант-Андреа-делле-Фратте",
+      "nameIt": "Sant'Andrea delle Fratte",
+      "lat": 41.903637,
+      "lng": 12.4838457,
+      "time": 4138,
+      "timecode": "1:08:58",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4138s",
+      "links": [
+        {
+          "time": 4138,
+          "timecode": "1:08:58",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4138s"
+        }
+      ],
+      "description": "Базилика Сант-Андреа-делле-Фратте работы Франческо Борромини. Автор рассказывает о спрятанном зелёном дворике, который мало известен туристам, но в его приезд был закрыт.",
+      "quote": "я её ощущаю. Мы с вами сейчас выходим к базилике Санта-Андреа делате. Работа Франческо Борумини. И внутри находится потрясающий, укромный маленький дворик зелёный, про который мало знают туристы. И я туда пытался пробраться в",
+      "geoPrecision": "church",
+      "geoSource": "OpenStreetMap way 202339987",
+      "primaryCue": 1499
+    },
+    {
+      "id": "v2-palazzo-propaganda-fide",
+      "video": "v2",
+      "order": 33,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Дворец",
+      "name": "Палаццо ди Пропаганда Фиде",
+      "nameIt": "Palazzo di Propaganda Fide",
+      "lat": 41.9042004,
+      "lng": 12.4833819,
+      "time": 4200,
+      "timecode": "1:10:00",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4200s",
+      "links": [
+        {
+          "time": 4200,
+          "timecode": "1:10:00",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4200s"
+        }
+      ],
+      "description": "Палаццо ди Пропаганда Фиде: автор показывает его барочный фасад и противопоставляет Бернини и Борромини. По его словам, здание настолько зажато застройкой, что целиком его разглядеть трудно.",
+      "quote": "вами смотрим на проект главного конкурента Франческо Буромини. Это Джони Лоренце Бернини и проект здания дворца пропаганды веры, пропаганда Белафиды.",
+      "geoPrecision": "palace",
+      "geoSource": "OpenStreetMap relation 37216",
+      "primaryCue": 1523
+    },
+    {
+      "id": "v2-piazzale-garibaldi",
+      "video": "v2",
+      "order": 34,
+      "scope": "route",
+      "theme": "space",
+      "kind": "Площадь",
+      "name": "Пьяццале Гарибальди",
+      "nameIt": "Piazzale Giuseppe Garibaldi",
+      "lat": 41.8914218,
+      "lng": 12.4607784,
+      "time": 4305,
+      "timecode": "1:11:45",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4305s",
+      "links": [
+        {
+          "time": 4305,
+          "timecode": "1:11:45",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4305s"
+        }
+      ],
+      "description": "Площадь Гарибальди на Джаниколо, куда автор поднимается во время визита в Трастевере. Отсюда начинается его короткий маршрут к Темпьетто Браманте и Фонтану Аква Паола.",
+      "quote": "том, что я ещё и поднялся чуть выше к площади Гарибальди, и мне повезло оказаться в темпеьету Донатобраманте. И",
+      "geoPrecision": "square",
+      "geoSource": "OpenStreetMap relation 2743565",
+      "primaryCue": 1565
+    },
+    {
+      "id": "v2-tempietto-del-bramante",
+      "video": "v2",
+      "order": 35,
+      "scope": "route",
+      "theme": "architecture",
+      "kind": "Капелла",
+      "name": "Темпьетто Браманте",
+      "nameIt": "Tempietto di San Pietro in Montorio",
+      "lat": 41.8887379,
+      "lng": 12.4663934,
+      "time": 4308,
+      "timecode": "1:11:48",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4308s",
+      "links": [
+        {
+          "time": 4308,
+          "timecode": "1:11:48",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4308s"
+        }
+      ],
+      "description": "Темпьетто Браманте при церкви Сан-Пьетро-ин-Монторио — одна из первых римских работ архитектора. Автору удалось увидеть его снаружи: доступ обычно ограничен, но это важная постройка работы Донато Браманте, первого архитектора собора Святого Петра.",
+      "quote": "оказаться в темпеьету Донатобраманте. И вот сейчас вы увидите эти кадры. Дело в том, что, насколько мне известно, в обычные дни доступ к этой часовне ограничен. Как минимум я дважды пытался туда проникнуть, но оставался с носом, оставался только у заборщика и рассматривал её со стороны. Ведь это очень важная постройка, одна из первых работ Донату Браманты, приехавшего в Рим из Милана. И, собственно, именно Донато Браманта - это первый архитектор, работавший",
+      "geoPrecision": "chapel",
+      "geoSource": "OpenStreetMap way 204936887",
+      "primaryCue": 1566
+    },
+    {
+      "id": "v2-fontana-dellacqua-paola",
+      "video": "v2",
+      "order": 36,
+      "scope": "route",
+      "theme": "fountain",
+      "kind": "Фонтан",
+      "name": "Фонтан Аква Паола",
+      "nameIt": "Fontana dell'Acqua Paola",
+      "lat": 41.8888068,
+      "lng": 12.4642949,
+      "time": 4364,
+      "timecode": "1:12:44",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4364s",
+      "links": [
+        {
+          "time": 4364,
+          "timecode": "1:12:44",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4364s"
+        }
+      ],
+      "description": "Фонтан Аква Паола на Джаниколо — первый крупный фонтан на правом берегу Тибра. Автор отмечает, что он вдохновлён Аква Феличе и вместе с ней стал прообразом фонтана Треви.",
+      "quote": "этому темпету, донату Броманте, я поднялся ещё выше и увидел, наконец-то, работающим фонтан Аквапаоло. И это первый большой, по-настоящему крупный фонтан на правом берегу Тибра. И более того, он был создан, будучи вдохновлённым фонтаном Аквафеличе, который находится совсем недалеко от нас, кстати. Но, в свою очередь, эти два фонтана стали уже прототипом того творения, с которого мы сегодня начинали нашу прогулку. Это, конечно же, фонтан Треви.",
+      "geoPrecision": "fountain",
+      "geoSource": "OpenStreetMap way 203875169",
+      "primaryCue": 1586
+    },
+    {
+      "id": "v2-piazza-navona",
+      "video": "v2",
+      "order": null,
+      "scope": "context",
+      "theme": "space",
+      "kind": "Площадь",
+      "name": "Пьяцца-Навона",
+      "nameIt": "Piazza Navona",
+      "lat": 41.8989282,
+      "lng": 12.4731178,
+      "time": 2759,
+      "timecode": "45:59",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2759s",
+      "links": [
+        {
+          "time": 2759,
+          "timecode": "45:59",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2759s"
+        }
+      ],
+      "description": "Пьяцца-Навона упомянута в перечислении главных достопримечательностей, которые находятся не в Трастевере, а на другом берегу Тибра.",
+      "quote": "находится уже на другом берегу Тибра. Не там, где основные достопримечательности, нигде Треви, ни Колизей и Пьяца Навона. А это другой берег, там же, где располагается и замок ангела, и Ватикан.",
+      "geoPrecision": "square",
+      "geoSource": "OpenStreetMap way 4247138",
+      "primaryCue": 992
+    },
+    {
+      "id": "v2-piazza-della-repubblica",
+      "video": "v2",
+      "order": null,
+      "scope": "context",
+      "theme": "space",
+      "kind": "Площадь",
+      "name": "Пьяцца-делла-Репубблика",
+      "nameIt": "Piazza della Repubblica",
+      "lat": 41.9026992,
+      "lng": 12.4964179,
+      "time": 4058,
+      "timecode": "1:07:38",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4058s",
+      "links": [
+        {
+          "time": 4058,
+          "timecode": "1:07:38",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4058s"
+        }
+      ],
+      "description": "Площадь Республики упомянута как пример обновления Рима: к 2025 году часть реконструкций завершена.",
+      "quote": "большое количество объектов уже сдано. И это очень приятно. Допустим, у полоч республики или, к примеру, улица Кончала, соединяющая замок Святого Ангела с Ватиканом, стала",
+      "geoPrecision": "square",
+      "geoSource": "OpenStreetMap node 8808834179",
+      "primaryCue": 1465
+    },
+    {
+      "id": "v2-fontana-dellacqua-felice",
+      "video": "v2",
+      "order": null,
+      "scope": "context",
+      "theme": "fountain",
+      "kind": "Фонтан",
+      "name": "Фонтан Аква Феличе",
+      "nameIt": "Fontana dell'Acqua Felice (Fontana del Mosè)",
+      "lat": 41.9044237,
+      "lng": 12.4944837,
+      "time": 4376,
+      "timecode": "1:12:56",
+      "videoUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4376s",
+      "links": [
+        {
+          "time": 4376,
+          "timecode": "1:12:56",
+          "label": "Фрагмент видео",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4376s"
+        }
+      ],
+      "description": "Фонтан Аква Феличе (Моисея) упоминается как ближайший сосед и источник вдохновения для фонтана Аква Паола и Треви.",
+      "quote": "более того, он был создан, будучи вдохновлённым фонтаном Аквафеличе, который находится совсем недалеко от нас, кстати. Но, в свою очередь, эти два фонтана стали уже прототипом того творения, с которого мы сегодня начинали нашу прогулку. Это, конечно же, фонтан Треви.",
+      "geoPrecision": "fountain",
+      "geoSource": "OpenStreetMap way 338548547",
+      "primaryCue": 1590
     }
   ],
   "routes": [
     {
       "id": "main-walk",
+      "video": "v1",
       "name": "Основной пеший маршрут",
       "summary": "Реконструкция прогулки из видео: Пьяцца-дель-Пополо → Виа-Маргутта → Пьяцца-ди-Спанья → Треви → Пьяцца-Венеция → Колизей → Арка Константина.",
       "kind": "walking",
@@ -2919,6 +4143,1991 @@ window.ROME_GUIDE = {
         [
           41.889876,
           12.490701
+        ]
+      ]
+    },
+    {
+      "id": "v2-venezia-insula",
+      "video": "v2",
+      "name": "Пьяцца-Венеция → Инсула дель Ара Коэли",
+      "summary": "От стартовой площади Венеции мимо Палаццо Венеция к инсуле Арачелли — месту рассказа о высотной жизни древнего Рима.",
+      "kind": "walking_fragment",
+      "lengthM": 305.2,
+      "walkingMin": 4.1,
+      "videoStart": 152,
+      "videoEnd": 338,
+      "videoStartUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=152s",
+      "videoEndUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=338s",
+      "stops": [
+        "v2-piazza-venezia",
+        "v2-via-del-corso",
+        "v2-palazzo-bonaparte",
+        "v2-palazzo-venezia",
+        "v2-altare-della-patria",
+        "v2-campidoglio",
+        "v2-insula-ara-coeli"
+      ],
+      "stages": [],
+      "quotes": [
+        {
+          "time": 157,
+          "timecode": "02:37",
+          "end_time": 174,
+          "end_timecode": "02:54",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=157s",
+          "text": "площадь Венеции. И здесь всегда шумно, но в последние годы особенно, поскольку ведутся огромные, грандиозные реставрационные работы. И вот сейчас эти строительные леса как раз нам загораживают вид на одну из главных улис Рима. Это Ведель Корсо. Прямо по курсу у"
+        },
+        {
+          "time": 319,
+          "timecode": "05:19",
+          "end_time": 328,
+          "end_timecode": "05:28",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=319s",
+          "text": "обычные римляне. И вот уже впереди у нас та самая лестница, спроектированная Микелянджело, его трапецевидный проект. Но мы туда с вами не пойдём. Нет, нет, я"
+        },
+        {
+          "time": 338,
+          "timecode": "05:38",
+          "end_time": 349,
+          "end_timecode": "05:49",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=338s",
+          "text": "Это инсулы Арачелли, которые чудом сохранились, потому что, в общем, почти все инсулы, а их было 46.000, не дошли до наших дней. Инсулы - это, по сути, просто многоквартирные дома. Но"
+        }
+      ],
+      "geometrySource": "FOSSGIS/OSRM foot profile (routing.openstreetmap.de), 2026-12-21; OSM data",
+      "reconstructionNote": "Реконструкция короткого участка от площади до инсулы.",
+      "coordinates": [
+        [
+          41.896207,
+          12.482182
+        ],
+        [
+          41.89554,
+          12.482424
+        ],
+        [
+          41.895576,
+          12.482666
+        ],
+        [
+          41.895533,
+          12.482683
+        ],
+        [
+          41.895437,
+          12.482721
+        ],
+        [
+          41.895397,
+          12.482556
+        ],
+        [
+          41.895374,
+          12.482461
+        ],
+        [
+          41.895365,
+          12.482447
+        ],
+        [
+          41.895352,
+          12.482436
+        ],
+        [
+          41.895337,
+          12.482433
+        ],
+        [
+          41.89532,
+          12.482436
+        ],
+        [
+          41.8953,
+          12.482443
+        ],
+        [
+          41.895287,
+          12.482403
+        ],
+        [
+          41.895267,
+          12.482359
+        ],
+        [
+          41.895241,
+          12.482312
+        ],
+        [
+          41.895213,
+          12.482275
+        ],
+        [
+          41.895183,
+          12.482242
+        ],
+        [
+          41.895154,
+          12.482218
+        ],
+        [
+          41.895124,
+          12.4822
+        ],
+        [
+          41.895083,
+          12.482181
+        ],
+        [
+          41.895044,
+          12.482169
+        ],
+        [
+          41.894997,
+          12.482165
+        ],
+        [
+          41.894988,
+          12.482166
+        ],
+        [
+          41.894952,
+          12.482167
+        ],
+        [
+          41.894913,
+          12.482179
+        ],
+        [
+          41.894655,
+          12.482283
+        ],
+        [
+          41.894666,
+          12.482323
+        ],
+        [
+          41.894584,
+          12.482357
+        ],
+        [
+          41.89458,
+          12.482342
+        ],
+        [
+          41.894544,
+          12.482357
+        ],
+        [
+          41.894527,
+          12.482279
+        ],
+        [
+          41.894378,
+          12.482341
+        ],
+        [
+          41.894321,
+          12.482364
+        ],
+        [
+          41.894305,
+          12.4823
+        ],
+        [
+          41.894284,
+          12.482195
+        ],
+        [
+          41.894168,
+          12.48215
+        ]
+      ]
+    },
+    {
+      "id": "v2-coppede-loop",
+      "video": "v2",
+      "name": "Квартал Коппеде: арка послов → Пьяцца-Минчо → виллы",
+      "summary": "Прогулка по кварталу Джино Коппеде: от арки Палацци дельи Амбашатори через площадь Минчо к виллам, Фонтану лягушек, Палаццо дель Рагно и посольству Марокко.",
+      "kind": "walking_fragment",
+      "lengthM": 260.6,
+      "walkingMin": 3.5,
+      "videoStart": 1389,
+      "videoEnd": 2199,
+      "videoStartUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1389s",
+      "videoEndUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2199s",
+      "stops": [
+        "v2-palazzi-degli-ambasciatori",
+        "v2-piazza-mincio",
+        "v2-fontana-delle-rane",
+        "v2-villino-delle-fate",
+        "v2-palazzo-del-ragno",
+        "v2-ambasciata-del-marocco",
+        "v2-quartiere-coppede"
+      ],
+      "stages": [],
+      "quotes": [
+        {
+          "time": 1389,
+          "timecode": "23:09",
+          "end_time": 1407,
+          "end_timecode": "23:27",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1389s",
+          "text": "А теперь настало время знакомиться с архитектурой начала XX века. Мы с вами для этого переместились на северо-восток города. И именно здесь можно увидеть столь редкий для Рима стиль Liberty, а точнее стиль полной эклектики, потому что это творение Джино Копе, человека,"
+        },
+        {
+          "time": 1448,
+          "timecode": "24:08",
+          "end_time": 1452,
+          "end_timecode": "24:12",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1448s",
+          "text": "арку, которая соединяет два дворца. Это дворцы послов, палации дели амбашатории."
+        },
+        {
+          "time": 1554,
+          "timecode": "25:54",
+          "end_time": 1560,
+          "end_timecode": "26:00",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1554s",
+          "text": "вами выходим к самому центру квартала, к его сердцу. Это Пьяца Минчо. И вот здесь все задумки КПД были"
+        },
+        {
+          "time": 1764,
+          "timecode": "29:24",
+          "end_time": 1778,
+          "end_timecode": "29:38",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=1764s",
+          "text": "история. Слева от нас уже дворец паука, и мы с вами можем увидеть его изображение вот в самом центре экрана. Уж не знаю, насколько глубокая история стоит за этим дворцом и почему, в принципе, решили создать именно дворец паука. Возможно,"
+        }
+      ],
+      "geometrySource": "FOSSGIS/OSRM foot profile (routing.openstreetmap.de), 2026-12-21; OSM data",
+      "reconstructionNote": "Кольцевая реконструкция по площади и ближайшим улицам; автор также заходит в несколько дворов.",
+      "coordinates": [
+        [
+          41.918634,
+          12.501704
+        ],
+        [
+          41.918663,
+          12.502052
+        ],
+        [
+          41.918671,
+          12.502174
+        ],
+        [
+          41.918676,
+          12.502228
+        ],
+        [
+          41.918686,
+          12.502282
+        ],
+        [
+          41.918658,
+          12.502293
+        ],
+        [
+          41.918633,
+          12.502305
+        ],
+        [
+          41.918634,
+          12.502331
+        ],
+        [
+          41.918633,
+          12.502382
+        ],
+        [
+          41.918634,
+          12.502331
+        ],
+        [
+          41.918633,
+          12.502305
+        ],
+        [
+          41.91863,
+          12.502283
+        ],
+        [
+          41.918624,
+          12.502265
+        ],
+        [
+          41.918613,
+          12.502244
+        ],
+        [
+          41.918559,
+          12.502166
+        ],
+        [
+          41.918551,
+          12.502155
+        ],
+        [
+          41.918535,
+          12.502216
+        ],
+        [
+          41.918532,
+          12.502227
+        ],
+        [
+          41.918555,
+          12.502259
+        ],
+        [
+          41.918587,
+          12.502304
+        ],
+        [
+          41.918602,
+          12.502332
+        ],
+        [
+          41.9186,
+          12.502466
+        ],
+        [
+          41.918489,
+          12.502601
+        ],
+        [
+          41.918361,
+          12.502748
+        ],
+        [
+          41.918489,
+          12.502601
+        ],
+        [
+          41.9186,
+          12.502466
+        ],
+        [
+          41.918602,
+          12.502332
+        ],
+        [
+          41.918587,
+          12.502304
+        ],
+        [
+          41.918532,
+          12.502227
+        ],
+        [
+          41.918535,
+          12.502216
+        ],
+        [
+          41.918551,
+          12.502155
+        ],
+        [
+          41.918576,
+          12.502063
+        ],
+        [
+          41.918579,
+          12.502052
+        ],
+        [
+          41.918589,
+          12.502057
+        ],
+        [
+          41.918601,
+          12.502057
+        ],
+        [
+          41.918608,
+          12.502047
+        ],
+        [
+          41.918615,
+          12.502059
+        ],
+        [
+          41.918641,
+          12.502061
+        ],
+        [
+          41.918648,
+          12.502054
+        ],
+        [
+          41.918663,
+          12.502052
+        ],
+        [
+          41.918634,
+          12.501704
+        ]
+      ]
+    },
+    {
+      "id": "v2-trastevere-walk",
+      "video": "v2",
+      "name": "Трастевере: Санта-Мария-ин-Трастевере → улочки → Dar Poeta",
+      "summary": "Прогулка от базилики Санта-Мария-ин-Трастевере вглубь жилых переулков Трастевере к пиццерии Dar Poeta.",
+      "kind": "walking_fragment",
+      "lengthM": 266.4,
+      "walkingMin": 3.6,
+      "videoStart": 2774,
+      "videoEnd": 2916,
+      "videoStartUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2774s",
+      "videoEndUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2916s",
+      "stops": [
+        "v2-santa-maria-in-trastevere",
+        "v2-trastevere",
+        "v2-dar-poeta"
+      ],
+      "stages": [],
+      "quotes": [
+        {
+          "time": 2774,
+          "timecode": "46:14",
+          "end_time": 2781,
+          "end_timecode": "46:21",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2774s",
+          "text": "перед нами сейчас главная святыня этого района. Это базилика Санта Мария Интрастевере. И вот давайте сейчас немножко погуляем,"
+        },
+        {
+          "time": 2887,
+          "timecode": "48:07",
+          "end_time": 2902,
+          "end_timecode": "48:22",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=2887s",
+          "text": "иду после обеда. Я остановился в кафе, таверне, правильнее сказать, дар поэта. На мой взгляд, достаточно хорошая кухня. Как считается, там есть дровяная печь. И это, пожалуй, самое важное. Это именно пиццерия. Ну, ещё раз скажу, здесь"
+        }
+      ],
+      "geometrySource": "FOSSGIS/OSRM foot profile (routing.openstreetmap.de), 2026-12-21; OSM data",
+      "reconstructionNote": "Короткий реконструированный участок; автор многократно сворачивает в переулки.",
+      "coordinates": [
+        [
+          41.889605,
+          12.469402
+        ],
+        [
+          41.889609,
+          12.469208
+        ],
+        [
+          41.889609,
+          12.469202
+        ],
+        [
+          41.889711,
+          12.469157
+        ],
+        [
+          41.889702,
+          12.469132
+        ],
+        [
+          41.889718,
+          12.469125
+        ],
+        [
+          41.889739,
+          12.469112
+        ],
+        [
+          41.890025,
+          12.468978
+        ],
+        [
+          41.890084,
+          12.46895
+        ],
+        [
+          41.890074,
+          12.468913
+        ],
+        [
+          41.890109,
+          12.468896
+        ],
+        [
+          41.890194,
+          12.468852
+        ],
+        [
+          41.89018,
+          12.4688
+        ],
+        [
+          41.890227,
+          12.468775
+        ],
+        [
+          41.890237,
+          12.468803
+        ],
+        [
+          41.890386,
+          12.46873
+        ],
+        [
+          41.891003,
+          12.468307
+        ],
+        [
+          41.891233,
+          12.468152
+        ],
+        [
+          41.891349,
+          12.468539
+        ],
+        [
+          41.89135,
+          12.468567
+        ]
+      ]
+    },
+    {
+      "id": "v2-conciliazione",
+      "video": "v2",
+      "name": "Виа-делла-Кончилиационе: Замок Святого Ангела → Ватикан",
+      "summary": "Пешеходная прогулка по Виа-делла-Кончилиационе между Замком Святого Ангела и собором Святого Петра.",
+      "kind": "walking_fragment",
+      "lengthM": 1395.7,
+      "walkingMin": 18.6,
+      "videoStart": 3286,
+      "videoEnd": 3344,
+      "videoStartUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3286s",
+      "videoEndUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3344s",
+      "stops": [
+        "v2-castel-sant-angelo",
+        "v2-via-della-conciliazione",
+        "v2-basilica-di-san-pietro"
+      ],
+      "stages": [],
+      "quotes": [
+        {
+          "time": 3286,
+          "timecode": "54:46",
+          "end_time": 3300,
+          "end_timecode": "55:00",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3286s",
+          "text": "Серьёзно? Мы с вами сейчас на улице Дела Кончелаоны. Перед нами уже Ватикан и купол Святого Петра. И вот вся эта улица в двадцать четвёртом году стала пешеходной. И лишь маленькая полоска её пересекает, по которой возможно движение на автомобилях. Но что меня ещё"
+        },
+        {
+          "time": 3333,
+          "timecode": "55:33",
+          "end_time": 3340,
+          "end_timecode": "55:40",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3333s",
+          "text": "замок святого ангела. И как видите, теперь можно пройти и посидев на лавочке на новой, и пройти пешком прямо до Ватиканы, что, конечно, очень радует."
+        }
+      ],
+      "geometrySource": "FOSSGIS/OSRM foot profile (routing.openstreetmap.de), 2026-12-21; OSM data",
+      "reconstructionNote": "Реконструкция линейного променада; точное направление движения в кадре неоднозначно.",
+      "coordinates": [
+        [
+          41.903435,
+          12.46632
+        ],
+        [
+          41.903511,
+          12.466318
+        ],
+        [
+          41.903669,
+          12.466317
+        ],
+        [
+          41.903653,
+          12.466103
+        ],
+        [
+          41.903612,
+          12.465559
+        ],
+        [
+          41.903578,
+          12.46542
+        ],
+        [
+          41.903559,
+          12.465267
+        ],
+        [
+          41.903407,
+          12.465271
+        ],
+        [
+          41.903341,
+          12.465273
+        ],
+        [
+          41.903052,
+          12.465372
+        ],
+        [
+          41.902744,
+          12.465432
+        ],
+        [
+          41.902578,
+          12.465354
+        ],
+        [
+          41.902531,
+          12.465378
+        ],
+        [
+          41.902431,
+          12.465426
+        ],
+        [
+          41.902407,
+          12.465068
+        ],
+        [
+          41.902404,
+          12.464867
+        ],
+        [
+          41.902402,
+          12.464662
+        ],
+        [
+          41.902399,
+          12.464406
+        ],
+        [
+          41.902396,
+          12.464313
+        ],
+        [
+          41.902396,
+          12.464293
+        ],
+        [
+          41.902395,
+          12.464253
+        ],
+        [
+          41.902394,
+          12.464233
+        ],
+        [
+          41.902381,
+          12.463632
+        ],
+        [
+          41.902368,
+          12.463073
+        ],
+        [
+          41.902366,
+          12.462998
+        ],
+        [
+          41.902365,
+          12.462948
+        ],
+        [
+          41.902363,
+          12.462882
+        ],
+        [
+          41.90236,
+          12.462767
+        ],
+        [
+          41.902359,
+          12.462726
+        ],
+        [
+          41.902356,
+          12.462595
+        ],
+        [
+          41.902337,
+          12.462014
+        ],
+        [
+          41.902335,
+          12.461947
+        ],
+        [
+          41.902308,
+          12.460904
+        ],
+        [
+          41.902303,
+          12.460697
+        ],
+        [
+          41.902301,
+          12.460609
+        ],
+        [
+          41.902281,
+          12.459678
+        ],
+        [
+          41.902279,
+          12.459619
+        ],
+        [
+          41.902269,
+          12.459187
+        ],
+        [
+          41.902269,
+          12.459178
+        ],
+        [
+          41.902264,
+          12.458794
+        ],
+        [
+          41.902222,
+          12.458779
+        ],
+        [
+          41.902215,
+          12.458615
+        ],
+        [
+          41.902212,
+          12.458585
+        ],
+        [
+          41.902202,
+          12.458541
+        ],
+        [
+          41.90219,
+          12.45851
+        ],
+        [
+          41.90217,
+          12.458477
+        ],
+        [
+          41.902145,
+          12.458455
+        ],
+        [
+          41.902034,
+          12.458429
+        ],
+        [
+          41.901935,
+          12.4584
+        ],
+        [
+          41.901852,
+          12.45839
+        ],
+        [
+          41.901846,
+          12.458316
+        ],
+        [
+          41.901844,
+          12.458296
+        ],
+        [
+          41.901848,
+          12.458285
+        ],
+        [
+          41.901826,
+          12.458247
+        ],
+        [
+          41.901819,
+          12.458201
+        ],
+        [
+          41.901795,
+          12.458192
+        ],
+        [
+          41.901737,
+          12.458163
+        ],
+        [
+          41.90165,
+          12.458113
+        ],
+        [
+          41.901537,
+          12.458014
+        ],
+        [
+          41.901436,
+          12.457898
+        ],
+        [
+          41.90136,
+          12.45776
+        ],
+        [
+          41.901299,
+          12.457607
+        ],
+        [
+          41.90127,
+          12.457469
+        ],
+        [
+          41.901258,
+          12.457275
+        ],
+        [
+          41.901258,
+          12.457222
+        ],
+        [
+          41.901275,
+          12.457055
+        ],
+        [
+          41.901327,
+          12.456888
+        ],
+        [
+          41.901379,
+          12.456762
+        ],
+        [
+          41.901489,
+          12.456591
+        ],
+        [
+          41.901572,
+          12.456509
+        ],
+        [
+          41.90162,
+          12.456471
+        ],
+        [
+          41.901667,
+          12.456436
+        ],
+        [
+          41.901734,
+          12.456399
+        ],
+        [
+          41.901785,
+          12.456372
+        ],
+        [
+          41.901837,
+          12.456338
+        ],
+        [
+          41.901764,
+          12.45509
+        ],
+        [
+          41.901806,
+          12.455089
+        ],
+        [
+          41.901919,
+          12.455087
+        ],
+        [
+          41.902185,
+          12.455081
+        ],
+        [
+          41.902185,
+          12.455021
+        ],
+        [
+          41.902184,
+          12.454938
+        ],
+        [
+          41.902516,
+          12.454935
+        ],
+        [
+          41.902515,
+          12.454861
+        ],
+        [
+          41.902622,
+          12.454858
+        ],
+        [
+          41.902635,
+          12.454668
+        ],
+        [
+          41.902672,
+          12.454138
+        ],
+        [
+          41.902677,
+          12.454086
+        ],
+        [
+          41.902678,
+          12.453828
+        ]
+      ]
+    },
+    {
+      "id": "v2-trevi-spagna",
+      "video": "v2",
+      "name": "Треви → Санти-Винченцо-э-Анастасио → Сант-Андреа-делле-Фратте → Испанская лестница",
+      "summary": "Утренняя прогулка от Фонтана Треви через церковь Санти-Винченцо-э-Анастасио, Сант-Андреа-делле-Фратте и Палаццо ди Пропаганда Фиде к Испанской лестнице.",
+      "kind": "walking_fragment",
+      "lengthM": 1008.2,
+      "walkingMin": 13.4,
+      "videoStart": 3586,
+      "videoEnd": 4398,
+      "videoStartUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3586s",
+      "videoEndUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4398s",
+      "stops": [
+        "v2-fontana-di-trevi",
+        "v2-santi-vincenzo-e-anastasio",
+        "v2-palazzo-poli",
+        "v2-sant-andrea-delle-fratte",
+        "v2-palazzo-propaganda-fide",
+        "v2-scalinata-trinita-dei-monti"
+      ],
+      "stages": [],
+      "quotes": [
+        {
+          "time": 3586,
+          "timecode": "59:46",
+          "end_time": 3608,
+          "end_timecode": "1:00:08",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3586s",
+          "text": "Фонтан Треви всегда поражает. И, вы знаете, совершенно неважно, вы бывали в Риме или вы здесь впервые, но он всегда производит невероятное впечатление, потому что вы совершенно не ожидаете встречи с ним. Вы её желаете, разумеется, многие приезжают в Рим для того, чтобы увидеть это вживую. Но дело в том, что этот фонтан и эта маленькая площадь, она зажата лабиринтом старинных"
+        },
+        {
+          "time": 3655,
+          "timecode": "1:00:55",
+          "end_time": 3663,
+          "end_timecode": "1:01:03",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=3655s",
+          "text": "эту очень красивую ворочную церковь. Дело в том, что это Санти Виченцио и Анастасио Атреви, так называется эта церковь. И с ней связаны интересные"
+        },
+        {
+          "time": 4134,
+          "timecode": "1:08:54",
+          "end_time": 4152,
+          "end_timecode": "1:09:12",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4134s",
+          "text": "я её ощущаю. Мы с вами сейчас выходим к базилике Санта-Андреа делате. Работа Франческо Борумини. И внутри находится потрясающий, укромный маленький дворик зелёный, про который мало знают туристы. И я туда пытался пробраться в"
+        },
+        {
+          "time": 4192,
+          "timecode": "1:09:52",
+          "end_time": 4203,
+          "end_timecode": "1:10:03",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4192s",
+          "text": "вами смотрим на проект главного конкурента Франческо Буромини. Это Джони Лоренце Бернини и проект здания дворца пропаганды веры, пропаганда Белафиды."
+        },
+        {
+          "time": 4348,
+          "timecode": "1:12:28",
+          "end_time": 4354,
+          "end_timecode": "1:12:34",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4348s",
+          "text": "мы с вами сейчас уже идём по испанской площади и выйдем к испанской лестнице."
+        }
+      ],
+      "geometrySource": "FOSSGIS/OSRM foot profile (routing.openstreetmap.de), 2026-12-21; OSM data",
+      "reconstructionNote": "Реконструкция утреннего участка; вылазка на Джаниколо показана отдельным маршрутом.",
+      "coordinates": [
+        [
+          41.90086,
+          12.483341
+        ],
+        [
+          41.900863,
+          12.483353
+        ],
+        [
+          41.90084,
+          12.483365
+        ],
+        [
+          41.900872,
+          12.483494
+        ],
+        [
+          41.900884,
+          12.483516
+        ],
+        [
+          41.90089,
+          12.483522
+        ],
+        [
+          41.900886,
+          12.48353
+        ],
+        [
+          41.900879,
+          12.483546
+        ],
+        [
+          41.900855,
+          12.483608
+        ],
+        [
+          41.900799,
+          12.483615
+        ],
+        [
+          41.900653,
+          12.483652
+        ],
+        [
+          41.900598,
+          12.483666
+        ],
+        [
+          41.900597,
+          12.483681
+        ],
+        [
+          41.900575,
+          12.483869
+        ],
+        [
+          41.900597,
+          12.483681
+        ],
+        [
+          41.900598,
+          12.483666
+        ],
+        [
+          41.900653,
+          12.483652
+        ],
+        [
+          41.900799,
+          12.483615
+        ],
+        [
+          41.900855,
+          12.483608
+        ],
+        [
+          41.901058,
+          12.483584
+        ],
+        [
+          41.90114,
+          12.483574
+        ],
+        [
+          41.901152,
+          12.483571
+        ],
+        [
+          41.901227,
+          12.483552
+        ],
+        [
+          41.901392,
+          12.48351
+        ],
+        [
+          41.901623,
+          12.483499
+        ],
+        [
+          41.901775,
+          12.483592
+        ],
+        [
+          41.90193,
+          12.483682
+        ],
+        [
+          41.902217,
+          12.483849
+        ],
+        [
+          41.902279,
+          12.483927
+        ],
+        [
+          41.902328,
+          12.484031
+        ],
+        [
+          41.902349,
+          12.484022
+        ],
+        [
+          41.902373,
+          12.484009
+        ],
+        [
+          41.902389,
+          12.484003
+        ],
+        [
+          41.902423,
+          12.48399
+        ],
+        [
+          41.902455,
+          12.483979
+        ],
+        [
+          41.902485,
+          12.483966
+        ],
+        [
+          41.902494,
+          12.483963
+        ],
+        [
+          41.902527,
+          12.484101
+        ],
+        [
+          41.902844,
+          12.483519
+        ],
+        [
+          41.902877,
+          12.483288
+        ],
+        [
+          41.903112,
+          12.483307
+        ],
+        [
+          41.903301,
+          12.483323
+        ],
+        [
+          41.903348,
+          12.483335
+        ],
+        [
+          41.90352,
+          12.4834
+        ],
+        [
+          41.903557,
+          12.483409
+        ],
+        [
+          41.903673,
+          12.483438
+        ],
+        [
+          41.903743,
+          12.483813
+        ],
+        [
+          41.903673,
+          12.483438
+        ],
+        [
+          41.903557,
+          12.483409
+        ],
+        [
+          41.903558,
+          12.483394
+        ],
+        [
+          41.903569,
+          12.483361
+        ],
+        [
+          41.903689,
+          12.483392
+        ],
+        [
+          41.903749,
+          12.483369
+        ],
+        [
+          41.903755,
+          12.483397
+        ],
+        [
+          41.903758,
+          12.483407
+        ],
+        [
+          41.904122,
+          12.483257
+        ],
+        [
+          41.904153,
+          12.483245
+        ],
+        [
+          41.904166,
+          12.483239
+        ],
+        [
+          41.904588,
+          12.483057
+        ],
+        [
+          41.904603,
+          12.483051
+        ],
+        [
+          41.904609,
+          12.483073
+        ],
+        [
+          41.904616,
+          12.483095
+        ],
+        [
+          41.904621,
+          12.483115
+        ],
+        [
+          41.904626,
+          12.483134
+        ],
+        [
+          41.904629,
+          12.483149
+        ],
+        [
+          41.904634,
+          12.483167
+        ],
+        [
+          41.904639,
+          12.483185
+        ],
+        [
+          41.904644,
+          12.483202
+        ],
+        [
+          41.904648,
+          12.483219
+        ],
+        [
+          41.904653,
+          12.483236
+        ],
+        [
+          41.904659,
+          12.483261
+        ],
+        [
+          41.904666,
+          12.483285
+        ],
+        [
+          41.904671,
+          12.483308
+        ],
+        [
+          41.904676,
+          12.483322
+        ],
+        [
+          41.904684,
+          12.48335
+        ],
+        [
+          41.904671,
+          12.483366
+        ],
+        [
+          41.904674,
+          12.483371
+        ],
+        [
+          41.90469,
+          12.483403
+        ],
+        [
+          41.90471,
+          12.483441
+        ],
+        [
+          41.904709,
+          12.483452
+        ],
+        [
+          41.904901,
+          12.483219
+        ],
+        [
+          41.904937,
+          12.483176
+        ],
+        [
+          41.904948,
+          12.483168
+        ],
+        [
+          41.905008,
+          12.483147
+        ],
+        [
+          41.905084,
+          12.483439
+        ],
+        [
+          41.905219,
+          12.483389
+        ],
+        [
+          41.905397,
+          12.483324
+        ],
+        [
+          41.905432,
+          12.483354
+        ],
+        [
+          41.905468,
+          12.483371
+        ],
+        [
+          41.905498,
+          12.483373
+        ],
+        [
+          41.905815,
+          12.483247
+        ],
+        [
+          41.905838,
+          12.483249
+        ],
+        [
+          41.905859,
+          12.483265
+        ],
+        [
+          41.905886,
+          12.483342
+        ],
+        [
+          41.905883,
+          12.483441
+        ],
+        [
+          41.905868,
+          12.483496
+        ],
+        [
+          41.90591,
+          12.483547
+        ],
+        [
+          41.905999,
+          12.483394
+        ],
+        [
+          41.905986,
+          12.483304
+        ],
+        [
+          41.90601,
+          12.483245
+        ],
+        [
+          41.906035,
+          12.483205
+        ],
+        [
+          41.906073,
+          12.48317
+        ],
+        [
+          41.90609,
+          12.483157
+        ],
+        [
+          41.90616,
+          12.483125
+        ],
+        [
+          41.906202,
+          12.483117
+        ],
+        [
+          41.906239,
+          12.483118
+        ],
+        [
+          41.906275,
+          12.48313
+        ],
+        [
+          41.90631,
+          12.483147
+        ],
+        [
+          41.906362,
+          12.483196
+        ],
+        [
+          41.906342,
+          12.483107
+        ],
+        [
+          41.906391,
+          12.483083
+        ]
+      ]
+    },
+    {
+      "id": "v2-gianicolo",
+      "video": "v2",
+      "name": "Джаниколо: Пьяццале Гарибальди → Темпьетто Браманте → Аква Паола",
+      "summary": "Короткий маршрут по холму Джаниколо: от площади Гарибальди к Темпьетто Браманте и фонтану Аква Паола.",
+      "kind": "walking_fragment",
+      "lengthM": 1174,
+      "walkingMin": 15.7,
+      "videoStart": 4305,
+      "videoEnd": 4384,
+      "videoStartUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4305s",
+      "videoEndUrl": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4384s",
+      "stops": [
+        "v2-piazzale-garibaldi",
+        "v2-tempietto-del-bramante",
+        "v2-fontana-dellacqua-paola"
+      ],
+      "stages": [],
+      "quotes": [
+        {
+          "time": 4303,
+          "timecode": "1:11:43",
+          "end_time": 4308,
+          "end_timecode": "1:11:48",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4303s",
+          "text": "том, что я ещё и поднялся чуть выше к площади Гарибальди, и мне повезло оказаться в темпеьету Донатобраманте. И"
+        },
+        {
+          "time": 4308,
+          "timecode": "1:11:48",
+          "end_time": 4341,
+          "end_timecode": "1:12:21",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4308s",
+          "text": "оказаться в темпеьету Донатобраманте. И вот сейчас вы увидите эти кадры. Дело в том, что, насколько мне известно, в обычные дни доступ к этой часовне ограничен. Как минимум я дважды пытался туда проникнуть, но оставался с носом, оставался только у заборщика и рассматривал её со стороны. Ведь это очень важная постройка, одна из первых работ Донату Браманты, приехавшего в Рим из Милана. И, собственно, именно Донато Браманта - это первый архитектор, работавший"
+        },
+        {
+          "time": 4364,
+          "timecode": "1:12:44",
+          "end_time": 4391,
+          "end_timecode": "1:13:11",
+          "url": "https://www.youtube.com/watch?v=gb-1wHhh5Zs&t=4364s",
+          "text": "наконец-то, работающим фонтан Аквапаоло. И это первый большой, по-настоящему крупный фонтан на правом берегу Тибра. И более того, он был создан, будучи вдохновлённым фонтаном Аквафеличе, который находится совсем недалеко от нас, кстати. Но, в свою очередь, эти два фонтана стали уже прототипом того творения, с которого мы сегодня начинали нашу прогулку. Это, конечно же, фонтан Треви."
+        }
+      ],
+      "geometrySource": "FOSSGIS/OSRM foot profile (routing.openstreetmap.de), 2026-12-21; OSM data",
+      "reconstructionNote": "Реконструкция подъёма по холму; порядок объектов соответствует рассказу, но не обязательно точной траектории.",
+      "coordinates": [
+        [
+          41.891305,
+          12.460818
+        ],
+        [
+          41.891308,
+          12.460835
+        ],
+        [
+          41.891319,
+          12.460878
+        ],
+        [
+          41.891334,
+          12.460914
+        ],
+        [
+          41.891349,
+          12.460942
+        ],
+        [
+          41.891376,
+          12.460981
+        ],
+        [
+          41.891395,
+          12.461003
+        ],
+        [
+          41.891421,
+          12.46103
+        ],
+        [
+          41.891377,
+          12.461024
+        ],
+        [
+          41.891341,
+          12.461022
+        ],
+        [
+          41.891304,
+          12.461023
+        ],
+        [
+          41.891259,
+          12.461034
+        ],
+        [
+          41.891217,
+          12.461047
+        ],
+        [
+          41.891171,
+          12.46107
+        ],
+        [
+          41.891128,
+          12.461096
+        ],
+        [
+          41.891099,
+          12.461117
+        ],
+        [
+          41.891061,
+          12.461147
+        ],
+        [
+          41.891043,
+          12.46111
+        ],
+        [
+          41.891037,
+          12.461099
+        ],
+        [
+          41.890625,
+          12.461433
+        ],
+        [
+          41.890415,
+          12.461697
+        ],
+        [
+          41.890425,
+          12.461752
+        ],
+        [
+          41.890379,
+          12.461812
+        ],
+        [
+          41.890357,
+          12.461842
+        ],
+        [
+          41.890335,
+          12.461873
+        ],
+        [
+          41.890307,
+          12.461916
+        ],
+        [
+          41.89028,
+          12.46196
+        ],
+        [
+          41.890018,
+          12.462397
+        ],
+        [
+          41.889992,
+          12.462442
+        ],
+        [
+          41.889979,
+          12.462463
+        ],
+        [
+          41.889965,
+          12.462483
+        ],
+        [
+          41.88995,
+          12.462503
+        ],
+        [
+          41.889934,
+          12.46252
+        ],
+        [
+          41.889918,
+          12.462537
+        ],
+        [
+          41.889905,
+          12.462549
+        ],
+        [
+          41.889835,
+          12.462607
+        ],
+        [
+          41.889642,
+          12.462737
+        ],
+        [
+          41.889364,
+          12.462963
+        ],
+        [
+          41.889342,
+          12.462983
+        ],
+        [
+          41.889321,
+          12.463003
+        ],
+        [
+          41.889303,
+          12.463023
+        ],
+        [
+          41.889273,
+          12.463058
+        ],
+        [
+          41.889245,
+          12.463095
+        ],
+        [
+          41.889223,
+          12.463124
+        ],
+        [
+          41.889089,
+          12.463324
+        ],
+        [
+          41.88915,
+          12.463389
+        ],
+        [
+          41.889119,
+          12.463438
+        ],
+        [
+          41.88904,
+          12.463561
+        ],
+        [
+          41.889027,
+          12.463673
+        ],
+        [
+          41.88906,
+          12.46369
+        ],
+        [
+          41.889096,
+          12.463798
+        ],
+        [
+          41.889104,
+          12.463824
+        ],
+        [
+          41.889121,
+          12.463882
+        ],
+        [
+          41.889127,
+          12.463902
+        ],
+        [
+          41.889147,
+          12.463967
+        ],
+        [
+          41.889189,
+          12.464121
+        ],
+        [
+          41.889232,
+          12.464259
+        ],
+        [
+          41.88923,
+          12.464319
+        ],
+        [
+          41.889265,
+          12.464736
+        ],
+        [
+          41.8893,
+          12.465157
+        ],
+        [
+          41.889336,
+          12.465571
+        ],
+        [
+          41.889341,
+          12.465641
+        ],
+        [
+          41.889361,
+          12.465912
+        ],
+        [
+          41.889385,
+          12.466242
+        ],
+        [
+          41.889394,
+          12.466366
+        ],
+        [
+          41.889389,
+          12.466387
+        ],
+        [
+          41.889392,
+          12.46641
+        ],
+        [
+          41.889356,
+          12.466556
+        ],
+        [
+          41.889342,
+          12.466609
+        ],
+        [
+          41.889335,
+          12.466623
+        ],
+        [
+          41.889162,
+          12.466913
+        ],
+        [
+          41.889116,
+          12.466992
+        ],
+        [
+          41.889042,
+          12.467111
+        ],
+        [
+          41.889006,
+          12.467164
+        ],
+        [
+          41.889154,
+          12.466725
+        ],
+        [
+          41.889157,
+          12.466709
+        ],
+        [
+          41.889158,
+          12.466692
+        ],
+        [
+          41.889154,
+          12.466676
+        ],
+        [
+          41.889148,
+          12.466661
+        ],
+        [
+          41.889139,
+          12.46665
+        ],
+        [
+          41.889117,
+          12.466646
+        ],
+        [
+          41.889097,
+          12.46665
+        ],
+        [
+          41.889073,
+          12.466658
+        ],
+        [
+          41.888842,
+          12.466772
+        ],
+        [
+          41.888816,
+          12.466785
+        ],
+        [
+          41.888804,
+          12.46679
+        ],
+        [
+          41.888826,
+          12.467116
+        ],
+        [
+          41.88867,
+          12.467069
+        ],
+        [
+          41.888393,
+          12.466959
+        ],
+        [
+          41.888162,
+          12.466861
+        ],
+        [
+          41.88801,
+          12.466735
+        ],
+        [
+          41.888,
+          12.466653
+        ],
+        [
+          41.888021,
+          12.466669
+        ],
+        [
+          41.888039,
+          12.466681
+        ],
+        [
+          41.88807,
+          12.466695
+        ],
+        [
+          41.8881,
+          12.466703
+        ],
+        [
+          41.88812,
+          12.466711
+        ],
+        [
+          41.888146,
+          12.466713
+        ],
+        [
+          41.888172,
+          12.46671
+        ],
+        [
+          41.888194,
+          12.466703
+        ],
+        [
+          41.888224,
+          12.46669
+        ],
+        [
+          41.888264,
+          12.466662
+        ],
+        [
+          41.888286,
+          12.466631
+        ],
+        [
+          41.888303,
+          12.466604
+        ],
+        [
+          41.888319,
+          12.466577
+        ],
+        [
+          41.888328,
+          12.466552
+        ],
+        [
+          41.888334,
+          12.466523
+        ],
+        [
+          41.888342,
+          12.466491
+        ],
+        [
+          41.888353,
+          12.466443
+        ],
+        [
+          41.888362,
+          12.466394
+        ],
+        [
+          41.888387,
+          12.46628
+        ],
+        [
+          41.888407,
+          12.466149
+        ],
+        [
+          41.888484,
+          12.465715
+        ],
+        [
+          41.888532,
+          12.465479
+        ],
+        [
+          41.888674,
+          12.464791
+        ],
+        [
+          41.88869,
+          12.464731
+        ],
+        [
+          41.888708,
+          12.464677
+        ],
+        [
+          41.888727,
+          12.464645
+        ],
+        [
+          41.888746,
+          12.464617
+        ],
+        [
+          41.888769,
+          12.464589
+        ],
+        [
+          41.888933,
+          12.464437
+        ],
+        [
+          41.888818,
+          12.464451
         ]
       ]
     }

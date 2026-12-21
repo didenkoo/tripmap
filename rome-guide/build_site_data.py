@@ -10,9 +10,50 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VIDEO_ID = "YqxAx3g7dR0"
-VIDEO_TITLE = "РИМ | Гуляем по центру Вечного города в 4К"
-VIDEO_AUTHOR = "Даниил Савельев"
+
+VIDEOS = [
+    {
+        "id": "v1",
+        "order": 1,
+        "videoId": "YqxAx3g7dR0",
+        "title": "РИМ | Гуляем по центру Вечного города в 4К",
+        "shortTitle": "Прогулка по центру",
+        "switchLabel": "Прогулка",
+        "mark": "I",
+        "published": "17.03.2024",
+        "year": 2024,
+        "durationSeconds": 4301,
+        "duration": "1:11:41",
+        "color": "#245447",
+        "summary": "Линейная прогулка от Пьяцца-дель-Пополо до Колизея: Виа-Маргутта, Испанская лестница, Треви, Пьяцца-Венеция и Императорские форумы.",
+        "sourceSrt": "../РИМ — Гуляем по центру Вечного города в 4К — субтитры.srt",
+    },
+    {
+        "id": "v2",
+        "order": 2,
+        "videoId": "gb-1wHhh5Zs",
+        "title": "Большой выпуск о РИМЕ | Таким вы его еще не видели!",
+        "shortTitle": "Большой выпуск",
+        "switchLabel": "Большой выпуск",
+        "mark": "II",
+        "published": "29.03.2025",
+        "year": 2025,
+        "durationSeconds": 4521,
+        "duration": "1:15:21",
+        "color": "#b5563d",
+        "summary": "Тематический выпуск о Риме: инсулы и повседневность древнего города, квартал Коппеде, Палаццо Барберини и Колонна, Трастевере, Виа-делла-Кончилиационе, Треви и Джаниколо.",
+        "sourceSrt": "../Большой выпуск о РИМЕ — Таким вы его еще не видели! — субтитры.srt",
+    },
+]
+
+THEMES = {
+    "space": {"label": "Площади и улицы", "color": "#b9553b"},
+    "architecture": {"label": "Архитектура", "color": "#a34332"},
+    "fountain": {"label": "Фонтаны", "color": "#2f7d8c"},
+    "history": {"label": "Памятники и история", "color": "#82622f"},
+    "food": {"label": "Еда и кафе", "color": "#6f7f4c"},
+    "context": {"label": "Вне маршрута", "color": "#737b7a"},
+}
 
 
 def load_places() -> list[dict]:
@@ -24,6 +65,7 @@ def load_places() -> list[dict]:
         places.append(
             {
                 "id": properties["id"],
+                "video": properties.get("video", "v1"),
                 "order": properties["order"],
                 "scope": properties["scope"],
                 "theme": properties["theme"],
@@ -55,6 +97,7 @@ def load_routes() -> list[dict]:
         routes.append(
             {
                 "id": properties["id"],
+                "video": properties.get("video", "v1"),
                 "name": properties["name"],
                 "summary": properties["summary"],
                 "kind": properties["kind"],
@@ -65,7 +108,7 @@ def load_routes() -> list[dict]:
                 "videoStartUrl": properties["video_start_url"],
                 "videoEndUrl": properties["video_end_url"],
                 "stops": properties["stops"],
-                "stages": properties["stages"],
+                "stages": properties.get("stages", []),
                 "quotes": properties["quotes"],
                 "geometrySource": properties["geometry_source"],
                 "reconstructionNote": properties["reconstruction_note"],
@@ -76,21 +119,13 @@ def load_routes() -> list[dict]:
 
 
 def main() -> None:
+    for video in VIDEOS:
+        video["videoUrl"] = f"https://www.youtube.com/watch?v={video['videoId']}"
     payload = {
         "meta": {
-            "videoId": VIDEO_ID,
-            "title": VIDEO_TITLE,
-            "author": VIDEO_AUTHOR,
-            "videoUrl": f"https://www.youtube.com/watch?v={VIDEO_ID}",
-            "durationSeconds": 4301,
-            "sourceSrt": "../РИМ — Гуляем по центру Вечного города в 4К — субтитры.srt",
-            "themes": {
-                "space": {"label": "Площади и улицы", "color": "#b9553b"},
-                "architecture": {"label": "Архитектура", "color": "#a34332"},
-                "fountain": {"label": "Фонтаны", "color": "#2f7d8c"},
-                "history": {"label": "Памятники и история", "color": "#82622f"},
-                "context": {"label": "Вне маршрута", "color": "#737b7a"},
-            },
+            "title": "Рим по расшифровке",
+            "videos": VIDEOS,
+            "themes": THEMES,
         },
         "places": load_places(),
         "routes": load_routes(),
@@ -101,7 +136,10 @@ def main() -> None:
         f"window.ROME_GUIDE = {encoded};\n",
         encoding="utf-8",
     )
-    print(f"data.js: {len(payload['places'])} places, {len(payload['routes'])} route(s)")
+    print(
+        f"data.js: {len(payload['places'])} cards, "
+        f"{len(payload['routes'])} routes, {len(VIDEOS)} videos"
+    )
 
 
 if __name__ == "__main__":
