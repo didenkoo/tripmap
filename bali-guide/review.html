@@ -19,9 +19,16 @@ function render(){
  };
 }
 async function load(){
- const {meta,places}=window.BALI_GUIDE,res=await fetch(meta.sourceSrt);
- if(!res.ok)throw Error('HTTP '+res.status);
- const {valid,rejected,total}=parseCues(await res.text());
+ const {meta,places}=window.BALI_GUIDE;
+ if(!meta?.sourceSrt)throw Error('Не задан путь к SRT в data.js.');
+ if(location.protocol==='file:')throw Error('Откройте гид через HTTP из корня проекта, а не как локальный файл.');
+ let res,text;
+ try{res=await fetch(meta.sourceSrt)}catch{throw Error('Не удалось запросить SRT. Проверьте соединение и доступ к '+meta.sourceSrt)}
+ if(!res.ok)throw Error('SRT: HTTP '+res.status+' — '+meta.sourceSrt);
+ try{text=await res.text()}catch{throw Error('Не удалось прочитать ответ с SRT. Повторите загрузку.')}
+ if(!text.trim())throw Error('Файл SRT пуст.');
+ const {valid,rejected,total}=parseCues(text);
+ if(!valid.length)throw Error('Нет корректных реплик SRT. Проверьте формат файла. Блоков: '+total);
  el('errors').textContent=`Всего блоков: ${total}.`+(rejected.length?' Пропущены блоки: '+rejected.join(', '):'');
  let lookup=cueIndex(places,[]);
  try{
