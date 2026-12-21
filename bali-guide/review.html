@@ -1,8 +1,8 @@
 <!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Бали · Разбор выпуска</title>
 <style>body{max-width:780px;margin:auto;padding:20px;background:#faf8f2;color:#183d35;font:17px/1.55 system-ui}header{position:sticky;top:0;background:#faf8f2;padding:12px 0}input,select,button{font:inherit;padding:7px;max-width:95%;margin:3px}article{background:white;border-radius:14px;margin:12px 0;padding:16px}a{color:#006754}small{display:block;color:#785632}</style>
-<a href='./'>← Карта</a><h1>Бали · Разбор выпуска</h1>Метки по ключевым словам требуют проверки. Места указаны только для основной реплики из справочника.
+<a href='./'>← Карта</a><h1>Бали · Разбор выпуска</h1>Метки по ключевым словам требуют проверки. Учитываются основные реплики и реплики цитат.
 <header><input id=q type=search placeholder='Поиск по тексту и месту'><select id=filter><option value=''>Все реплики</option><option>Деньги</option><option>Совет</option><option>Риск</option><option>Без привязки</option></select><button id=save disabled>Скачать JSON</button><div id=status role=status>Загрузка…</div></header><p id=errors></p><main></main>
-<script src='data.js'></script><script>
+<script src='data.js'></script><script src='cues.js'></script><script>
 const el=id=>document.getElementById(id),rows=[],norm=s=>s.toLowerCase().replaceAll('ё','е');
 function render(){
  const f=el('filter').value,q=norm(el('q').value.trim());
@@ -37,12 +37,20 @@ async function load(){
  if(!res.ok)throw Error('HTTP '+res.status);
  const {valid,rejected}=parseCues(await res.text());
  if(rejected.length)el('errors').textContent='Пропущены блоки: '+rejected.join(', ');
+ let lookup=cueIndex(places,[]);
+ try{
+  const geo=await fetch('places.geojson');
+  if(!geo.ok)throw Error();
+  const {features}=await geo.json();
+  if(!features.length||!features.some(f=>Array.isArray(f.properties.quote_cues)))throw Error();
+  lookup=cueIndex(places,features);
+ }catch{el('errors').textContent+=' Дополнительные связи недоступны. Показаны только основные.'}
  for(const {id,start,end,body,sec} of valid){
   const tags=[];
-  if(/рупи|доллар|рубл|евро|стоит|цен[аыу]|бесплат|idr|usd|[$₽]/i.test(body))tags.push('Деньги');
+  if(money(body))tags.push('Деньги');
   if(/советую|рекоменд|лучше|обязательно|стоит посетить/i.test(body))tags.push('Совет');
   if(/опасн|осторож|скольз|не стоит|запрещ|аккуратн/i.test(body))tags.push('Риск');
-  rows.push({id,start,end,text:body,tags,verified:false,url:meta.videoUrl+'&t='+sec+'s',places:places.filter(p=>Number(p.primaryCue)===id).map(({id,name,geoPrecision})=>({id,name,geoPrecision}))});
+  rows.push({id,start,end,text:body,tags,verified:false,url:meta.videoUrl+'&t='+sec+'s',places:lookup(id)});
  }
  render();el('q').oninput=el('filter').onchange=render;
 }
