@@ -1,13 +1,13 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Бали · Разбор выпуска</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Бали · Разбор</title>
 <style>body{max-width:780px;margin:auto;padding:20px;background:#faf8f2;color:#183d35;font:17px/1.55 system-ui}header{position:sticky;top:0;background:#faf8f2;padding:12px 0}input,select,button{font:inherit;padding:7px;max-width:95%;margin:3px}article{background:white;border-radius:14px;margin:12px 0;padding:16px}a{color:#006754}small{display:block;color:#785632}</style>
-<a href='./'>← Карта</a><h1>Бали · Разбор выпуска</h1>Метки по ключевым словам требуют проверки. Учитываются основные реплики и реплики цитат.
+<nav id=guide-nav></nav><script src='navigation.js'></script><h1>Бали · Разбор выпуска</h1>Метки по ключевым словам требуют проверки.
 <header><input id=q type=search placeholder='Поиск по тексту и месту'><select id=filter><option value=''>Все реплики</option><option>Деньги</option><option>Совет</option><option>Риск</option><option>Без привязки</option></select><button id=save disabled>Скачать JSON</button><div id=status role=status>Загрузка…</div></header><p id=errors></p><main></main>
-<script src='data.js'></script><script src='cues.js'></script><script>
+<script src='data.js'></script><script src='cues.js'></script><script src='cue-parser.js'></script><script>
 const el=id=>document.getElementById(id),rows=[],norm=s=>s.toLowerCase().replaceAll('ё','е');
 function render(){
  const f=el('filter').value,q=norm(el('q').value.trim());
  const found=rows.filter(r=>(!f||(f==='Без привязки'?!r.places.length:r.tags.includes(f)))&&norm(r.text+' '+r.places.map(p=>p.name).join(' ')).includes(q));
- el('status').textContent=`Показано ${found.length} из ${rows.length}`+(rows.length===463?'':' · Ожидалось 463');
+ el('status').textContent=`Показано ${found.length} из ${rows.length} корректных реплик`;
  const main=document.querySelector('main');main.replaceChildren();
  for(const r of found){
   const card=document.createElement('article'),link=document.createElement('a'),info=document.createElement('small');
@@ -18,31 +18,17 @@ function render(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(found,null,2)],{type:'application/json'}));a.download='bali-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  };
 }
-function parseCues(text){
- const valid=[], rejected=[];
- const blocks=text.replace(/\r\n?/g,'\n').trim().split(/\n[ \t]*\n+/);
- for(const [i,block] of blocks.entries()){
-  const [num,timing,...lines]=block.split('\n');
-  const match=/^(\d\d:[0-5]\d:[0-5]\d,\d{3})\s+-->\s+(\d\d:[0-5]\d:[0-5]\d,\d{3})$/.exec((timing||'').trim());
-  const body=lines.join(' ').trim();
-  if(!/^\d+$/.test(num)||!match||match[1]>=match[2]||!body){rejected.push(i+1);continue;}
-  const [,start,end]=match;
-  const [h,m,s]=start.slice(0,8).split(':').map(Number);
-  valid.push({id:Number(num),start,end,body,sec:h*3600+m*60+s});
- }
- return {valid,rejected};
-}
 async function load(){
  const {meta,places}=window.BALI_GUIDE,res=await fetch(meta.sourceSrt);
  if(!res.ok)throw Error('HTTP '+res.status);
- const {valid,rejected}=parseCues(await res.text());
- if(rejected.length)el('errors').textContent='Пропущены блоки: '+rejected.join(', ');
+ const {valid,rejected,total}=parseCues(await res.text());
+ el('errors').textContent=`Всего блоков: ${total}.`+(rejected.length?' Пропущены блоки: '+rejected.join(', '):'');
  let lookup=cueIndex(places,[]);
  try{
   const geo=await fetch('places.geojson');
   if(!geo.ok)throw Error();
   const {features}=await geo.json();
-  if(!features.length||!features.some(f=>Array.isArray(f.properties.quote_cues)))throw Error();
+  if(!features.some(f=>Array.isArray(f.properties.quote_cues)))throw Error();
   lookup=cueIndex(places,features);
  }catch{el('errors').textContent+=' Дополнительные связи недоступны. Показаны только основные.'}
  for(const {id,start,end,body,sec} of valid){
@@ -54,5 +40,5 @@ async function load(){
  }
  render();el('q').oninput=el('filter').onchange=render;
 }
-load().catch(e=>el('status').textContent='Не удалось прочитать SRT. Откройте через HTTP из корня проекта. '+e.message);
+load().catch(e=>el('status').textContent='Ошибка загрузки: '+e.message);
 </script></html>
