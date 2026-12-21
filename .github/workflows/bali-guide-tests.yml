@@ -7,6 +7,9 @@ permissions:
 jobs:
   chromium:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -15,12 +18,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --package-lock=false --ignore-scripts @playwright/test@1.56.1
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --config playwright.bali.config.cjs
+      - name: Install matching Playwright runner
+        run: npm install --no-save --package-lock=false --ignore-scripts @playwright/test@1.56.1
+      - name: Verify local server and bundled Chromium
+        run: |
+          python3 --version
+          node -e "require('@playwright/test').chromium.launch().then(async b=>{console.log(b.version());await b.close()}).catch(e=>{console.error(e);process.exit(1)})"
+      - name: Run all Bali tests
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+        run: ./node_modules/.bin/playwright test --config playwright.bali.config.cjs --reporter=list,github,html
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
-          name: bali-failure
-          path: test-results/
+          name: bali-chromium-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
           retention-days: 7
