@@ -9,6 +9,7 @@ GUIDES = {
     "novgorod-guide": "NovgorodGuideApp",
     "vitebsk-guide": "VitebskGuideApp",
     "pskov-guide": "PskovGuideApp",
+    "moscow-guide": "MoscowGuideApp",
 }
 
 

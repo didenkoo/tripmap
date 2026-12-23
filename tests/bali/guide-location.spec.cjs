@@ -6,6 +6,7 @@ const maps = [
   {guide: 'novgorod-guide', app: 'NovgorodGuideApp', lat: 58.5216, lng: 31.2757},
   {guide: 'vitebsk-guide', app: 'VitebskGuideApp', lat: 55.1904, lng: 30.2049},
   {guide: 'pskov-guide', app: 'PskovGuideApp', lat: 57.8194, lng: 28.3318},
+  {guide: 'moscow-guide', app: 'MoscowGuideApp', lat: 55.7536, lng: 37.6215},
 ];
 
 async function openMap(browser, map, options = {}) {

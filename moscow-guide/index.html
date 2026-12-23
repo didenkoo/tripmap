@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243d47">
+  <meta name="description" content="Интерактивная карта маршрута одного дня по Москве из видео Евгения Скворцова: 15 мест, Воробьёвы горы, МГУ, Лужники, Парк Горького, Музеон, Храм Христа Спасителя, Красная площадь, Зарядье и Старый Арбат, таймкоды и цитаты.">
+  <title>Москва по расшифровке — маршрут одного дня</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="location.css">
+</head>
+<body>
+  <a class="skip-link" href="#places">Перейти к списку мест</a>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="О путешествии и список мест">
+      <header class="hero">
+        <div class="hero__top">
+          <p class="eyebrow">Один маршрут · Москва</p>
+          <span class="hero__stamp" aria-hidden="true">MOSCOW</span>
+        </div>
+        <h1>Москва,<br><em>прочитанная</em><br>по одной прогулке</h1>
+        <p class="lede">15 мест, один видеовыпуск и маршрут-реконструкция одного дня. Евгений Скворцов ведёт по Москве от Воробьёвых гор и МГУ через Лужники, Парк Горького, Музеон, Храм Христа Спасителя, Красный Октябрь, ГЭС-2, Красную площадь и Зарядье к Александровскому саду и Старому Арбату. Выбирайте точку на карте или в списке — и смотрите, где именно об этом говорится в видео.</p>
+        <div class="hero__source">
+          <a class="video-pill" href="https://www.youtube.com/watch?v=pIVl6ufuAYo" target="_blank" rel="noopener noreferrer" title="ДОСТОПРИМЕЧАТЕЛЬНОСТИ МОСКВЫ, которые стоит посетить каждому! Где погулять в МОСКВЕ в первый раз? — Евгений Скворцов">
+            <span class="video-pill__play" aria-hidden="true">▶</span>
+            <span>Выпуск I</span>
+            <span class="video-pill__time">7:03</span>
+          </a>
+          <span class="hero__author">Евгений Скворцов</span>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>локаций</dt><dd id="stat-places">15</dd></div>
+          <div><dt>на маршрутах</dt><dd id="stat-route">12</dd></div>
+          <div><dt>пешком</dt><dd id="stat-distance">18,9 км</dd></div>
+        </dl>
+      </header>
+
+      <section class="controls" aria-label="Поиск и фильтры">
+        <div class="video-switcher" id="video-switcher" role="group" aria-label="Видеовыпуск"></div>
+        <label class="search-box" for="search">
+          <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m15.7 15.7 5 5"/></svg>
+          <span class="visually-hidden">Поиск по местам</span>
+          <input id="search" type="search" placeholder="Найти площадь, парк, музей…" autocomplete="off" spellcheck="false">
+        </label>
+
+        <div class="controls__row">
+          <div class="filters" role="group" aria-label="Какие места показывать">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span id="count-all">15</span></button>
+            <button class="filter" type="button" data-filter="route" aria-pressed="false">На маршрутах <span id="count-route">12</span></button>
+            <button class="filter" type="button" data-filter="context" aria-pressed="false">Вне маршрута <span id="count-context">3</span></button>
+          </div>
+        </div>
+
+        <div class="controls__row controls__row--bottom">
+          <label class="route-switch" for="route-toggle">
+            <input id="route-toggle" type="checkbox" checked>
+            <span class="route-switch__track" aria-hidden="true"><span class="route-switch__knob"></span></span>
+            <span>Линия маршрута на карте</span>
+          </label>
+          <button class="text-button" id="reset-button" type="button" hidden>Сбросить</button>
+        </div>
+      </section>
+
+      <div class="list-head">
+        <h2 id="list-title">Места из выпуска</h2>
+        <span class="list-count" id="result-count" aria-live="polite"></span>
+      </div>
+
+      <ol class="places" id="places" aria-labelledby="list-title"></ol>
+      <p class="empty-state" id="empty-state" hidden>Ничего не найдено. Попробуйте другое слово или сбросьте фильтр.</p>
+
+      <footer class="sidebar-footer">
+        <details class="about">
+          <summary>Как сделана эта карта</summary>
+          <p>Текст и таймкоды взяты из русских автосубтитров выступления YouTube. Описания — пересказ слов автора; ошибки распознавания в цитатах сохранены. Двенадцать остановок маршрута пронумерованы в порядке видео, ещё три упомянутых места вынесены во вкладку «Вне маршрута».</p>
+          <p>Линия — реконструкция OSRM/FOSSGIS по улицам OpenStreetMap: это не GPS-трек. В ролике автор между точками советует канатную дорогу, электросамокат или велосипед. Точнее — в <a href="routes.md">описании маршрута</a> и <a href="README.md">методике</a>.</p>
+          <p>Карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Библиотеки: <a href="vendor/leaflet/LICENSE">Leaflet</a> и <a href="vendor/markercluster/MIT-LICENCE.txt">Leaflet.markercluster</a>. Кнопка «Я здесь» использует геолокацию браузера.</p>
+        </details>
+        <p class="sidebar-footer__links"><a href="places.md">Все места текстом</a><span>·</span><a href="routes.geojson">GeoJSON маршрутов</a><span>·</span><a href="places.geojson">GeoJSON мест</a></p>
+      </footer>
+    </aside>
+
+    <main class="map-pane" aria-label="Интерактивная карта Москвы">
+      <div class="map-brand" aria-hidden="true">Москва <i>по расшифровке</i></div>
+      <div id="map" role="application" aria-label="Карта локаций и маршрута одного дня по Москве"></div>
+
+      <div class="map-tools">
+        <button id="fit-button" class="map-tool" type="button" title="Показать все места и линии маршрутов">Весь маршрут</button>
+        <button id="locate-button" class="map-tool map-tool--locate" type="button" title="Показать моё местоположение">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
+          <span class="map-tool__label">Я здесь</span>
+        </button>
+      </div>
+      <p class="location-status" id="location-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+      <details class="map-legend" open>
+        <summary>Обозначения</summary>
+        <ul>
+          <li><span class="legend-line" aria-hidden="true"></span>пеший маршрут</li>
+          <li><span class="legend-dot legend-dot--history" aria-hidden="true"></span>история и город</li>
+          <li><span class="legend-dot legend-dot--temple" aria-hidden="true"></span>храмы</li>
+          <li><span class="legend-dot legend-dot--architecture" aria-hidden="true"></span>архитектура</li>
+          <li><span class="legend-dot legend-dot--urban" aria-hidden="true"></span>улицы и город</li>
+          <li><span class="legend-dot legend-dot--nature" aria-hidden="true"></span>природа и парки</li>
+          <li><span class="legend-dot legend-dot--context" aria-hidden="true"></span>вне маршрута</li>
+        </ul>
+      </details>
+
+      <p class="map-caption" id="map-caption"><span>Один выпуск</span> 15 мест <span class="map-caption__dot">·</span> 18,9 км пешком</p>
+      <div class="map-loading" id="map-loading">Загружаем карту…</div>
+    </main>
+  </div>
+
+  <noscript>
+    <p class="noscript">Для интерактивной карты нужен JavaScript. Все локации и ссылки на видео доступны в файле <a href="places.md">places.md</a>.</p>
+  </noscript>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="data.js"></script>
+  <script src="locate.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
