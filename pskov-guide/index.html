@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243d47">
+  <meta name="description" content="Интерактивная карта мест из трёх видеовыпусков о Пскове: 41 локация, семь маршрутов, Кром, Мирожский монастырь, Печоры, Изборск и Пушкинские Горы, таймкоды и цитаты из расшифровок.">
+  <title>Псков по расшифровке — три видеовыпуска</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#places">Перейти к списку мест</a>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="О путешествии и список мест">
+      <header class="hero">
+        <div class="hero__top">
+          <p class="eyebrow">Три взгляда · Псков</p>
+          <span class="hero__stamp" aria-hidden="true">PSKOV</span>
+        </div>
+        <h1>Псков,<br><em>прочитанный</em><br>по трём фильмам</h1>
+        <p class="lede">41 место, три видеовыпуска и семь маршрутов-реконструкций. Телевизионная «Жизнь своих», городская прогулка Андрея Василискова и документальный фильм «Моя Россия» показывают Псков и его окрестности с разных сторон — от Крома и церквей до Чудского озера, Печор и Пушкинских Гор. Выбирайте выпуск, точку на карте или в списке — и смотрите, где именно об этом говорится в видео.</p>
+        <div class="hero__source">
+          <a class="video-pill" href="https://www.youtube.com/watch?v=Mta-CJ02-hg" target="_blank" rel="noopener noreferrer" title="Псков | Жизнь своих | Первый канал | 2025 — Евгений Кривцов">
+            <span class="video-pill__play" aria-hidden="true">▶</span>
+            <span>Выпуск I</span>
+            <span class="video-pill__time">42:35</span>
+          </a>
+          <a class="video-pill" href="https://www.youtube.com/watch?v=83HAgTUFVZA" target="_blank" rel="noopener noreferrer" title="Россия начинается здесь? Я съездил в Псков и мне понравилось — Андрей Василисков">
+            <span class="video-pill__play" aria-hidden="true">▶</span>
+            <span>Выпуск II</span>
+            <span class="video-pill__time">41:18</span>
+          </a>
+          <a class="video-pill" href="https://www.youtube.com/watch?v=JWwE3cNhsKA" target="_blank" rel="noopener noreferrer" title="Псков. Россия начинается здесь — Владимир Шуванников, «Моя Россия»">
+            <span class="video-pill__play" aria-hidden="true">▶</span>
+            <span>Выпуск III</span>
+            <span class="video-pill__time">1:16:31</span>
+          </a>
+          <span class="hero__author">Евгений Кривцов · Андрей Василисков · Владимир Шуванников</span>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>локаций</dt><dd id="stat-places">41</dd></div>
+          <div><dt>на маршрутах</dt><dd id="stat-route">40</dd></div>
+          <div><dt>пешком</dt><dd id="stat-distance">21,0 км</dd></div>
+        </dl>
+      </header>
+
+      <section class="controls" aria-label="Поиск и фильтры">
+        <div class="video-switcher" id="video-switcher" role="group" aria-label="Видеовыпуск"></div>
+        <label class="search-box" for="search">
+          <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m15.7 15.7 5 5"/></svg>
+          <span class="visually-hidden">Поиск по местам</span>
+          <input id="search" type="search" placeholder="Найти храм, музей, кафе…" autocomplete="off" spellcheck="false">
+        </label>
+
+        <div class="controls__row">
+          <div class="filters" role="group" aria-label="Какие места показывать">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span id="count-all">41</span></button>
+            <button class="filter" type="button" data-filter="route" aria-pressed="false">На маршрутах <span id="count-route">40</span></button>
+            <button class="filter" type="button" data-filter="context" aria-pressed="false">Вне маршрута <span id="count-context">1</span></button>
+          </div>
+        </div>
+
+        <div class="controls__row controls__row--bottom">
+          <label class="route-switch" for="route-toggle">
+            <input id="route-toggle" type="checkbox" checked>
+            <span class="route-switch__track" aria-hidden="true"><span class="route-switch__knob"></span></span>
+            <span>Линии маршрутов на карте</span>
+          </label>
+          <button class="text-button" id="reset-button" type="button" hidden>Сбросить</button>
+        </div>
+      </section>
+
+      <div class="list-head">
+        <h2 id="list-title">Места из трёх выпусков</h2>
+        <span class="list-count" id="result-count" aria-live="polite"></span>
+      </div>
+
+      <ol class="places" id="places" aria-labelledby="list-title"></ol>
+      <p class="empty-state" id="empty-state" hidden>Ничего не найдено. Попробуйте другое слово или сбросьте фильтр.</p>
+
+      <footer class="sidebar-footer">
+        <details class="about">
+          <summary>Как сделана эта карта</summary>
+          <p>Текст и таймкоды взяты из русских автосубтитров трёх выпусков YouTube. Описания — пересказ слов авторов; ошибки распознавания в цитатах сохранены. В каждом выпуске своя нумерация остановок; одно место — одна карточка, а в её деталях есть ссылки на все видео, где оно встречается.</p>
+          <p>Линии — реконструкция OSRM/FOSSGIS: пешие прогулки и две автомобильные поездки по улицам и дорогам OpenStreetMap. Это не GPS-трек. Точнее — в <a href="routes.md">описании маршрутов</a> и <a href="README.md">методике</a>.</p>
+          <p>Карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Библиотеки: <a href="vendor/leaflet/LICENSE">Leaflet</a> и <a href="vendor/markercluster/MIT-LICENCE.txt">Leaflet.markercluster</a>.</p>
+        </details>
+        <p class="sidebar-footer__links"><a href="places.md">Все места текстом</a><span>·</span><a href="routes.geojson">GeoJSON маршрутов</a><span>·</span><a href="places.geojson">GeoJSON мест</a></p>
+      </footer>
+    </aside>
+
+    <main class="map-pane" aria-label="Интерактивная карта Пскова и Псковской области">
+      <div class="map-brand" aria-hidden="true">Псков <i>по расшифровке</i></div>
+      <div id="map" role="application" aria-label="Карта локаций и маршрутов по Пскову и Псковской области"></div>
+
+      <div class="map-tools">
+        <button id="fit-button" class="map-tool" type="button" title="Показать все места и линии маршрутов">Весь маршрут</button>
+      </div>
+
+      <details class="map-legend" open>
+        <summary>Обозначения</summary>
+        <ul>
+          <li><span class="legend-line" aria-hidden="true"></span>пеший маршрут</li>
+          <li><span class="legend-line legend-line--drive" aria-hidden="true"></span>автомобильный маршрут</li>
+          <li><span class="legend-dot legend-dot--history" aria-hidden="true"></span>история и археология</li>
+          <li><span class="legend-dot legend-dot--temple" aria-hidden="true"></span>храмы и фрески</li>
+          <li><span class="legend-dot legend-dot--architecture" aria-hidden="true"></span>архитектура</li>
+          <li><span class="legend-dot legend-dot--urban" aria-hidden="true"></span>улицы и город</li>
+          <li><span class="legend-dot legend-dot--nature" aria-hidden="true"></span>природа и парки</li>
+          <li><span class="legend-dot legend-dot--food" aria-hidden="true"></span>еда и кафе</li>
+          <li><span class="legend-dot legend-dot--context" aria-hidden="true"></span>вне маршрута</li>
+        </ul>
+      </details>
+
+      <p class="map-caption" id="map-caption"><span>Три выпуска</span> 41 место <span class="map-caption__dot">·</span> 21,0 км пешком</p>
+      <div class="map-loading" id="map-loading">Загружаем карту…</div>
+    </main>
+  </div>
+
+  <noscript>
+    <p class="noscript">Для интерактивной карты нужен JavaScript. Все локации и ссылки на видео доступны в файле <a href="places.md">places.md</a>.</p>
+  </noscript>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
