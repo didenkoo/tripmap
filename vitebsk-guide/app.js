@@ -590,5 +590,8 @@
   window.requestAnimationFrame(() => document.body.classList.add("map-ready"));
   window.setTimeout(() => document.body.classList.add("map-ready"), 1200);
 
-  window.VitebskGuideApp = { map, clusterGroup, state, selectPlace, fitRoute, setVideo };
+  const mapLocation = window.TripmapLocate
+    ? window.TripmapLocate.setup(map, { reduceMotion })
+    : null;
+  window.VitebskGuideApp = { map, clusterGroup, state, selectPlace, fitRoute, setVideo, locate: mapLocation };
 })();

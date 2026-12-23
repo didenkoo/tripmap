@@ -418,5 +418,8 @@
   window.setTimeout(() => document.body.classList.add("map-ready"), 1200);
 
   // Небольшая точка входа для проверки страницы и отладки в консоли.
-  window.BaliGuideApp = { map, clusterGroup, state, selectPlace, fitRoute };
+  const mapLocation = window.TripmapLocate
+    ? window.TripmapLocate.setup(map, { reduceMotion })
+    : null;
+  window.BaliGuideApp = { map, clusterGroup, state, selectPlace, fitRoute, locate: mapLocation };
 })();

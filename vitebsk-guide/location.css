@@ -1,0 +1,96 @@
+/* Текущее местоположение: кнопка «Я здесь», синяя метка и точность. */
+.map-tools {
+  display: flex;
+  max-width: calc(100% - 32px);
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.map-tool:disabled { cursor: progress; opacity: .8; }
+.map-tool--locate { display: inline-flex; align-items: center; gap: 5px; }
+.map-tool--locate svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+.map-tool--locate.is-locating svg { animation: map-locate-breathe .9s ease-in-out infinite alternate; }
+.map-tool--locate.is-active { border-color: #2f6fdf; background: #f4f8ff; color: #1658c4; }
+
+.location-status {
+  position: absolute;
+  z-index: 850;
+  bottom: 52px;
+  left: 15px;
+  max-width: min(330px, calc(100% - 76px));
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 251, 243, .97);
+  color: #4c554b;
+  box-shadow: 0 4px 16px rgba(25, 45, 37, .13);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.location-status.is-error { border-color: #d0a087; background: #fff6f0; color: #8f3f2b; }
+
+.user-location-icon { background: transparent; border: 0; }
+.user-location-marker { position: relative; display: block; width: 28px; height: 28px; }
+.user-location-marker__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, .28);
+  animation: user-location-pulse 2s ease-out infinite;
+}
+.user-location-marker__dot {
+  position: absolute;
+  inset: 6px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 2px 8px rgba(12, 38, 91, .5);
+}
+
+@keyframes user-location-pulse {
+  from { opacity: .9; transform: scale(.6); }
+  to { opacity: 0; transform: scale(1.6); }
+}
+@keyframes map-locate-breathe {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-tool--locate.is-locating svg,
+  .user-location-marker__pulse { animation: none !important; }
+  .user-location-marker__pulse { opacity: .35; transform: scale(.8); }
+}
+
+@media (max-width: 560px) {
+  .map-tools { max-width: calc(100% - 24px); gap: 4px; }
+  .map-tool--locate { padding: 7px 9px; }
+  .location-status { bottom: 46px; left: 12px; max-width: calc(100% - 76px); padding: 7px 10px; font-size: 10.5px; }
+}
+@media (max-width: 420px) {
+  .map-tool--locate .map-tool__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+@media (max-width: 350px) {
+  .map-brand i { display: none; }
+}

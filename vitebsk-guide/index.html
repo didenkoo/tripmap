@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
   <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="location.css">
 </head>
 <body>
   <a class="skip-link" href="#places">Перейти к списку мест</a>
@@ -100,7 +101,12 @@
 
       <div class="map-tools">
         <button id="fit-button" class="map-tool" type="button" title="Показать все места и линии маршрутов">Весь маршрут</button>
+        <button id="locate-button" class="map-tool map-tool--locate" type="button" title="Показать моё местоположение">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
+          <span class="map-tool__label">Я здесь</span>
+        </button>
       </div>
+      <p class="location-status" id="location-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
 
       <details class="map-legend" open>
         <summary>Обозначения</summary>
@@ -130,6 +136,7 @@
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/markercluster/leaflet.markercluster.js"></script>
   <script src="data.js"></script>
+  <script src="locate.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

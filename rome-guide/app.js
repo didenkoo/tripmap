@@ -616,5 +616,8 @@
 
   window.requestAnimationFrame(() => document.body.classList.add("map-ready"));
   window.setTimeout(() => document.body.classList.add("map-ready"), 1200);
-  window.RomeGuideApp = { map, clusterGroup, state, selectPlace, fitRoutes, setVideo };
+  const mapLocation = window.TripmapLocate
+    ? window.TripmapLocate.setup(map, { reduceMotion })
+    : null;
+  window.RomeGuideApp = { map, clusterGroup, state, selectPlace, fitRoutes, setVideo, locate: mapLocation };
 })();
