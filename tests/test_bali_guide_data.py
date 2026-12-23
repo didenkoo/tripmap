@@ -89,7 +89,10 @@ class BaliGuideDataTests(unittest.TestCase):
         start = raw.index("{")
         end = raw.rindex(";")
         payload = json.loads(raw[start:end])
-        self.assertEqual(len(payload["places"]), len(self.places))
+        # data.js merges the five additional Part 2 places, while places.geojson
+        # is the 26-place Part 1 source collection.
+        self.assertEqual(len(payload["places"]), len(self.places) + 5)
+        self.assertTrue({p["properties"]["id"] for p in self.places} <= {p["id"] for p in payload["places"]})
         self.assertEqual(len(payload["routes"]), 1)
         self.assertEqual(payload["places"][0]["id"], self.places[0]["properties"]["id"])
         self.assertEqual(payload["places"][0]["nameLocal"], self.places[0]["properties"]["name_local"])

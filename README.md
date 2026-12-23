@@ -2,8 +2,9 @@
 
 Готовые разборы расшифровок:
 
-- [Бали](https://didenkoo.github.io/tripmap/bali-guide/) ([README](bali-guide/README.md)) — 26 локаций, автомобильный маршрут, геометки и интерактивная карта;
+- [Бали](https://didenkoo.github.io/tripmap/bali-guide/) ([README](bali-guide/README.md)) — 2 видеовыпуска, 31 локация, автомобильный маршрут по северу и восточный маршрут;
 - [Рим](https://didenkoo.github.io/tripmap/rome-guide/) ([README](rome-guide/README.md)) — 3 видеовыпуска, 76 локаций, 8 пеших маршрутов, отдельные ссылки на источники и интерактивная карта.
+- [Великий Новгород](https://didenkoo.github.io/tripmap/novgorod-guide/) ([README](novgorod-guide/README.md)) — 27 локаций, пеший маршрут, прогулка на теплоходе по Волхову и интерактивная карта.
 
 Чтобы открыть путеводитель по Бали на iPhone в той же Wi-Fi сети, запустите `bali-guide/serve-lan.command` и введите напечатанный адрес в Safari.
 

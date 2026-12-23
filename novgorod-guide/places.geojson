@@ -1,0 +1,1549 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "vokzal",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2511955,
+          58.526725
+        ]
+      },
+      "properties": {
+        "id": "vokzal",
+        "name": "Железнодорожный вокзал",
+        "name_local": "Novgorod Railway Station",
+        "kind": "Вокзал",
+        "theme": "architecture",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap way 26744211 (Октябрьская улица, 5)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 152,
+            "timecode": "02:32",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=152s",
+            "description": "Белый послевоенный вокзал, с которого начинается знакомство с городом. Автор обращает внимание на асимметричное здание с мотивами авангарда и древнерусского зодчества, вспоминает архитектора Игоря Вейна и говорит, что проект возвращали на доработку. Отсюда начинается путь в сторону Кремля.",
+            "quote": "задержимся ненадолго на станции тот случае когда не торопишься сбежать зелено красивый белый вокзал это уже после военная архитектура но отличается от того что строили в 50 асимметричное здание работу с пространством и формой в духе опального на тот момент авангарда как вообще утвердили не сразу проект возвращали на доработку ждали ничто больше в духе великой сталинской эпохи в итоге самые острые приемы смягчили а изначально введенные мотивы древнерусского зодчества помогли отстоять концепцию здания архитектора игоря и вейна окрестили конструктивистов",
+            "links": [
+              {
+                "time": 152,
+                "timecode": "02:32",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=152s"
+              },
+              {
+                "time": 200,
+                "timecode": "03:20",
+                "label": "Зелёный город по дороге к Кремлю",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=200s"
+              }
+            ],
+            "scope": "route",
+            "order": 1,
+            "primary": true,
+            "primary_cue": 46,
+            "quote_cues": [
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "krasnaya-izba",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2697499,
+          58.5203763
+        ]
+      },
+      "properties": {
+        "id": "krasnaya-izba",
+        "name": "Красная изба",
+        "name_local": "Red Izba Tourist Information Centre",
+        "kind": "Туристский инфоцентр",
+        "theme": "urban",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap way 70417731 (Сенная площадь, 5)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 954,
+            "timecode": "15:54",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=954s",
+            "description": "Туристский инфоцентр рядом с Кремлём на Сенной площади. Здесь можно записаться на экскурсию с гидом, выбрать сувениры, туры или мастер-класс. Автор советует заглянуть сюда за различными маршрутами по городу.",
+            "quote": "смысл погулять с гидом очень много интересного рассказывают инфоцентр рядом с кремлем называется красная изба как раз там можно записаться на экскурсии ну еще сувениры выбрать туры или мастер-класса заказать",
+            "links": [
+              {
+                "time": 954,
+                "timecode": "15:54",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=954s"
+              },
+              {
+                "time": 969,
+                "timecode": "16:09",
+                "label": "Часы работы музеев Кремля",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=969s"
+              }
+            ],
+            "scope": "route",
+            "order": 2,
+            "primary": true,
+            "primary_cue": 327,
+            "quote_cues": [
+              326,
+              327,
+              328,
+              329,
+              330,
+              331
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kremlin",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2749848,
+          58.5208617
+        ]
+      },
+      "properties": {
+        "id": "kremlin",
+        "name": "Новгородский детинец",
+        "name_local": "Novgorod Detinets",
+        "kind": "Крепость",
+        "theme": "history",
+        "geo_precision": "fortress_centre",
+        "geo_source": "OpenStreetMap way 26333895 (Новгородский кремль)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 265,
+            "timecode": "04:25",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=265s",
+            "description": "Главная крепость древнего Новгорода, которую здесь называют детинцем. Автор напоминает, что первое летописное упоминание крепости относится к 1044 году, каменные башни начали строить в 1302-м; здесь был политический и культурный центр Новгородской республики, а на вече принимали важные решения.",
+            "quote": "главная достопримечательность любого древнерусского города это конечно же крем только в великом новгороде нет кремля здесь есть детинец именно так называется новгородский кремль",
+            "links": [
+              {
+                "time": 265,
+                "timecode": "04:25",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=265s"
+              },
+              {
+                "time": 633,
+                "timecode": "10:33",
+                "label": "Первое упоминание крепости",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=633s"
+              },
+              {
+                "time": 683,
+                "timecode": "11:23",
+                "label": "Новгородское вече",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=683s"
+              }
+            ],
+            "scope": "route",
+            "order": 3,
+            "primary": true,
+            "primary_cue": 83,
+            "quote_cues": [
+              80,
+              81,
+              82,
+              83,
+              84
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sophia-cathedral",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2767399,
+          58.5221316
+        ]
+      },
+      "properties": {
+        "id": "sophia-cathedral",
+        "name": "Софийский собор",
+        "name_local": "St Sophia Cathedral",
+        "kind": "Собор",
+        "theme": "temple",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap way 27275126 (Кремль, 15)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 397,
+            "timecode": "06:37",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=397s",
+            "description": "Самый древний храм современной России, по словам автора. Софийский собор основан в середине XI века; некоторые фрески датируются XII веком. На кресте главного купола — голубь, а у входа — Магдебургские ворота XII века, которые считаются военным трофеем.",
+            "quote": "для республики решения ну и на территории кремля находится самый древний храм современной россии это софийский собор",
+            "links": [
+              {
+                "time": 397,
+                "timecode": "06:37",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=397s"
+              },
+              {
+                "time": 404,
+                "timecode": "06:44",
+                "label": "Голубь на кресте",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=404s"
+              },
+              {
+                "time": 438,
+                "timecode": "07:18",
+                "label": "Легенда о голубе",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=438s"
+              },
+              {
+                "time": 530,
+                "timecode": "08:50",
+                "label": "Магдебургские ворота",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=530s"
+              }
+            ],
+            "scope": "route",
+            "order": 4,
+            "primary": true,
+            "primary_cue": 126,
+            "quote_cues": [
+              123,
+              124,
+              125,
+              126
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "vladychny-dvor",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2765886,
+          58.522505
+        ]
+      },
+      "properties": {
+        "id": "vladychny-dvor",
+        "name": "Владычный двор",
+        "name_local": "Vladychny Dvor",
+        "kind": "Резиденция владык",
+        "theme": "history",
+        "geo_precision": "complex_centre",
+        "geo_source": "OpenStreetMap node 4570994412 (Памятники Владычного двора)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 548,
+            "timecode": "09:08",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=548s",
+            "description": "Закрытая территория за Софийским собором, где находилась резиденция новгородских владык — «замок в замке». Автор отмечает, что раскопки на территории Кремля обычное дело: культурный слой уходит на метры вглубь.",
+            "quote": "вот эта территория кремля которой находится за софийским собором рядом с ним она называется владычный двор и во времена владык это была такая замкнутая территория то есть такой получался замок в замке",
+            "links": [
+              {
+                "time": 548,
+                "timecode": "09:08",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=548s"
+              },
+              {
+                "time": 567,
+                "timecode": "09:27",
+                "label": "Раскопки и культурный слой",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=567s"
+              }
+            ],
+            "scope": "route",
+            "order": 5,
+            "primary": true,
+            "primary_cue": 176,
+            "quote_cues": [
+              174,
+              175,
+              176,
+              177,
+              178,
+              179
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "granovitaya-palata",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2763305,
+          58.5227787
+        ]
+      },
+      "properties": {
+        "id": "granovitaya-palata",
+        "name": "Грановитая палата",
+        "name_local": "Chamber of Facets",
+        "kind": "Палата",
+        "theme": "architecture",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap relation 6819028 (Кремль, 14/2)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 593,
+            "timecode": "09:53",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=593s",
+            "description": "Грановитая палата — по словам автора, древнейший в России памятник средневековой готики. Она входит в комплекс Владычного двора.",
+            "quote": "так что еще интересно увидеть на территории кремля грановитая палата в россии древнейший памятник средневековой готики",
+            "links": [
+              {
+                "time": 593,
+                "timecode": "09:53",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=593s"
+              }
+            ],
+            "scope": "route",
+            "order": 6,
+            "primary": true,
+            "primary_cue": 191,
+            "quote_cues": [
+              189,
+              190,
+              191,
+              192
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sophia-belfry",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2775213,
+          58.5213913
+        ]
+      },
+      "properties": {
+        "id": "sophia-belfry",
+        "name": "Софийская звонница",
+        "name_local": "Sophia Belfry",
+        "kind": "Звонница",
+        "theme": "architecture",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap way 27275214 (Кремль, 5)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 598,
+            "timecode": "09:58",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=598s",
+            "description": "Звонница Софийского собора. Автор советует подняться на неё, чтобы посмотреть на Кремль и окрестности сверху.",
+            "quote": "звонница и на нее даже можно подняться чтобы посмотреть на кремль и окресности сверху",
+            "links": [
+              {
+                "time": 598,
+                "timecode": "09:58",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=598s"
+              }
+            ],
+            "scope": "route",
+            "order": 7,
+            "primary": true,
+            "primary_cue": 193,
+            "quote_cues": [
+              193,
+              194,
+              195
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "prisutstvennye-mesta",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2750708,
+          58.5205103
+        ]
+      },
+      "properties": {
+        "id": "prisutstvennye-mesta",
+        "name": "Присутственные места",
+        "name_local": "Public Offices",
+        "kind": "Музей",
+        "theme": "architecture",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap way 27275134 (Кремль, 4)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 605,
+            "timecode": "10:05",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=605s",
+            "description": "Здание Присутственных мест в Кремле. Сейчас здесь, по словам автора, находится музей живописи.",
+            "quote": "присутственные места сейчас здесь музей живописи кун и",
+            "links": [
+              {
+                "time": 605,
+                "timecode": "10:05",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=605s"
+              }
+            ],
+            "scope": "route",
+            "order": 8,
+            "primary": true,
+            "primary_cue": 196,
+            "quote_cues": [
+              196,
+              197
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sokoliny-dvor",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2744166,
+          58.5193674
+        ]
+      },
+      "properties": {
+        "id": "sokoliny-dvor",
+        "name": "Соколиный двор",
+        "name_local": "Falcon Yard",
+        "kind": "Птичий двор",
+        "theme": "architecture",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap way 488765402 (Софийская набережная)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 609,
+            "timecode": "10:09",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=609s",
+            "description": "Соколиный двор в Кремле. Здесь показывают птиц не только в клетках: по субботам и воскресеньям в 14:00 проводят свободные полёты, если погода хорошая.",
+            "quote": "соколиный двор и птиц здесь можно посмотреть не только в клетках в 14:00 по субботам и воскресеньям проводятся свободные полеты но это только если погода хорошая и такая как сегодня",
+            "links": [
+              {
+                "time": 609,
+                "timecode": "10:09",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=609s"
+              }
+            ],
+            "scope": "route",
+            "order": 9,
+            "primary": true,
+            "primary_cue": 198,
+            "quote_cues": [
+              198,
+              199,
+              200,
+              201,
+              202
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "millennium-russia",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2752873,
+          58.5211347
+        ]
+      },
+      "properties": {
+        "id": "millennium-russia",
+        "name": "Памятник «Тысячелетие России»",
+        "name_local": "Millennium of Russia",
+        "kind": "Памятник",
+        "theme": "history",
+        "geo_precision": "monument",
+        "geo_source": "OpenStreetMap node 299391676 (Тысячелетие России)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 720,
+            "timecode": "12:00",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=720s",
+            "description": "Монумент, установленный в Новгороде, а не в столице. На нём 129 фигур, объединённых в четыре раздела, — военные и герои, писатели и художники, просветители и государственные люди. Автор отмечает, что фигуры не всегда расположены строго по хронологии.",
+            "quote": "не удивительно что именно в великом новгороде не в столице а именно здесь установили памятник тысячелетие россии",
+            "links": [
+              {
+                "time": 720,
+                "timecode": "12:00",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=720s"
+              },
+              {
+                "time": 801,
+                "timecode": "13:21",
+                "label": "Четыре раздела памятника",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=801s"
+              },
+              {
+                "time": 855,
+                "timecode": "14:15",
+                "label": "Памятник открывали дважды",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=855s"
+              }
+            ],
+            "scope": "route",
+            "order": 10,
+            "primary": true,
+            "primary_cue": 237,
+            "quote_cues": [
+              235,
+              236,
+              237
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "beach",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2771971,
+          58.5193242
+        ]
+      },
+      "properties": {
+        "id": "beach",
+        "name": "Пляж у стен Кремля",
+        "name_local": "Novgorod Beach",
+        "kind": "Пляж",
+        "theme": "nature",
+        "geo_precision": "beach_area",
+        "geo_source": "OpenStreetMap relation 5401574 (Новгородский пляж)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 1443,
+            "timecode": "24:03",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1443s",
+            "description": "Широкий песчаный пляж прямо у стен Кремля. Автор отмечает волейбольные площадки, простор и неожиданное соседство с древней крепостью.",
+            "quote": "великом новгороде есть очень классный песчаный пляж он прямо у стен кремля",
+            "links": [
+              {
+                "time": 1443,
+                "timecode": "24:03",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1443s"
+              },
+              {
+                "time": 1456,
+                "timecode": "24:16",
+                "label": "Волейбольные площадки",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1456s"
+              }
+            ],
+            "scope": "route",
+            "order": 11,
+            "primary": true,
+            "primary_cue": 472,
+            "quote_cues": [
+              471,
+              472
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "telegraph",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2693338,
+          58.5240452
+        ]
+      },
+      "properties": {
+        "id": "telegraph",
+        "name": "Кафе-бар «Телеграф»",
+        "name_local": "Telegraph Cafe-Bar",
+        "kind": "Кафе-бар",
+        "theme": "food",
+        "geo_precision": "address_point",
+        "geo_source": "OpenStreetMap way 28187307 (Людогоща, 2); адрес кафе — справочники города",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 1477,
+            "timecode": "24:37",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1477s",
+            "description": "Кафе-бар на левом берегу. По словам автора, в здании раньше был телеграф с телефонными будками для международных звонков; интерьер ей понравился.",
+            "quote": "куда успели но все понравилось кафе-бар телеграф очень симпатичный интерьер если не ошибаюсь в здании раньше действительно был телеграф и стояли телефонные будки для международных звонков помните такое напишите в комментариях если застали время до мобильников",
+            "links": [
+              {
+                "time": 1477,
+                "timecode": "24:37",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1477s"
+              }
+            ],
+            "scope": "route",
+            "order": 12,
+            "primary": true,
+            "primary_cue": 483,
+            "quote_cues": [
+              482,
+              483,
+              484,
+              485,
+              486,
+              487,
+              488,
+              489
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "naffiga-koze-bayan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.279561,
+          58.5270064
+        ]
+      },
+      "properties": {
+        "id": "naffiga-koze-bayan",
+        "name": "Гастробар «Нафига козе баян»",
+        "name_local": "Naffiga Koze Bayan",
+        "kind": "Гастробар",
+        "theme": "food",
+        "geo_precision": "venue_point",
+        "geo_source": "OpenStreetMap node 5846339918 (Великая улица, 3)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 1506,
+            "timecode": "25:06",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1506s",
+            "description": "Гастробар с необычным названием на Великой улице. Автор заказывает уху, свиные рёбрышки и сет настоек, пробует необычные блюда и отмечает, что заведение использует продукты местных фермеров, лесов и водоёмов.",
+            "quote": "еще одно местечко с очень заманчивым названием нафига козе баян но действительно особенно когда хочется есть но все же был оказан которое имело отношение к появлению gastrobar а это заказы глафиры которые раньше помогал а тут одному жители этого дома и космодемьянская также улица это всё совместилось юноши креативные хозяева решили назвать наше заведение именно так",
+            "links": [
+              {
+                "time": 1506,
+                "timecode": "25:06",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1506s"
+              },
+              {
+                "time": 1597,
+                "timecode": "26:37",
+                "label": "Местные продукты",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1597s"
+              }
+            ],
+            "scope": "route",
+            "order": 13,
+            "primary": true,
+            "primary_cue": 494,
+            "quote_cues": [
+              493,
+              494,
+              495,
+              496,
+              497,
+              498,
+              499,
+              500,
+              501,
+              502
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pedestrian-bridge",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2805288,
+          58.5203195
+        ]
+      },
+      "properties": {
+        "id": "pedestrian-bridge",
+        "name": "Пешеходный мост",
+        "name_local": "Pedestrian Bridge",
+        "kind": "Мост",
+        "theme": "urban",
+        "geo_precision": "bridge_midpoint",
+        "geo_source": "OpenStreetMap way 23256190 (Пешеходный мост через Волхов)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 1422,
+            "timecode": "23:42",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1422s",
+            "description": "Пешеходный мост через Волхов, соединяющий Софийскую и Торговую стороны. С него открывается вид на Новгородский кремль; автор советует прийти сюда в любую погоду.",
+            "quote": "этого моста пешеходного открывается очень классный вид на новгородский крем так что рекомендую несмотря на погоду придти сюда",
+            "links": [
+              {
+                "time": 1422,
+                "timecode": "23:42",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1422s"
+              }
+            ],
+            "scope": "route",
+            "order": 14,
+            "primary": true,
+            "primary_cue": 466,
+            "quote_cues": [
+              466,
+              467,
+              468,
+              469
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gostiny-dvor",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2826279,
+          58.5183887
+        ]
+      },
+      "properties": {
+        "id": "gostiny-dvor",
+        "name": "Гостиный двор",
+        "name_local": "Gostiny Dvor",
+        "kind": "Торговая аркада",
+        "theme": "architecture",
+        "geo_precision": "arcade_point",
+        "geo_source": "OpenStreetMap way 28258527 (Аркада Гостиного двора, Никольская улица)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 1979,
+            "timecode": "32:59",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1979s",
+            "description": "Сохранившиеся аркады огромного торгового павильона на Торговой стороне. По словам автора, павильон сильно пострадал в годы Второй мировой войны, и его решили не восстанавливать; арки особенно красиво смотрятся со стороны Кремля.",
+            "quote": "довольно странно смотрится сейчас вот эта конструкция кажется что это такое но на самом деле это то что осталось от огромного торгового павильона который построили на торговой стороне конечно построили не в двенадцатом веке уже значительно позже но вот во время второй мировой вот этот павильон очень сильно был разрушен и его просто решили не восстанавливать разобрали хотя где-то пишут что он был неё не настолько разрушен чтобы его разбирать но вот приняли такое решение остались только вот эти вот арки очень красиво кстати смотрится когда находишься на стороне",
+            "links": [
+              {
+                "time": 1979,
+                "timecode": "32:59",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1979s"
+              },
+              {
+                "time": 2019,
+                "timecode": "33:39",
+                "label": "Город для пешеходов",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2019s"
+              }
+            ],
+            "scope": "route",
+            "order": 15,
+            "primary": true,
+            "primary_cue": 649,
+            "quote_cues": [
+              649,
+              650,
+              651,
+              652,
+              653,
+              654,
+              655,
+              656,
+              657,
+              658,
+              659,
+              660,
+              661,
+              662,
+              663
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "yaroslavovo-dvorishche",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.285021,
+          58.518814
+        ]
+      },
+      "properties": {
+        "id": "yaroslavovo-dvorishche",
+        "name": "Ярославово дворище",
+        "name_local": "Yaroslav's Court",
+        "kind": "Исторический комплекс",
+        "theme": "history",
+        "geo_precision": "complex_centre",
+        "geo_source": "OpenStreetMap node 650556731 (Ярославово дворище)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 2081,
+            "timecode": "34:41",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2081s",
+            "description": "Одна из архитектурных доминант исторического центра, названная в честь Ярослава Мудрого. Здесь стоят храмы разных столетий, в том числе Никольский собор; по словам автора, в соборе есть мультимедийная панорама, показывающая, как выглядел древний Новгород.",
+            "quote": "ярославова дворища еще одна архитектурные доминанта исторического центра названа по имени князя ярослава который вошел в историю как ярослав мудрый прежде чем занять киевский престол он провел здесь территория повезло здесь практически ничего не перестраивали и в годы великой отечественной войны здесь тоже территория практически не пострадала были мысли все это разобрать но вовремя остановились поэтому все это сохранилось",
+            "links": [
+              {
+                "time": 2081,
+                "timecode": "34:41",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2081s"
+              },
+              {
+                "time": 2207,
+                "timecode": "36:47",
+                "label": "Мультимедийная панорама",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2207s"
+              }
+            ],
+            "scope": "route",
+            "order": 16,
+            "primary": true,
+            "primary_cue": 689,
+            "quote_cues": [
+              689,
+              690,
+              691,
+              692,
+              693,
+              694,
+              695,
+              696,
+              697,
+              698,
+              699,
+              700
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nikolsky-cathedral",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2852397,
+          58.5177856
+        ]
+      },
+      "properties": {
+        "id": "nikolsky-cathedral",
+        "name": "Никольский собор",
+        "name_local": "St Nicholas Cathedral",
+        "kind": "Собор",
+        "theme": "temple",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap way 88178137 (Большая Московская улица, 5)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 2119,
+            "timecode": "35:19",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2119s",
+            "description": "Самый древний храм на Ярославовом дворище, построенный в XII веке; строительство завершили в 1136 году — тогда новгородцы изгнали киевского князя и образовали Новгородскую республику. Внутри открыты фрагменты древних стен.",
+            "quote": "древний храм здесь это никольский собор 12 век строительство закончили в 1136 важный год тогда новгородцы изгнали киевского князя и образовали свое государство новгородскую республику",
+            "links": [
+              {
+                "time": 2119,
+                "timecode": "35:19",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2119s"
+              },
+              {
+                "time": 2303,
+                "timecode": "38:23",
+                "label": "Фрагменты стен внутри",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2303s"
+              }
+            ],
+            "scope": "route",
+            "order": 17,
+            "primary": true,
+            "primary_cue": 706,
+            "quote_cues": [
+              706,
+              707,
+              708,
+              709,
+              710
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hotel-rachmaninoff",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2866135,
+          58.5176874
+        ]
+      },
+      "properties": {
+        "id": "hotel-rachmaninoff",
+        "name": "Отель «Рахманинов»",
+        "name_local": "Rachmaninoff Hotel",
+        "kind": "Отель",
+        "theme": "stay",
+        "geo_precision": "address_point",
+        "geo_source": "OpenStreetMap way 211017852 (Большая Московская улица, 10); адрес отеля — rachmaninoff-hotel.ru",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 983,
+            "timecode": "16:23",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=983s",
+            "description": "Отель в особняке XIX века, где автор остановилась на выходные. По её отзывам, номер обычный, но с высокими потолками, кирпичной стеной и двумя окнами; ванная чистая, всё работает. Название отеля указано в заголовке YouTube-главы, а в субтитрах не произносится.",
+            "quote": "когда приезжаешь в древний город то пожить хочется без отрыва от истории так скажем мы выбрали отель в особняке 19 века до уже не древняя русь но и великий новгород не застрял во временах варягов и кровавых сражений",
+            "links": [
+              {
+                "time": 983,
+                "timecode": "16:23",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=983s"
+              },
+              {
+                "time": 1003,
+                "timecode": "16:43",
+                "label": "Номер и его детали",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1003s"
+              }
+            ],
+            "scope": "route",
+            "order": 18,
+            "primary": true,
+            "primary_cue": 335,
+            "quote_cues": [
+              335,
+              336,
+              337,
+              338,
+              339,
+              340
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ilyina-street",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2907902,
+          58.5183373
+        ]
+      },
+      "properties": {
+        "id": "ilyina-street",
+        "name": "Улица Ильина",
+        "name_local": "Ilyina Street",
+        "kind": "Улица",
+        "theme": "urban",
+        "geo_precision": "street_point",
+        "geo_source": "OpenStreetMap way 31380428 (Ильина улица)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 1242,
+            "timecode": "20:42",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1242s",
+            "description": "Одна из важнейших улиц средневекового Новгорода: впервые упоминается в летописи под 1311 годом, археологически прослеживается с IX века; древнее название вернули в 1991 году. Автор показывает уличные таблички с историей и замечает, что здесь растёт много яблонь.",
+            "quote": "информация например улица ильина одна из важнейших улиц средневекового новгорода впервые упоминается в летописи 1311 года археологически прослеживается с 9 века древнее название восстановлена в 1991 году по решению новгородского горсовета а еще такие таблички помогают блогерам быть в кадре чуточку умнее подобную информацию можно найти и в других районах здорово когда города разговаривают с туристами и сами многое рассказывают",
+            "links": [
+              {
+                "time": 1242,
+                "timecode": "20:42",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1242s"
+              },
+              {
+                "time": 1219,
+                "timecode": "20:19",
+                "label": "Яблони на улице",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1219s"
+              }
+            ],
+            "scope": "route",
+            "order": 19,
+            "primary": true,
+            "primary_cue": 419,
+            "quote_cues": [
+              419,
+              420,
+              421,
+              422,
+              423,
+              424,
+              425,
+              426,
+              427,
+              428,
+              429,
+              430
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "church-savior-transfiguration",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2955889,
+          58.5174458
+        ]
+      },
+      "properties": {
+        "id": "church-savior-transfiguration",
+        "name": "Церковь Спаса Преображения на Ильине улице",
+        "name_local": "Church of the Transfiguration",
+        "kind": "Церковь и фрески",
+        "theme": "temple",
+        "geo_precision": "building",
+        "geo_source": "OpenStreetMap way 30212340 (Ильина улица, 26 к2)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 1295,
+            "timecode": "21:35",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1295s",
+            "description": "Церковь постройки 1374 года, расписанная Феофаном Греком. Автор сначала нашла её закрытой, но вернулась и попала внутрь; она советует смотреть фрески именно на месте. В понедельник и вторник храм закрыт, последний четверг месяца — санитарный день.",
+            "quote": "это церковь спаса преображения конце улицы она расписано феофаном греком 1374 год постройки но вот церковь должна быть открыты должны работать до 18 часов но мы видим здесь замок к сожалению храм не работает выходной день понедельник и вторник санитарный день последний четверг каждого месяца и еще важное замечание при неблагоприятных погодных условиях памятник может быть закрыт сегодня весь день периодически идёт дождь поэтому вполне возможно что сегодня храм и не открывался ну мы все-таки попробуем еще увидеть фрески феофана грека",
+            "links": [
+              {
+                "time": 1295,
+                "timecode": "21:35",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1295s"
+              },
+              {
+                "time": 1313,
+                "timecode": "21:53",
+                "label": "Режим работы",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1313s"
+              },
+              {
+                "time": 1748,
+                "timecode": "29:08",
+                "label": "Возвращение в церковь",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1748s"
+              },
+              {
+                "time": 1781,
+                "timecode": "29:41",
+                "label": "Фрески Феофана Грека",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1781s"
+              }
+            ],
+            "scope": "route",
+            "order": 20,
+            "primary": true,
+            "primary_cue": 435,
+            "quote_cues": [
+              435,
+              436,
+              437,
+              438,
+              439,
+              440,
+              441,
+              442,
+              443,
+              444,
+              445,
+              446,
+              447,
+              448,
+              449
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "boat-veche",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2791037,
+          58.5213856
+        ]
+      },
+      "properties": {
+        "id": "boat-veche",
+        "name": "Теплоход «Вече»",
+        "name_local": "Veche Boat",
+        "kind": "Теплоход",
+        "theme": "nature",
+        "geo_precision": "pier",
+        "geo_source": "OpenStreetMap node 7886544485 (причал у Пешеходного моста)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 2324,
+            "timecode": "38:44",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2324s",
+            "description": "Прогулочный теплоход, который отправляется в сторону озера Ильмень. Автор любуется Волховом, говорит о его длине и роли в пути «из варяг в греки» и о том, что течение реки иногда меняет направление.",
+            "quote": "зазвонил колокол собирается вече ведь же так называется прогулочный туристический теплоход на который мы сейчас пойдем в сторону озера ильмень река волхов даже в названии чувствуется что-то величественная часть пути из варяг в греки судоходная и теперь длина реки двести двадцать четыре километра посмотрите какая красивая природа вроде бы просто привычно спокойно но в то же время удивительно прекрасно",
+            "links": [
+              {
+                "time": 2324,
+                "timecode": "38:44",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2324s"
+              },
+              {
+                "time": 2337,
+                "timecode": "38:57",
+                "label": "Река Волхов",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2337s"
+              },
+              {
+                "time": 2382,
+                "timecode": "39:42",
+                "label": "Озеро Ильмень",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2382s"
+              }
+            ],
+            "scope": "route",
+            "order": 21,
+            "primary": true,
+            "primary_cue": 779,
+            "quote_cues": [
+              777,
+              778,
+              779,
+              780,
+              781,
+              782,
+              783,
+              784,
+              785,
+              786,
+              787
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rurikovo-gorodishche",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.298346,
+          58.494457
+        ]
+      },
+      "properties": {
+        "id": "rurikovo-gorodishche",
+        "name": "Рюриково городище",
+        "name_local": "Rurikovo Gorodishche",
+        "kind": "Городище",
+        "theme": "history",
+        "geo_precision": "archaeological_site",
+        "geo_source": "OpenStreetMap node 282170483 (Рюриково Городище)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 2436,
+            "timecode": "40:36",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2436s",
+            "description": "Древнее поселение IX века, которое связывают с приездом Рюрика. По словам автора, отсюда началась история будущего города и название «Новый город» могло возникнуть в противопоставлении старому городищу. Здесь была первая резиденция новгородских князей, а сегодня сохранились руины церкви Благовещения.",
+            "quote": "рюрикова городища то самое древнее место великого новгорода именно сюда по легенде приехал рюрик и отсюда началась история будущего города и вот есть такая версия что название новый город новгород оно произошло потому что это было как бы старый город а там основали новый город",
+            "links": [
+              {
+                "time": 2436,
+                "timecode": "40:36",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2436s"
+              },
+              {
+                "time": 2481,
+                "timecode": "41:21",
+                "label": "Церковь Благовещения",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2481s"
+              },
+              {
+                "time": 2491,
+                "timecode": "41:31",
+                "label": "Оборона на городище",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2491s"
+              }
+            ],
+            "scope": "route",
+            "order": 22,
+            "primary": true,
+            "primary_cue": 811,
+            "quote_cues": [
+              811,
+              812,
+              813,
+              814,
+              815,
+              816,
+              817
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "annunciation-church",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2982437,
+          58.4942341
+        ]
+      },
+      "properties": {
+        "id": "annunciation-church",
+        "name": "Церковь Благовещения на Городище",
+        "name_local": "Annunciation Church",
+        "kind": "Церковь-руина",
+        "theme": "temple",
+        "geo_precision": "ruin",
+        "geo_source": "OpenStreetMap way 48539527 (церковь Благовещения на Городище)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 2481,
+            "timecode": "41:21",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2481s",
+            "description": "Древний храм на Рюриковом городище, разрушенный в годы Великой Отечественной войны. После войны его законсервировали, укрепили стены и углы; полностью восстанавливать церковь не стали — она сохраняется в виде руины.",
+            "quote": "церковь благовещения на городище то тоже древний храм и вот в таком виде он дошел до наших дней а все дело в том что во время великой отечественной войны все это разбомбили и вот на этой территории на территории юрьева городища стояли",
+            "links": [
+              {
+                "time": 2481,
+                "timecode": "41:21",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2481s"
+              },
+              {
+                "time": 2530,
+                "timecode": "42:10",
+                "label": "Консервация храма",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2530s"
+              }
+            ],
+            "scope": "route",
+            "order": 23,
+            "primary": true,
+            "primary_cue": 825,
+            "quote_cues": [
+              825,
+              826,
+              827,
+              828,
+              829,
+              830
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "torgovaya-storona",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2909209,
+          58.5206154
+        ]
+      },
+      "properties": {
+        "id": "torgovaya-storona",
+        "name": "Торговая сторона",
+        "name_local": "Trade Side",
+        "kind": "Исторический район",
+        "theme": "context",
+        "geo_precision": "district_centre",
+        "geo_source": "OpenStreetMap relation 14093886 (Торговая сторона)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 1718,
+            "timecode": "28:38",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1718s",
+            "description": "Исторический район на другом берегу Волхова. Автор называет его ещё более уютным, чем Софийская сторона: здесь сохранились двух- и трёхэтажные дома и особняки с низкими окнами и широкими подоконниками, много храмов и пешеходных зон.",
+            "quote": "торговая сторона даже более уютная чем софийская это так где находится кремль и здесь очень много сохранилась исторических двухэтажных трех этажных домиков особняков и если заглянуть в",
+            "links": [
+              {
+                "time": 1718,
+                "timecode": "28:38",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=1718s"
+              },
+              {
+                "time": 2069,
+                "timecode": "34:29",
+                "label": "Район храмов",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2069s"
+              }
+            ],
+            "scope": "context",
+            "order": null,
+            "primary": true,
+            "primary_cue": 560,
+            "quote_cues": [
+              560,
+              561,
+              562,
+              563,
+              564
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "yuriev-monastery",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2846603,
+          58.4867034
+        ]
+      },
+      "properties": {
+        "id": "yuriev-monastery",
+        "name": "Юрьев монастырь",
+        "name_local": "Yuriev Monastery",
+        "kind": "Монастырь",
+        "theme": "context",
+        "geo_precision": "monastery_centre",
+        "geo_source": "OpenStreetMap relation 2907663 (Юрьев монастырь)",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 2372,
+            "timecode": "39:32",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2372s",
+            "description": "Монастырь на берегу Волхова, который видно с теплохода. Автор замечает, что у его стен загорают люди, и называет это интересным соседством. Название в субтитрах не звучит: место опознано по виду с реки.",
+            "quote": "о пляже есть не только у стен кремля вот у монастыря люди загорают интересное соседство",
+            "links": [
+              {
+                "time": 2372,
+                "timecode": "39:32",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2372s"
+              }
+            ],
+            "scope": "context",
+            "order": null,
+            "primary": true,
+            "primary_cue": 790,
+            "quote_cues": [
+              788,
+              789,
+              790,
+              791
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lake-ilmen",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.3034514,
+          58.2894664
+        ]
+      },
+      "properties": {
+        "id": "lake-ilmen",
+        "name": "Озеро Ильмень",
+        "name_local": "Lake Ilmen",
+        "kind": "Озеро",
+        "theme": "context",
+        "geo_precision": "water_centre",
+        "geo_source": "OpenStreetMap relation 55823 (озеро Ильмень); точка — центр озера",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 2382,
+            "timecode": "39:42",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2382s",
+            "description": "Озеро в стороне, куда идёт теплоход. Автор напоминает: из Ильменя вытекает только одна река — Волхов, остальные в него впадают. При высокой воде Волхов может течь вспять: в 2013 году его движение останавливалось.",
+            "quote": "вот в той стороне озера ильмень и как нам здесь сказали и ильмень и или правильное ударение и вот интриговал кого-то единственная река которая вытекает берет свой исток в этом озере остальные реки туда попадают а река",
+            "links": [
+              {
+                "time": 2382,
+                "timecode": "39:42",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2382s"
+              },
+              {
+                "time": 2397,
+                "timecode": "39:57",
+                "label": "Волхов и Ладога",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2397s"
+              }
+            ],
+            "scope": "context",
+            "order": null,
+            "primary": true,
+            "primary_cue": 792,
+            "quote_cues": [
+              792,
+              793,
+              794,
+              795,
+              796,
+              797
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "volkhov-river",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2939149,
+          58.4985957
+        ]
+      },
+      "properties": {
+        "id": "volkhov-river",
+        "name": "Река Волхов",
+        "name_local": "Volkhov River",
+        "kind": "Река",
+        "theme": "context",
+        "geo_precision": "waterway_point",
+        "geo_source": "OpenStreetMap relation 13954358 (Волхов); точка в русле у Рюрикова городища",
+        "sources": [
+          {
+            "video": "v1",
+            "time": 2337,
+            "timecode": "38:57",
+            "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2337s",
+            "description": "Судоходная река длиной 224 км, часть пути «из варяг в греки». Автор отмечает, что Волхов вытекает из Ильменя и впадает в Ладожское озеро; когда много снега или дождей, его течение может развернуться.",
+            "quote": "река волхов даже в названии чувствуется что-то величественная часть пути из варяг в греки судоходная и теперь длина реки двести двадцать четыре километра посмотрите какая красивая природа вроде бы просто привычно спокойно но в то же время удивительно прекрасно",
+            "links": [
+              {
+                "time": 2337,
+                "timecode": "38:57",
+                "label": "Фрагмент видео",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2337s"
+              },
+              {
+                "time": 2397,
+                "timecode": "39:57",
+                "label": "Обратное течение Волхова",
+                "url": "https://www.youtube.com/watch?v=ThBx4319Ems&t=2397s"
+              }
+            ],
+            "scope": "context",
+            "order": null,
+            "primary": true,
+            "primary_cue": 781,
+            "quote_cues": [
+              781,
+              782,
+              783,
+              784,
+              785,
+              786,
+              787
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
