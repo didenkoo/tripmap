@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Собирает data.js для сайта из places.geojson и routes.geojson и обновляет docs.
+"""Собирает data.js и документацию по материалам двух выпусков о Новгороде.
 
 Запуск из каталога novgorod-guide:
     python3 build_site_data.py
-
-После правки GeoJSON пересоберите data.js, places.md и routes.md этой командой.
 """
 from __future__ import annotations
 
@@ -13,28 +11,45 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VIDEO_ID = "ThBx4319Ems"
-VIDEO_URL = f"https://www.youtube.com/watch?v={VIDEO_ID}"
-SOURCE_SRT = (
-    "../transcripts/Великий Новгород. Маршрут на выходные 3D - Демократия, "
-    "Достопримечательности, Древняя Русь [ThBx4319Ems, ru-orig] — субтитры.srt"
-)
-VIDEO = {
-    "id": "v1",
-    "videoId": VIDEO_ID,
-    "title": "Великий Новгород. Маршрут на выходные 3D - Демократия, Достопримечательности, Древняя Русь",
-    "shortTitle": "Великий Новгород",
-    "switchLabel": "Маршрут на выходные",
-    "mark": "I",
-    "published": "14.01.2022",
-    "year": 2022,
-    "durationSeconds": 2638,
-    "duration": "43:58",
-    "color": "#8e5139",
-    "author": "Юлия Акименко",
-    "summary": "Два дня в Великом Новгороде: вокзал, Кремль, Софийский собор, Торговая сторона, улица Ильина и прогулка на теплоходе по Волхову.",
-    "sourceSrt": SOURCE_SRT,
-}
+
+VIDEOS = [
+    {
+        "id": "v1",
+        "order": 1,
+        "videoId": "ThBx4319Ems",
+        "title": "Великий Новгород. Маршрут на выходные 3D - Демократия, Достопримечательности, Древняя Русь",
+        "shortTitle": "Маршрут на выходные",
+        "switchLabel": "Акименко",
+        "mark": "I",
+        "published": "14.01.2022",
+        "year": 2022,
+        "durationSeconds": 2638,
+        "duration": "43:58",
+        "color": "#8e5139",
+        "author": "Юлия Акименко",
+        "summary": "Два дня в Великом Новгороде: вокзал, Кремль, Софийский собор, Торговая сторона, улица Ильина и прогулка на теплоходе по Волхову.",
+        "sourceSrt": "../transcripts/Великий Новгород. Маршрут на выходные 3D - Демократия, Достопримечательности, Древняя Русь [ThBx4319Ems, ru-orig] — субтитры.srt",
+    },
+    {
+        "id": "v2",
+        "order": 2,
+        "videoId": "FtsHmR8plSU",
+        "title": "Великий Новгород: СКУКА или СТОИТ ТОГО?",
+        "shortTitle": "Скука или стоит того?",
+        "switchLabel": "Рындевич",
+        "mark": "II",
+        "published": "30.10.2026",
+        "year": 2026,
+        "durationSeconds": 1848,
+        "duration": "30:48",
+        "color": "#2d6f82",
+        "author": "Артём Рындевич",
+        "summary": "Взгляд Артёма Рындевича: Детинец, Софийский собор, Торговая сторона, Ильина улица, фрески Феофана Грека, Витославлицы и музеи Кремля.",
+        "sourceSrt": "../transcripts/Великий Новгород СКУКА или СТОИТ ТОГО [FtsHmR8plSU, ru-orig] — субтитры.srt",
+    },
+]
+VIDEOS_BY_ID = {video["id"]: video for video in VIDEOS}
+
 THEMES = {
     "history": {"label": "История и археология", "color": "#8c5a35"},
     "temple": {"label": "Храмы и фрески", "color": "#99404d"},
@@ -57,14 +72,21 @@ def tc(seconds: int) -> str:
     return f"{hours}:{minutes:02d}:{secs:02d}" if hours else f"{minutes:02d}:{secs:02d}"
 
 
+def video_url(video: dict) -> str:
+    return f"https://www.youtube.com/watch?v={video['videoId']}"
+
+
 def load_places() -> list[dict]:
     collection = json.loads((ROOT / "places.geojson").read_text(encoding="utf-8"))
     places = []
     for feature in collection["features"]:
         properties = feature["properties"]
         lon, lat = feature["geometry"]["coordinates"]
-        source = properties["sources"][0]
-        item = {
+        sources = []
+        for raw in properties["sources"]:
+            source = {camel(key): value for key, value in raw.items()}
+            sources.append(source)
+        places.append({
             "id": properties["id"],
             "name": properties["name"],
             "nameLocal": properties["name_local"],
@@ -74,14 +96,8 @@ def load_places() -> list[dict]:
             "lng": lon,
             "geoPrecision": properties["geo_precision"],
             "geoSource": properties["geo_source"],
-        }
-        for key, value in source.items():
-            item[camel(key)] = value
-        item["sources"] = [
-            {camel(key): value for key, value in src.items()}
-            for src in properties["sources"]
-        ]
-        places.append(item)
+            "sources": sources,
+        })
     return places
 
 
@@ -90,14 +106,12 @@ def load_routes() -> list[dict]:
     routes = []
     for feature in collection["features"]:
         properties = feature["properties"]
-        route = {camel(key): value for key, value in properties.items() if key not in {"stages", "video_start_url", "video_end_url"}}
-        route["coordinates"] = [[lat, lon] for lon, lat in feature["geometry"]["coordinates"]]
+        route = {camel(key): value for key, value in properties.items() if key != "stages"}
         route["stages"] = [
             {camel(key): value for key, value in stage.items()}
             for stage in properties.get("stages", [])
         ]
-        route["videoStartUrl"] = properties.get("video_start_url")
-        route["videoEndUrl"] = properties.get("video_end_url")
+        route["coordinates"] = [[lat, lon] for lon, lat in feature["geometry"]["coordinates"]]
         routes.append(route)
     return routes
 
@@ -106,165 +120,239 @@ def num1(value: float) -> str:
     return f"{value:.1f}".replace(".", ",")
 
 
+def primary_source(sources: list[dict]) -> dict:
+    return next(source for source in sources if source["primary"])
+
+
+def sources_for_video(sources: list[dict], video_id: str) -> list[dict]:
+    return [source for source in sources if source["video"] == video_id]
+
+
+def source_label(source: dict) -> str:
+    return f"Выпуск {VIDEOS_BY_ID[source['video']]['mark']}"
+
+
 def build_places_md(places: list[dict]) -> str:
-    features = [f["properties"] for f in json.loads((ROOT / "places.geojson").read_text(encoding="utf-8"))["features"]]
-    by_id = {f["id"]: f for f in features}
-    route = [p for p in places if p["scope"] == "route"]
-    context = [p for p in places if p["scope"] == "context"]
+    route_places = [p for p in places if any(s["scope"] == "route" for s in p["sources"])]
+    context_places = [p for p in places if not any(s["scope"] == "route" for s in p["sources"])]
+
+    def route_key(item: dict):
+        routes = [s for s in item["sources"] if s["scope"] == "route"]
+        first = min(routes, key=lambda s: (VIDEOS_BY_ID[s["video"]]["order"], s["order"] or 999))
+        return (VIDEOS_BY_ID[first["video"]]["order"], first["order"] or 999, first["time"])
+
+    def context_key(item: dict):
+        first = primary_source(item["sources"])
+        return (VIDEOS_BY_ID[first["video"]]["order"], first["time"])
+
     lines = [
         "# Места из видео о Великом Новгороде",
         "",
-        f"Видео: [{VIDEO_URL}]({VIDEO_URL}) · автор: {VIDEO['author']} · длительность {VIDEO['duration']}.",
+    ]
+    for video in VIDEOS:
+        lines.append(
+            f"- **Выпуск {video['mark']}** — [{video['title']}]({video_url(video)}) · "
+            f"{video['author']} · {video['duration']}."
+        )
+    lines += [
         "",
-        f"**{len(places)} мест:** {len(route)} в маршрутах и {len(context)} вне маршрута. "
-        "Номера соответствуют рекомендованной пешей последовательности; список в гиде на сайте отсортирован по времени рассказа.",
+        f"**{len(places)} мест:** {len(route_places)} в маршрутах хотя бы одного выпуска и "
+        f"{len(context_places)} вне маршрута. Одно место — одна карточка; у неё может быть "
+        "несколько источников `sources[]` с отдельными таймкодами, цитатами и маршрутными номерами.",
         "",
-        "Координаты — WGS84. Все ссылки на YouTube ведут на секунду, с которой начинается соответствующий фрагмент. "
+        "Координаты — WGS84. Все ссылки на YouTube ведут на секунду, с которой начинается фрагмент. "
         "Геоданные и описания также лежат в [places.geojson](places.geojson).",
         "",
-        "> Описания — пересказ слов автора; названия и пунктуация в них нормализованы. Цитаты приведены дословно по русским автосубтитрам YouTube и могут содержать ошибки распознавания. Утверждения автора не проверялись.",
+        "> Описания — пересказ слов авторов; названия и пунктуация в них нормализованы. Цитаты приведены дословно по русским автосубтитрам YouTube и могут содержать ошибки распознавания. Утверждения авторов не проверялись.",
         "",
         "## Маршруты",
         "",
     ]
-    for item in sorted(route, key=lambda p: p["order"] or 999):
-        lines.extend(place_markdown(item, by_id[item["id"]]))
-    lines.extend(["", "## Вне маршрута", ""])
-    for item in sorted(context, key=lambda p: p["time"]):
-        lines.extend(place_markdown(item, by_id[item["id"]]))
-    lines.extend([
+    for item in sorted(route_places, key=route_key):
+        lines.extend(place_markdown(item))
+    lines += ["", "## Вне маршрута", ""]
+    for item in sorted(context_places, key=context_key):
+        lines.extend(place_markdown(item))
+    lines += [
         "",
         "## Примечания к геоданным",
         "",
-        "- **Юрьев монастырь** и **церковь Благовещения на Городище** находятся в южной части города, куда туристка попадает на теплоходе. Юрьев монастырь виден с воды и отмечен вне маршрута: остановки у него в рассказе нет. Название монастыря в субтитрах не произносится; объект опознан по кадру и положению на речном маршруте.",
-        "- **Отель «Рахманинов»** назван в заголовке YouTube-главы, а не в субтитрах. Координата — здание по адресу Большая Московская улица, 10, где, по официальному сайту отеля, он находится.",
+        "- **Юрьев монастырь** и **Перынский скит** находятся в южной части города, куда туристка первого выпуска попадает на теплоходе. В первом видео название монастыря не произносится: он опознан по виду с реки; во втором автор прямо называет Юрьевский монастырь и Перынский скит. Оба объекта остаются вне линий маршрутов.",
+        "- **Отель «Рахманинов»** назван в заголовке YouTube-главы первого выпуска, а не в субтитрах. Координата — здание по адресу Большая Московская улица, 10, где, по официальному сайту отеля, он находится.",
         "- **Кафе-бар «Телеграф»** привязан к адресу Людогоща, 2. Точка учреждения в OpenStreetMap не найдена: маркер стоит на здании этого адреса, а не на входе в кафе.",
-        "- **Красная изба** — действующий туристский информационный центр на Сенной площади, 5. Координата — здание инфоцентра в OpenStreetMap.",
-        "- **Точка теплохода** — причал у пешеходного моста в OpenStreetMap. Точное место посадки на теплоход «Вече» в видео не названо, поэтому это ориентир, а не подтверждённая стоянка.",
-        "- **Озеро Ильмень** показано точкой в центре водоёма; это не место высадки. **Река Волхов** отмечена точкой в русле у Рюрикова городища, а её линия реконструирована по руслу.",
-        "- **Улица Ильина** отмечена точкой на её линии, а не адресом конкретного дома. **Торговая сторона** — центром исторического района.",
+        "- **Красная изба** — туристский информационный центр на Сенной площади, 5; координата — здание инфоцентра в OpenStreetMap.",
+        "- **Боевой ход Кремля** — обзорная дорожка по стене; в OSM отмечен музейный объект «Новгородский Боевой ход» (node 6833342770). Это ближайшая к рассказу точка, а не начало конкретной лестницы.",
+        "- **Ресторан «Гусли»** — OSM node 13755097101 на Большой Московской, 20/4. Вакансии и справочники указывают адрес Ильина улица, 8; вероятно, это один дом на углу. Маркер показывает место ресторана, а не отдельный вход.",
+        "- **Реставрационная мастерская Грековых** и **Музей письменности** находятся в одном здании (Кремль, 13) по данным Новгородского музея-заповедника; в OpenStreetMap это две отдельные точки в нескольких десятках метров друг от друга. В маршруте музеи соединены коротким пешим фрагментом.",
+        "- **Отель «Юрьевское подворье»** привязан к OSM node 597787040 (Юрьевское шоссе, 6А). **Витославлицы** — территория музея (OSM relation 2907704), а не вход. **Перынский скит** отмечен храмом Рождества Богородицы (OSM way 46777998).",
+        "- **Кафе «Культурная рюмочная»** — OSM node 10727083305 (улица Газон, 5/2); **бар «Завод»** — OSM node 5327934721 (улица Германа, 2). **Знаменский собор** — OSM relation 17336294 (Ильина улица, 26), **церковь Иоанна Предтечи на Опоках** — OSM way 28258528 (Ильина улица, 1А).",
+        "- **Пешеходный мост** — середина моста (OSM way 23256190). **Пляж** — центр OSM-отношения «Новгородский пляж» (relation 5401574). **Улица Ильина** — точка на линии улицы (OSM way 31380428), а не конкретный дом. **Торговая сторона** и **Софийская сторона** — центры исторических районов (relation 14093886 и 14093962).",
+        "- **Теплоход «Вече»** — причал у пешеходного моста (OSM node 7886544485); точное место посадки в ролике не названо.",
+        "- **Озеро Ильмень** показано точкой в центре водоёма, а не местом высадки. **Река Волхов** отмечена точкой в русле у Рюрикова городища, а её линия реконструирована по руслу (OSM relation 13954358).",
         "",
         "## Источники и лицензии",
         "",
-        "- Видео и его расшифровка принадлежат Юлии Акименко; цитаты приводятся с указанием автора и ссылками на таймкоды.",
+        "- Видео и расшифровки принадлежат Юлии Акименко и Артёму Рындевичу; цитаты приводятся с указанием автора и ссылками на таймкоды.",
         "- Геоданные и тайлы карты: © участники OpenStreetMap, ODbL 1.0; [условия](https://www.openstreetmap.org/copyright).",
-        "- Пеший маршрут: FOSSGIS/OSRM, [routing.openstreetmap.de](https://routing.openstreetmap.de/), данные OpenStreetMap. Речная линия построена по руслу Волхова из OpenStreetMap relation 13954358.",
+        "- Пешие и автомобильные линии: FOSSGIS/OSRM, [routing.openstreetmap.de](https://routing.openstreetmap.de/), данные OpenStreetMap. Речная линия построена по руслу Волхова из OpenStreetMap relation 13954358.",
         "- Фотография на главной странице: [St. Sophia Cathedral in Veliky Novgorod (general view from the belfry)](https://commons.wikimedia.org/wiki/File:St._Sophia_Cathedral_in_Veliky_Novgorod_(general_view_from_the_belfry).jpg), автор Vityavo, CC0 1.0.",
         "- Leaflet — BSD-2-Clause ([лицензия](vendor/leaflet/LICENSE)); Leaflet.markercluster — MIT ([лицензия](vendor/markercluster/MIT-LICENCE.txt)).",
         "",
-    ])
+    ]
     return "\n".join(lines)
 
 
-def place_markdown(item: dict, geo: dict) -> list[str]:
-    source = geo["sources"][0]
-    lines = []
-    if item["scope"] == "route":
-        lines.append(f"### {item['order']:02d}. {item['name']}")
-    else:
-        lines.append(f"### {item['name']}")
-    lines.append("")
-    lines.append(
-        f"**Тип:** {item['kind']} · **Координаты (широта, долгота):** `{item['lat']:.6f}, {item['lng']:.6f}` · "
-        f"**Карта:** [OpenStreetMap](https://www.openstreetmap.org/?mlat={item['lat']:.6f}&mlon={item['lng']:.6f}#map=18/{item['lat']:.6f}/{item['lng']:.6f}) · "
-        f"**Видео:** [{item['timecode']}]({VIDEO_URL}&t={item['time']}s)"
-    )
-    lines.append("")
-    lines.append(f"**Название на латинице:** {item['nameLocal']}")
-    lines.append("")
-    lines.append(f"**Описание из видео:** {item['description']}")
-    lines.append("")
-    lines.append(f"> **Цитата из субтитров:** «{source['quote']}»")
-    lines.append("")
-    extra = source["links"][1:]
-    if extra:
-        links = "; ".join(f"[{link['label']}]({link['url']})" for link in extra)
-        lines.append(f"**Дополнительные фрагменты:** {links}")
-        lines.append("")
-    lines.append(f"**Точность координаты:** `{item['geoPrecision']}` — {item['geoSource']}")
-    lines.append("")
+def place_markdown(item: dict) -> list[str]:
+    sources = item["sources"]
+    lines = [
+        f"### {item['name']}",
+        "",
+        f"**Тип:** {item['kind']} · **Тема:** {THEMES[item['theme']]['label']}",
+        "",
+        f"**Координаты (широта, долгота):** `{item['lat']:.6f}, {item['lng']:.6f}` · "
+        f"**Карта:** [OpenStreetMap](https://www.openstreetmap.org/?mlat={item['lat']:.6f}&mlon={item['lng']:.6f}#map=18/{item['lat']:.6f}/{item['lng']:.6f})",
+        "",
+        f"**Название на латинице:** {item['nameLocal']}",
+        "",
+    ]
+    route_numbers = [
+        f"{source_label(source)} — {source['order']:02d}"
+        for source in sources
+        if source["scope"] == "route"
+    ]
+    if route_numbers:
+        lines += [f"**Номера маркеров:** {', '.join(route_numbers)}.", ""]
+
+    for source in sources:
+        video = VIDEOS_BY_ID[source["video"]]
+        lines += [
+            f"#### Выпуск {video['mark']} · {video['author']}",
+            "",
+            f"**Видео:** [{source['timecode']}]({source['url']}) · **Точность:** `{item['geoPrecision']}`",
+            "",
+            f"**Описание из видео:** {source['description']}",
+            "",
+            f"> **Цитата из субтитров:** «{source['quote']}»",
+            "",
+        ]
+        extra = source["links"][1:]
+        if extra:
+            lines.append("**Дополнительные фрагменты:** " + "; ".join(
+                f"[{link['label']}]({link['url']})" for link in extra
+            ))
+            lines.append("")
+
+    lines += [
+        f"**Источник координаты:** `{item['geoPrecision']}` — {item['geoSource']}",
+        "",
+    ]
     return lines
 
 
+def route_minutes(route: dict) -> str:
+    if route.get("walkingMin") is not None:
+        return f"{route['walkingMin']:.0f} мин пешком"
+    if route.get("drivingMin") is not None:
+        return f"{route['drivingMin']:.0f} мин на автомобиле"
+    return "—"
+
+
 def build_routes_md(routes: list[dict], places: list[dict]) -> str:
-    by_id = {p["id"]: p for p in places}
+    by_id = {place["id"]: place for place in places}
     lines = [
         "# Маршруты и ориентиры",
         "",
-        f"Видео: [{VIDEO_URL}]({VIDEO_URL}).",
-        "",
-        "В выпуске два разных способа увидеть город. Пешая линия — реконструкция для карты, а не записанный трек; речная линия показывает направление прогулки на теплоходе.",
+        "В гиде две разные реконструкции: пешие прогулки, рейс по Волхову и автомобильная поездка в Юрьево. "
+        "Это не GPS-треки и не судовой журнал; конкретные пути авторов в видео не записаны.",
         "",
     ]
-    walk = next(r for r in routes if r["id"] == "novgorod-weekend-walk")
-    boat = next(r for r in routes if r["id"] == "volkhov-boat-ride")
+    for video in VIDEOS:
+        own_routes = [route for route in routes if route["video"] == video["id"]]
+        lines += [
+            f"## Выпуск {video['mark']} · {video['author']} — «{video['shortTitle']}»",
+            "",
+            f"Видео: [{video['title']}]({video_url(video)}) · {video['duration']}.",
+            "",
+            f"В выпуске {len(own_routes)} {plural_route(len(own_routes))}.",
+            "",
+        ]
+        for route in own_routes:
+            kind = {"walking": "пеший", "boat": "речной", "driving": "автомобильный"}.get(route["kind"], route["kind"])
+            lines += [
+                f"### {route['name']}",
+                "",
+                route["summary"],
+                "",
+                f"- **Вид:** {kind}",
+                f"- **Длина линии:** {num1(route['lengthM'] / 1000)} км",
+                f"- **Оценка времени:** {route_minutes(route)}",
+            ]
+            if route.get("videoStart") is not None:
+                lines.append(
+                    f"- **В видео:** [{tc(route['videoStart'])}–{tc(route['videoEnd'])}]({route['videoStartUrl']})"
+                )
+            lines += [
+                f"- **Геометрия:** [routes.geojson](routes.geojson) → `{route['id']}`",
+                f"- **Источник линии:** {route.get('geometrySource', '—')}",
+                f"- **Оговорка:** {route.get('reconstructionNote', '—')}",
+                "",
+            ]
+            stages = route.get("stages", [])
+            if stages:
+                lines += [
+                    "#### Этапы",
+                    "",
+                    "| Этап | Участок | Длина | Оценка времени |",
+                    "|---|---|---:|---:|",
+                ]
+                for i, stage in enumerate(stages, start=1):
+                    if stage.get("distanceM") is not None:
+                        length = f"{num1(stage['distanceM'] / 1000)} км"
+                    else:
+                        length = "—"
+                    minutes = stage.get("walkingMin")
+                    if minutes is None:
+                        minutes = stage.get("drivingMin")
+                    elapsed = f"{minutes:.0f} мин" if minutes is not None else "—"
+                    lines.append(f"| {i}. {stage['name']} | {stage.get('summary', '')} | {length} | {elapsed} |")
+                lines.append("")
+            lines += [
+                "#### Точки",
+                "",
+                "| № | Место | В этом видео | Широта, долгота |",
+                "|---:|---|---|---|",
+            ]
+            for stop_id in route["stops"]:
+                place = by_id[stop_id]
+                source = next(s for s in place["sources"] if s["video"] == video["id"])
+                lines.append(
+                    f"| {source['order'] if source['order'] is not None else '—'} | "
+                    f"[{place['name']}]({source['url']}) | [{source['timecode']}]({source['url']}) | "
+                    f"`{place['lat']:.6f}, {place['lng']:.6f}` |"
+                )
+            lines.append("")
     lines += [
-        "## 1. Пеший маршрут на выходные",
-        "",
-        f"**Линия:** вокзал → Красная изба → Кремль → Софийский собор → Владычный двор → Грановитая палата → Софийская звонница → Присутственные места → Соколиный двор → памятник «Тысячелетие России» → пляж → кафе и гастробар → пешеходный мост → Гостиный двор → Ярославово дворище → Никольский собор → отель → улица Ильина → церковь Спаса Преображения.",
-        "",
-        f"- **Длина реконструкции:** {num1(walk['lengthM'] / 1000)} км",
-        f"- **Чистое время ходьбы по OSRM:** {walk['walkingMin']:.0f} мин",
-        f"- **Геометрия:** LineString, {len(walk['coordinates'])} вершин; [routes.geojson](routes.geojson) → объект `{walk['id']}`.",
-        "- **Статус:** реконструкция FOSSGIS/OSRM, пеший профиль, 20 путевых точек; это не GPS-трек автора.",
-        "",
-        "### Этапы",
-        "",
-        "| Этап | Что происходит | Длина | Время ходьбы |",
-        "|---|---|---:|---:|",
-    ]
-    for i, stage in enumerate(walk["stages"], start=1):
-        lines.append(f"| {i}. {stage['name']} | {stage['summary']} | {num1(stage['distanceM'] / 1000)} км | {stage['walkingMin']:.0f} мин |")
-    lines += [
-        "",
-        "### Точки в рекомендованной последовательности",
-        "",
-        "| № | Место | В видео | Широта, долгота |",
-        "|---:|---|---|---|",
-    ]
-    for pid in walk["stops"]:
-        place = by_id[pid]
-        lines.append(f"| {place['order']} | [{place['name']}]({VIDEO_URL}&t={place['time']}s) | [{place['timecode']}]({VIDEO_URL}&t={place['time']}s) | `{place['lat']:.6f}, {place['lng']:.6f}` |")
-    lines += [
-        "",
-        "### Оговорки к пешей линии",
-        "",
-        "- **Это не хронология видео и не расписание.** Порядок точек выбран так, чтобы связать описанные места в удобную прогулку; автор осматривает их в другом порядке, а некоторые возвращения к ним происходят в разные дни.",
-        "- **OSRM ведёт линию по улицам, дворам и набережным OpenStreetMap.** Она может отличаться от реальных тропинок, входов и мест, где стояла автор. Чистое время ходьбы не включает остановки, музеи, обед и подъём на звонницу.",
-        "- **Маршрут не охватывает теплоход, Рюриково городище и церковь Благовещения** — это отдельная речная часть ниже.",
-        "- **Точки «Юрьев монастырь», «Торговая сторона», «Озеро Ильмень» и «Река Волхов»** не входят в список остановок пешего маршрута: первые две — контекстные места, остальные — природные ориентиры.",
-        "",
-        "## 2. На теплоходе по Волхову",
-        "",
-        f"**Линия:** причал у пешеходного моста → вниз по Волхову мимо Рюрикова городища → район Юрьева монастыря. Длина схематичной линии по руслу — {num1(boat['lengthM'] / 1000)} км; это не судовой трек и не оценка времени рейса.",
-        "",
-        f"- **Видео:** [{tc(boat['videoStart'])}–{tc(boat['videoEnd'])}]({boat['videoStartUrl']}).",
-        f"- **Геометрия:** LineString, {len(boat['coordinates'])} вершин; [routes.geojson](routes.geojson) → объект `{boat['id']}`.",
-        f"- **Источник линии:** {boat['geometrySource']}.",
-        f"- **Оговорка:** {boat['reconstructionNote']}",
-        "",
-        "### Остановки и ориентиры по рассказу",
-        "",
-        "| № | Место | В видео | Широта, долгота |",
-        "|---:|---|---|---|",
-    ]
-    for pid in boat["stops"]:
-        place = by_id[pid]
-        lines.append(f"| {place['order']} | [{place['name']}]({VIDEO_URL}&t={place['time']}s) | [{place['timecode']}]({VIDEO_URL}&t={place['time']}s) | `{place['lat']:.6f}, {place['lng']:.6f}` |")
-    monastery = by_id["yuriev-monastery"]
-    lines += [
-        f"| — | [{monastery['name']}]({VIDEO_URL}&t={monastery['time']}s) (виден с воды) | [{monastery['timecode']}]({VIDEO_URL}&t={monastery['time']}s) | `{monastery['lat']:.6f}, {monastery['lng']:.6f}` |",
-        "",
-        "**Где смотреть в видео:** " + "; ".join(f"[{q['timecode']}]({q['url']})" for q in boat["quotes"]) + ".",
-        "",
-        "## 3. Общие оговорки",
+        "## Общие оговорки",
         "",
         "- Времена в таблицах — начала фрагментов YouTube, а не длительность визитов.",
-        "- Маршрут использует данные OpenStreetMap и OSRM/FOSSGIS; координаты отдельных объектов и адресов указаны в [places.md](places.md) и в полях `geo_precision` / `geo_source`.",
+        "- Маршрутные линии используют данные OpenStreetMap и OSRM/FOSSGIS. Порядок чисел на маркерах задан внутри каждого выпуска; в режиме «Все» показан основной источник места и его номер.",
+        "- Пешие линии не включают подъёмы, музеи, обед и другие остановки. Автомобильная линия в Юрьево — схема такси, а не маршрут общественного транспорта.",
         "- Линия не заменяет навигатор и карту города: перед поездкой проверьте часы работы музеев, храмов, кафе и теплохода.",
         "",
     ]
     return "\n".join(lines)
+
+
+def plural_route(count: int) -> str:
+    mod100 = count % 100
+    mod10 = count % 10
+    if 11 <= mod100 <= 19:
+        return "маршрутов"
+    if mod10 == 1:
+        return "маршрут"
+    if 2 <= mod10 <= 4:
+        return "маршрута"
+    return "маршрутов"
 
 
 def main() -> None:
@@ -273,7 +361,7 @@ def main() -> None:
     payload = {
         "meta": {
             "title": "Великий Новгород по расшифровке",
-            "videos": [{**VIDEO, "videoUrl": VIDEO_URL}],
+            "videos": [{**video, "videoUrl": video_url(video)} for video in VIDEOS],
             "themes": THEMES,
         },
         "places": places,
@@ -288,8 +376,8 @@ def main() -> None:
     (ROOT / "places.md").write_text(build_places_md(places), encoding="utf-8")
     (ROOT / "routes.md").write_text(build_routes_md(routes, places), encoding="utf-8")
     print(
-        f"data.js: {len(places)} cards, {len(routes)} routes, "
-        f"{len(places)} places; docs regenerated"
+        f"data.js: {len(places)} places, {sum(len(p['sources']) for p in places)} sources, "
+        f"{len(routes)} routes, {len(VIDEOS)} videos; docs regenerated"
     )
 
 
